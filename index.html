@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1a3d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AutoX">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-192.png">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="movel.css">
+<script src="movel.js"></script>
+<meta charset="utf-8">
+
+<title>AutoX</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px system-ui;background:#d2e3ed;--field:#ffffff;color:#17243a;--panel:#e8f1f6;--line:#b7cfe0;--muted:#55697f;--blue:#2563eb;--soft:#d9e7ef;--s1:#2563eb;--s2:#0d9488;--grid:#c9dbe8}
+body.dark{--field:var(--panel);background:#0b1220;color:#e5edf9;--panel:#142035;--line:#2b3a50;--muted:#a0afc3;--soft:#1b2a42;--s1:#3b82f6;--s2:#0d9488;--grid:#24344b}
+aside{position:fixed;inset:0 auto 0 0;width:270px;background:#101b30;color:#a9b8d0;padding:24px 16px;overflow:auto}
+.logo{font-size:23px;font-weight:800;color:white;letter-spacing:-1px}.logo span{color:#34d399}
+.brand{font-size:10px;letter-spacing:1.5px;margin:5px 0 24px}
+nav small{display:block;font-size:10px;letter-spacing:1.4px;margin:18px 10px 6px}
+nav button{width:100%;background:none;color:inherit;text-align:left;padding:9px 11px;border:0;margin:1px 0;font-weight:500}
+nav button.active{background:#2563eb;color:white}nav button:hover{background:#29446a;color:white}
+nav .badge{float:right;background:#f5b301;color:#111;border-radius:10px;padding:0 7px;font-size:11px;line-height:18px}
+main{margin-left:270px;padding:25px 32px;max-width:1800px}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:26px}
+h1{font-size:28px;letter-spacing:-1px;margin:0}h2{font-size:19px;margin:0 0 15px}h3{font-size:14px;margin:18px 0 8px}
+p{line-height:1.5}small,.muted{color:var(--muted)}aside small{color:#9caec9}
+button,input,select{font:inherit;border-radius:8px}
+button,.btnlike{cursor:pointer;background:#2563eb;color:white;border:0;padding:10px 15px;font-weight:600;display:inline-block;border-radius:8px}
+button.secondary,.btnlike.secondary{background:var(--panel);color:inherit;border:1px solid var(--line)}
+button.sm,.btnlike.sm{padding:6px 10px;font-size:12px}button:disabled{opacity:.45;cursor:not-allowed}
+input,select{background:var(--panel);color:inherit;border:1px solid var(--line);padding:10px;min-width:0}
+input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:#2563eb}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:20px 0}
+.tile,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:19px}
+.tile strong{display:block;font-size:25px;letter-spacing:-.7px;margin:10px 0 4px}
+.cards.seven{grid-template-columns:repeat(12,minmax(0,1fr))}.cards.seven .tile{grid-column:span 3}.cards.seven .tile:nth-child(n+5){grid-column:span 4}
+.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){.cards.seven{grid-template-columns:1fr 1fr}.cards.seven .tile,.cards.seven .tile:nth-child(n+5){grid-column:auto}.cards.c3{grid-template-columns:1fr 1fr}}
+.tile.link{cursor:pointer;transition:.15s}.tile.link:hover{border-color:#2563eb;transform:translateY(-2px)}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin:16px 0}
+.two>*{min-width:0}.green{color:#059669}.red{color:#dc2626}
+.tag{display:inline-block;padding:4px 9px;border-radius:20px;background:#dbeafe;color:var(--axlink);font-size:12px;white-space:nowrap}
+.tag.warn{background:#fef3c7;color:#92400e}.tag.ok{background:#d1fae5;color:#047857}.tag.bad{background:#fee2e2;color:#b91c1c}.tag.cold{background:#e0f2fe;color:var(--axlink)}.tag.purple{background:#ede9fe;color:#6d28d9}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}
+td,th{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left}th{font-size:11px;text-transform:uppercase;color:var(--muted)}
+td.r,th.r{text-align:right}
+.bar{height:9px;background:var(--line);border-radius:5px;overflow:hidden;margin:7px 0 16px}.bar i{display:block;background:#3b82f6;height:100%;border-radius:5px}
+dialog{background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:16px;width:min(580px,94vw);padding:25px;max-height:90vh}
+dialog.wide{width:min(980px,96vw)}dialog::backdrop{background:#07101cb0}
+form label,.panel>label{display:block;margin:12px 0}form input,form select{display:block;width:100%;margin-top:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:0 12px}
+.hero{background:linear-gradient(115deg,#0f2a3d,#14606b);color:white;border-radius:15px;padding:23px}.hero p{color:#c7e6e8;margin-bottom:0}
+.notice{font-size:12px;color:var(--muted);margin-top:20px}
+.empty{font-size:12px;text-align:center;padding:20px 0}
+.timeline{max-height:190px;overflow:auto;border-left:2px solid var(--line);padding-left:12px}.timeline div{margin:7px 0;font-size:13px}
+/* Vistoria */
+.checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:4px 24px}
+.citem{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);gap:8px}
+.pills{display:flex;gap:4px}.pills label{margin:0;display:inline-block}.pills input{display:none}
+.pills span{display:inline-block;padding:5px 9px;border:1px solid var(--line);border-radius:6px;font-size:12px;cursor:pointer}
+.pills input:checked+span.ok{background:#d1fae5;color:#047857;border-color:#6ee7b7}
+.pills input:checked+span.atencao{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+.pills input:checked+span.reprovado{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+/* FIPE */
+.fipebox{border:1px dashed #93c5fd;border-radius:10px;padding:12px 14px;margin:12px 0;background:var(--soft)}.fipebox .tile{padding:13px}.fipebox .tile strong{font-size:20px}
+.fmodel{display:inline-block;max-width:230px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.carlink{color:inherit;font-weight:700;text-decoration:none;border-bottom:1px dashed var(--muted)}.carlink:hover{color:var(--axlink)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:16px 0;overflow:auto}.tabs button{background:none;color:var(--muted);border-radius:0;border-bottom:2px solid transparent;white-space:nowrap}.tabs button.on{color:var(--axlink);border-color:#2563eb}
+.infogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}.infogrid>div{background:var(--soft);border-radius:9px;padding:10px 12px;display:grid;gap:4px}.infogrid select{padding:6px}
+.chk{display:inline-flex!important;gap:6px;align-items:center;margin:0 10px 6px 0!important;padding:6px 10px;border:1px solid var(--line);border-radius:8px}
+/* Resultado da venda */
+.calc{width:100%;max-width:520px}.calc td{padding:7px 4px;border-bottom:1px dashed var(--line)}.calc tr.total td{border-bottom:0;border-top:2px solid var(--line);font-weight:800;font-size:16px}
+/* Anexos */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:8px 0 14px}
+.gallery figure{margin:0;background:var(--soft);border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative}
+.gallery img{display:block;width:100%;height:96px;object-fit:cover;cursor:pointer;background:var(--line)}
+.gallery figcaption{font-size:11px;padding:5px 7px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gallery .x{position:absolute;top:5px;right:5px;padding:1px 7px;font-size:12px;background:#0f172acc;color:#fff;border-radius:6px}
+.upbox{display:grid;grid-template-columns:200px 1fr 1fr auto;gap:10px;align-items:end;background:var(--soft);border:2px dashed var(--line);border-radius:10px;padding:12px;margin:6px 0 14px}
+.upbox label{margin:0!important}
+/* Gráfico */
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .grid line{stroke:var(--grid);stroke-width:1}.chart .axis text{fill:var(--muted);font-size:11px}
+.chart rect.s1{fill:var(--s1)}.chart rect.s2{fill:var(--s2)}.chart .hit{fill:transparent;cursor:default}.chart g.m:hover rect.hit{fill:var(--soft);fill-opacity:.6}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);flex-wrap:wrap}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.ctip{position:fixed;pointer-events:none;background:#0f172a;color:#fff;border-radius:8px;padding:8px 11px;font-size:12px;line-height:1.5;z-index:20;display:none;white-space:nowrap}
+.shortcuts{display:flex;gap:10px;flex-wrap:wrap}
+/* Despachante */
+.desp{--y:#f5b301}
+.desphead{display:flex;justify-content:space-between;align-items:center;background:#141414;color:#fff;border-radius:12px;padding:12px 16px}
+.desphead small{color:var(--y);display:block;font-size:12px}.dlogo{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#2a2a2a;color:#f5b301;font-weight:800}.dlogo.sm{background:#f5b30122;width:32px;height:32px}
+.bell{background:none;font-size:18px;position:relative;padding:6px 10px}.bell span{position:absolute;top:0;right:0;background:#ef4444;color:#fff;border-radius:10px;font-size:10px;padding:0 5px}
+.dtabs button.on{color:#b7791f!important;border-color:#f5b301!important}body.dark .dtabs button.on{color:#f5b301!important}
+.dcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0}
+.dcard{border:1px solid color-mix(in srgb,var(--k) 50%,transparent);background:color-mix(in srgb,var(--k) 11%,var(--panel));border-radius:12px;padding:16px 18px;cursor:pointer;transition:.15s}.dcard:hover{transform:translateY(-2px)}
+.dcard small{text-transform:uppercase;font-weight:600;letter-spacing:.3px;color:inherit;opacity:.85;font-size:12px}.dcard strong{display:block;font-size:30px;color:var(--k);margin-top:6px}
+button.yellow{background:#f5b301;color:#111}
+.plate{display:inline-block;border:2px solid #111;border-radius:4px;background:#fff;color:#111;font:700 15px ui-monospace,monospace;letter-spacing:2px;min-width:108px;text-align:center;overflow:hidden;vertical-align:middle;flex:none}
+.plate i{display:block;background:#1d4ed8;color:#fff;font:700 7px system-ui;letter-spacing:1px;font-style:normal;padding:1px 0}.plate span{display:block;padding:1px 8px}
+.pendrow{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:9px;padding:10px 14px;margin:8px 0;background:var(--panel)}.grow{flex:1;min-width:0}
+.pendbox{border-color:#f5b30188}.pendbox h2{color:#b7791f;font-size:15px}body.dark .pendbox h2{color:#f5b301}
+.mono{font:12px ui-monospace,monospace;color:var(--muted)}.attach{color:#b7791f;font-weight:700;cursor:pointer;font-size:13px;margin:0!important}body.dark .attach{color:#f5b301}
+.notice-y{color:#b7791f;font-weight:600;margin-top:0}body.dark .notice-y{color:#f5b301}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chips button{background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:20px;padding:7px 14px;font-weight:500}.chips button.on{background:#f5b301;color:#111;border-color:#f5b301}
+.proc{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0;background:var(--panel);cursor:pointer}.proc:hover{border-color:#f5b301}
+.histlist .item{border:1px solid var(--line);border-radius:9px;padding:10px;margin:8px 0;display:grid;gap:3px}.filelink{color:#059669;font-size:12px;text-decoration:none}
+.drop{border:2px dashed var(--line);text-align:center;display:grid;gap:4px;justify-items:center}
+.ytitle{color:#b7791f;font-size:12px;letter-spacing:.5px}body.dark .ytitle{color:#f5b301}
+textarea{width:100%;background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;margin-top:8px}
+.dotw{display:inline-block;background:#f59e0b;color:#fff;border-radius:10px;font-size:11px;padding:0 6px;margin-left:2px}.docmsg{display:block;margin-top:3px;font-size:12px}
+input,select,textarea{background:var(--field)!important;border:1px solid #9cbad3}
+input:focus,select:focus,textarea:focus{outline:2px solid #93c5fd;outline-offset:0;border-color:#2563eb}
+input[type=checkbox],input[type=radio],input[type=range],input[type=color]{background:none!important}
+input:disabled{opacity:.7}
+body.dark input,body.dark select,body.dark textarea{border-color:var(--line)}
+.purple-t{color:#7c3aed}.consig{border-color:#c4b5fd}
+.contract{background:#fff;color:#111;border:1px solid var(--line);border-radius:10px;padding:28px 34px;margin-top:14px;font:14px/1.7 Georgia,serif;max-height:60vh;overflow:auto}
+.contract .ctitle{font-size:16px;text-align:center;margin:0 0 18px}.contract .fill{background:#dcfce7;border-radius:3px;padding:0 3px;font-weight:600}.contract .ph{background:#fef3c7;color:#92400e;border-radius:3px;padding:0 4px;font:12px system-ui}
+.csigs{display:grid;grid-template-columns:1fr 1fr;gap:40px 30px;margin-top:40px}.csig div{border-top:1px solid #111;padding-top:4px;text-align:center}.csig small{display:block;text-align:center;font:11px system-ui;color:#555}
+.crlvrow{border-color:#f5b301;background:#fffbeb}body.dark .crlvrow{background:#3a2e0a}
+button.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.55)}button.ghost:hover{background:rgba(255,255,255,.24)}
+.warnbox{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:8px;padding:8px 12px;font-size:13px}
+dialog.xwide{width:min(1360px,98vw)}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:1100px){.three{grid-template-columns:1fr}}
+.docrow{display:flex;gap:6px;margin-top:5px}.docrow input{margin:0!important;flex:1}.lupa{padding:0 12px;font-size:15px}
+.lookup{border:1px solid #93c5fd;background:var(--panel);border-radius:10px;padding:10px 12px;margin:-4px 0 8px}.litem{padding:7px 8px;border-radius:7px;cursor:pointer}.litem:hover{background:var(--soft)}
+button.danger{color:#b91c1c}button.danger:hover{background:#fee2e2}
+input[hidden]{display:none!important}
+/* Campos mais compactos: largura proporcional ao conteúdo */
+input,select{padding:8px 10px}form label,.panel>label{margin:10px 0}
+form input[name$="cep"],form input[name="d_cep"]{max-width:140px}
+form input[name$="number"],form input[name="uf"],form select[name="uf"],form input[name="ano"],form input[name$="year"]{max-width:110px}
+form input[name$="_doc"],form input[name="doc"],form input[name="cnpj"],form input[name$="_rg"],form input[name="rg"],form input[name="ie"],form input[name="bdoc"],form input[name="sdoc"]{max-width:220px}
+form input[name$="phone"],form input[type=tel]{max-width:200px}
+form input[type=date]{max-width:180px}
+form input[name="plate"],form input[name="placa"]{max-width:150px}
+form input[name="renavam"]{max-width:190px}form input[name="chassi"]{max-width:250px}
+form input[data-money],form input[data-num]{max-width:220px}
+form input[name$="_city"],form input[name="city"],form input[name$="_district"],form input[name="district"],form input[name$="complement"]{max-width:320px}
+form input[name$="_name"],form input[name$="_email"],form input[name$="_address"],form input[type=email]{max-width:480px}
+form select{max-width:320px}form input:disabled:not([name]){max-width:220px}
+.docrow{max-width:270px}.docrow input{max-width:none!important}
+.upbox input,.upbox select{max-width:none!important}
+.toast{position:fixed;bottom:20px;right:20px;background:#0f172a;color:#fff;padding:12px 16px;border-radius:10px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:30}
+.toast.show{opacity:1;transform:none}
+.upbox.mk{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mkt .tile{padding:13px}.mkt .tile strong{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upbox.exp{grid-template-columns:150px 160px 1fr 1fr 150px auto;border-style:solid}
+@media(max-width:1000px){.upbox,.upbox.mk{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mkt .tile{padding:13px}.mkt .tile strong{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upbox.exp{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.two.mkt{grid-template-columns:1fr!important}}
+@media(max-width:780px){aside{position:static;width:100%;padding:14px}nav{display:flex;overflow:auto}nav small{display:none}nav button{white-space:nowrap;width:auto}.brand{margin-bottom:8px}main{margin:0;padding:16px}.two,.grid2,.grid3,.upbox,.upbox.mk{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mkt .tile{padding:13px}.mkt .tile strong{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upbox.exp{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.tile strong{font-size:21px}.contract{padding:18px}}
+
+/* ---- 2.0: logo, acesso, usuário, avisos ---- */
+.logo{display:flex;align-items:center;gap:10px}.logoimg{width:40px;height:40px;border-radius:10px;flex:none}.logotxt{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05}.logotxt span{display:block;font-size:21px;margin-top:2px}.brand{text-align:center}
+#gate{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:radial-gradient(circle at 30% 20%,#1d3f7a,#0b1530 60%);padding:20px;overflow:auto}
+.gatecard{background:var(--panel);color:var(--text,#17243a);width:min(520px,100%);border-radius:18px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+body.dark .gatecard{color:#e5edf9}.gatecard h2{margin:18px 0 10px}.gatecard form{margin-top:6px}
+.gatelogo{display:flex;gap:12px;align-items:center}.gatelogo img{width:56px;height:56px;border-radius:14px}.gatelogo b{font-size:22px;letter-spacing:-.6px}.gatelogo b span{color:#10b981}.gatelogo small{display:block;font-size:10px;letter-spacing:1.4px;color:var(--muted)}
+.gateerr{background:#fee2e2;color:#991b1b;border-radius:8px;padding:8px 12px;font-size:13px}.gatefoot{font-size:12px;text-align:center;margin:14px 0 0}.gatever{color:#94a3b8;font-size:11px;text-align:center}
+.modos{display:grid;gap:10px;margin:12px 0}.modo{display:grid;gap:4px;text-align:left;background:var(--soft);color:inherit;border:1px solid var(--line);padding:14px 16px;border-radius:12px}.modo:hover{border-color:#2563eb}.modo small{color:var(--muted);font-weight:400;line-height:1.4}
+#userbox{margin:18px 4px 10px;padding:12px;border-radius:12px;background:#16233d}.ubox{display:flex;gap:10px;align-items:center;color:#fff}.ubox small{display:block;color:#9caec9;font-size:11px}
+.uav{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#10b981);display:grid;place-items:center;font-weight:800;color:#fff;font-size:13px}
+.unet{font-size:11px;margin-top:8px;color:#9caec9;display:flex;align-items:center;gap:6px}.unet i{width:8px;height:8px;border-radius:50%;display:inline-block}.unet i.on{background:#22c55e}.unet i.off{background:#ef4444}
+.verside{display:block;font-size:10px;letter-spacing:1.2px;margin:0 10px}
+#netbar{background:#fee2e2;color:#991b1b;border:1px solid #fecaca;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:13px}
+.licbar{border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.licbar.bad{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}.licbar.warn{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}.licbar.info{background:#e0f2fe;color:#075985;border:1px solid #bae6fd}
+.pixbox{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start}.pixbox .qr{background:#fff;border-radius:12px;padding:8px}.pixbox .qr svg{width:100%;height:auto;display:block}
+@media(max-width:700px){.pixbox{grid-template-columns:1fr}}
+.laudobox{border:1px solid #93c5fd;background:var(--soft);border-radius:10px;padding:12px 14px;margin:10px 0}.laudotab td{padding:6px 8px;white-space:normal;vertical-align:top}.laudotab td:first-child{white-space:nowrap;font-weight:600}
+.pills label.auto span{box-shadow:0 0 0 2px #2563eb}
+
+/* ===== tela de login 4.0 ===== */
+#gate.glogin{display:block;padding:0;background:radial-gradient(1200px 800px at 12% 8%,#1e3a8a 0%,#0b1a3d 42%,#060d22 100%);color:#e2e8f0;font-family:Inter,system-ui,sans-serif}
+#gate.glogin::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(620px 420px at 78% 92%,rgba(16,185,129,.22),transparent 70%),radial-gradient(520px 380px at 70% 18%,rgba(59,130,246,.22),transparent 70%)}
+.gl{position:relative;min-height:100vh;display:grid;grid-template-columns:1.12fr 1fr}
+.gl-show{padding:clamp(28px,6vh,56px) clamp(28px,4.5vw,64px);display:flex;flex-direction:column;min-width:0}
+.gl-brand{display:flex;align-items:center;gap:14px}
+.gl-brand img{width:58px;height:58px;border-radius:15px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.gl-brand b{font-size:27px;letter-spacing:-.4px;color:#fff;font-weight:800}.gl-brand b span{color:#34d399}
+.gl-brand small{display:block;font-size:11px;letter-spacing:3px;color:#94a3b8;font-weight:600;margin-top:3px}
+.gl-show h1{font-size:clamp(30px,3.1vw,44px);line-height:1.12;letter-spacing:-1.2px;font-weight:800;color:#fff;margin:clamp(22px,5vh,46px) 0 0}
+.gl-show h1 em{font-style:normal;background:linear-gradient(90deg,#60a5fa,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gl-lead{font-size:clamp(14px,1.2vw,17px);line-height:1.6;color:#a5b4cf;margin-top:14px;max-width:540px}
+.gl-feats{display:flex;flex-direction:column;gap:12px;margin-top:clamp(16px,3vh,28px)}
+.gl-feats div{display:flex;align-items:center;gap:12px;font-size:15px;color:#dbe4f3}
+.gl-feats i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:16px;flex:none}
+.gl-grid{display:grid;grid-template-columns:repeat(6,minmax(0,96px));gap:clamp(8px,1vw,14px);margin-top:clamp(20px,4.5vh,40px);padding-bottom:10px;transform:perspective(1200px) rotateX(14deg) rotateZ(-3deg);transform-origin:left center}
+.gl-grid img{width:100%;aspect-ratio:1;border-radius:18px;box-shadow:0 14px 28px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.14)}
+.gl-grid img:nth-child(even){transform:translateY(10px)}
+.gl-foot{margin-top:auto;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;gap:26px;font-size:13px;color:#7f8fb0;max-width:640px}
+.gl-foot b{display:block;color:#fff;font-size:22px;font-weight:800;letter-spacing:-.4px}
+.gl-side{display:grid;place-items:center;position:relative;padding:28px 24px 56px}
+.gl-card{position:relative;width:min(440px,100%);background:rgba(15,23,42,.62);backdrop-filter:blur(18px);border:1px solid rgba(148,163,184,.2);border-radius:24px;padding:clamp(28px,4.5vh,42px) clamp(26px,3vw,42px) 32px;box-shadow:0 40px 80px -20px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.07)}
+.gl-hello{font-size:13px;font-weight:700;color:var(--axlink);letter-spacing:.4px;text-transform:uppercase}
+.gl-card h2{font-size:30px;letter-spacing:-.7px;font-weight:800;margin:6px 0;color:#fff}
+.gl-sub{color:#8ea0c6;font-size:14.5px;margin:0 0 24px}
+.gl-card .gateerr{margin:-8px 0 16px}
+.gl-lb{display:block;font-size:13px;font-weight:600;color:#a9b7d6;margin:0 0 7px}
+.gl-inp{display:flex;align-items:center;gap:10px;height:52px;border:1.5px solid rgba(148,163,184,.25);border-radius:13px;padding:0 8px 0 15px;background:rgba(2,6,23,.5);margin-bottom:18px;transition:.15s}
+.gl-inp:focus-within{border-color:#60a5fa;background:rgba(2,6,23,.65);box-shadow:0 0 0 4px rgba(96,165,250,.16)}
+.gl-inp>svg{flex:none;color:#7c8db5}.gl-inp:focus-within>svg{color:var(--axlink)}
+#gate.glogin .gl-inp input{all:unset;flex:1;min-width:0;height:100%;font-size:15px;color:#fff!important;font-family:inherit;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:none!important;-webkit-text-fill-color:#fff}
+#gate.glogin .gl-inp input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #0b1430 inset!important}
+#gate .gl-inp input[type=password]{letter-spacing:3px}
+#gate .gl-eye{all:unset;cursor:pointer;color:#7c8db5;display:grid;place-items:center;width:36px;height:36px;border-radius:9px}
+#gate .gl-eye:hover{background:rgba(255,255,255,.07);color:#cbd5e1}
+.gl-row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;margin:-4px 0 22px;gap:10px}
+.gl-chk{display:flex;align-items:center;gap:8px;color:#a9b7d6;cursor:pointer;margin:0;font-weight:500}
+#gate .gl-chk input{display:none}
+.gl-chk span{width:18px;height:18px;border-radius:5px;border:1.5px solid #64748b;display:grid;place-items:center;color:#fff;font-size:12px}
+.gl-chk input:checked+span{background:#3b82f6;border-color:#3b82f6}.gl-chk input:checked+span::after{content:'✓'}
+.gl-caps{color:#7c8db5;font-size:12.5px}.gl-caps.on{color:#fbbf24;font-weight:700}
+#gate .gl-btn{width:100%;height:54px;border:0;border-radius:13px;background:linear-gradient(90deg,#2563eb,#1d4ed8 55%,#0ea5e9);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 14px 30px -8px rgba(37,99,235,.7);cursor:pointer}
+#gate .gl-btn:hover{filter:brightness(1.08)}#gate .gl-btn:disabled{opacity:.7}
+.primacesso{margin-top:20px;border-radius:14px;padding:14px 16px;background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(59,130,246,.12));border:1px solid rgba(52,211,153,.25);display:flex;gap:12px;align-items:center;font-size:13px;color:#a9b7d6;line-height:1.55}
+.primacesso>i{font-style:normal;width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:18px;flex:none}
+.primacesso b{color:#fff}.primacesso small{color:#7c8db5}
+.primacesso code{font-family:inherit;font-weight:700;background:rgba(2,6,23,.55);border:1px solid rgba(148,163,184,.3);border-radius:6px;padding:1px 7px;color:#fde68a}
+.gl-srv{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:20px;font-size:12.5px;color:#8ea0c6;flex-wrap:wrap;text-align:center}
+.gl-srv .dot{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.18)}
+.gl-srv a{color:var(--axlink);font-weight:600;text-decoration:none}
+.gl-ver{position:absolute;bottom:20px;font-size:12px;color:#5b6b8f}
+@media (max-width:1100px){.gl{grid-template-columns:1fr 1fr}.gl-feats{display:none}}
+@media (max-width:900px){.gl{grid-template-columns:1fr}.gl-show{display:none}}
+@media (max-height:760px){.gl-feats{display:none}.gl-lead{display:none}}
+</style>
+</head>
+<body>
+<aside><div class="logo"><img src="logo.png" alt="" class="logoimg"><div class="logotxt">AutoX<span>Essencial</span></div></div><div class="brand">GESTÃO PARA REVENDAS</div><nav id="nav"></nav><div id="userbox"></div><small class="verside">VERSÃO 4.7 • REDE LOCAL</small></aside>
+<main>
+<header><div><small id="storeLine">Loja Modelo</small><h1 id="heading"></h1></div><div class="row"><button class="secondary" onclick="toggleTheme()">◐ Tema</button><button class="secondary" data-admin onclick="go('Configurações')">⛁ Backup</button></div></header>
+<div id="netbar" style="display:none">⚠ Sem conexão com o servidor do AutoX. Tentando reconectar… As alterações feitas agora serão enviadas quando a conexão voltar.</div><div id="content"></div>
+<p class="notice">AutoX 4.8 • Dados e arquivos anexados ficam no banco de dados do computador servidor da loja. Faça backups periódicos em Configurações › Banco de dados.</p>
+</main>
+<dialog id="dlg" onclose="if(ui.pendingRender&&!ui.dirty)render()"></dialog><div class="toast" id="toast"></div><div class="ctip" id="ctip"></div>
+<script>
+/* ================= AutoX ================= */
+/* ---------- utilitários ---------- */
+const $=id=>document.getElementById(id);
+// Caixas de diálogo nativas do Windows (evitam que os campos parem de responder após um aviso).
+if(window.api){window.alert=m=>window.api.alert(String(m??''));window.confirm=m=>window.api.confirm(String(m??''))}
+// Consultas web (CEP e FIPE) passam pelo processo principal do programa.
+async function getJSON(url,headers){if(window.api){const r=await window.api.httpGet(url,headers);if(!r.ok)throw new Error(r.error||('erro '+r.status));return JSON.parse(r.text)}const r=await fetch(url,{headers});if(!r.ok)throw new Error('erro '+r.status);return r.json()}
+const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const sum=(a,f)=>a.reduce((s,x)=>s+(+f(x)||0),0);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let _u=0;const uid=()=>Date.now()*1000+(_u++%1000);
+const HOUR=3600e3;
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const daysAgo=n=>{const d=new Date(Date.now()-n*864e5);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const fdate=s=>s?String(s).slice(0,10).split('-').reverse().join('/'):'—';
+const ftime=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const km=n=>n?Number(n).toLocaleString('pt-BR')+' km':'';
+const fsize=b=>b>=1048576?(b/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const kfmt=n=>{const a=Math.abs(n),s=n<0?'-':'';return a>=1e6?s+'R$ '+(a/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':a>=1e3?s+'R$ '+Math.round(a/1e3)+' mil':s+'R$ '+Math.round(a)};
+// Números no formato brasileiro: 129.900 = cento e vinte e nove mil e novecentos; 1,79 = um vírgula setenta e nove.
+function num(x){if(typeof x==='number')return x;let s=String(x??'').replace(/[R$\s]/g,'');if(!s)return 0;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const n=Number(s);return isNaN(n)?NaN:n}
+function fmtNum(n){if(n===''||n==null)return '';const x=num(n);return isNaN(x)?String(n):x.toLocaleString('pt-BR',{maximumFractionDigits:2})}
+function formVals(form){const v=Object.fromEntries(new FormData(form));form.querySelectorAll('[data-num]').forEach(el=>{if(el.name&&el.name in v)v[el.name]=String(num(el.value))});return v}
+const MONA='type="text" inputmode="decimal" data-num data-money autocomplete="off" placeholder="R$ 0,00"';
+const fmtMoneyIn=n=>{if(n===''||n==null)return '';const x=num(n);return isNaN(x)?'':'R$ '+x.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})};
+// Máscara de dinheiro ao digitar: 129000 → R$ 129.000 ; ao sair do campo → R$ 129.000,00
+function maskMoney(el){const v=el.value,pos=el.selectionStart??v.length,before=v.slice(0,pos).replace(/[^\d,]/g,'').length;
+ let t=v.replace(/[^\d,]/g,'');const ci=t.indexOf(',');let int=ci<0?t:t.slice(0,ci),dec=ci<0?'':t.slice(ci+1).replace(/,/g,'').slice(0,2);
+ int=int.replace(/^0+(?=\d)/,'');const out=(int||ci>=0)?'R$ '+((int||'0').replace(/\B(?=(\d{3})+(?!\d))/g,'.'))+(ci>=0?','+dec:''):'';
+ el.value=out;let k=0,i=0;for(;i<out.length&&k<before;i++)if(/[\d,]/.test(out[i]))k++;if(out&&i<3)i=3;try{el.setSelectionRange(i,i)}catch{}}
+document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('[data-money]'))maskMoney(e.target)},true);
+const NUMA='type="text" inputmode="decimal" data-num pattern="[0-9.,\\s]*" title="Use números, ex.: 129.900 ou 1,79"';
+document.addEventListener('focusout',e=>{const t=e.target;if(t.matches&&t.matches('[data-num]')&&t.value.trim()){const n=num(t.value);if(!isNaN(n))t.value=t.matches('[data-money]')?fmtMoneyIn(n):fmtNum(n)}});
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2800)}
+
+/* ---------- constantes ---------- */
+const KEY='autox-v1',THEME_KEY='autox-tema';
+const EXP_CATS=['Mecânica','Funilaria','Pintura','Pneus','Estética','Higienização','Documentação','Transporte','Peças','Acessórios','Outros'];
+const FILE_CATS=['Foto','Contrato assinado','Nota fiscal de entrada','Nota fiscal de saída','CRV / CRLV','Laudo','Comprovante de pagamento','Outro documento'];
+const PAY=['À vista','Financiamento contratado pelo cliente','Parcelado direto com a loja','Troca com diferença','Outro'];
+const STATUS_STOCK=['Disponível','Reservado','Em preparação'];
+const CHECK={
+ 'Exterior':['Pintura e lataria','Para-choques','Vidros e retrovisores','Pneus','Faróis e lanternas'],
+ 'Mecânica':['Motor','Câmbio','Freios','Suspensão','Ar-condicionado'],
+ 'Interior':['Bancos e forração','Painel e multimídia','Cintos de segurança'],
+ 'Documentos':['Chassi e motor conferidos','Débitos e multas consultados','Manual e chave reserva']
+};
+const CHECK_ITEMS=Object.values(CHECK).flat();
+const DED=['Funilaria e pintura','Pneus','Mecânica','Estética/higienização','Documentação'];
+const DED_CAT={'Funilaria e pintura':'Funilaria','Pneus':'Pneus','Mecânica':'Mecânica','Estética/higienização':'Estética','Documentação':'Documentação'};
+const SERVICES=['Transferência','Licenciamento','Comunicação de venda','Baixa de gravame','2ª via de CRV','Vistoria ECV'];
+
+/* ---------- dados demonstrativos ---------- */
+function seed(){
+ return {
+  cars:[],sales:[],evaluations:[],inspections:[],clients:[],
+  desp:despSeed(),
+  settings:{raio:100,fipeToken:'',storeName:'Minha Loja',sellers:[],loja:{razao:'',cnpj:'',ie:'',phone:'',email:'',cep:'',address:'',number:'',complement:'',district:'',city:'',uf:'SP'}}
+ };
+}
+function migrate(d){
+ const s=seed();d=d&&typeof d==='object'?d:{};
+ for(const k of Object.keys(s))if(d[k]==null)d[k]=s[k];
+ d.settings={...s.settings,...d.settings};d.settings.loja={...s.settings.loja,...d.settings.loja};
+ for(const k of Object.keys(s.desp))if(!d.desp[k])d.desp[k]=s.desp[k];
+ d.cars.forEach(c=>{c.origin=c.origin==='Consignado'?'Consignado':'Compra';c.expenses??=[];c.expenses.forEach(e=>{e.cat??='Outros';e.date??=c.entry||today()});c.files??=[];c.docs??='Pendente';c.km??=0;c.color??='';c.market??=(c.mkt>0?[{id:uid(),fonte:'Outro',cidade:'',dist:0,ano:'',km:0,preco:c.mkt,link:'',data:today()}]:[]);delete c.mkt;if(c.fipeErr&&!c.fipeErr.at)delete c.fipeErr;if(!c.entry)c.entry=daysAgo(+c.days||0);delete c.days;delete c.portals;delete c.renave});
+ d.sales.forEach(x=>{x.payments??=(x.received?[{date:x.date,value:x.received}]:[]);x.pay??=''});
+ return d;
+}
+let data=migrate(null),booted=false;
+
+/* ---------- estado e helpers ---------- */
+let page='Dashboard',query='';
+const ui={vistCar:null,stf:''};
+const groups={
+ 'GESTÃO DA LOJA':[['Dashboard','▦'],['Avaliações','⚖'],['Estoque de veículos','▤'],['Clientes','☺'],['Vistorias','✓'],['Vendas','↗'],['Financeiro','＄']],
+ 'DOCUMENTAÇÃO':[['Patrick Despachante','▧']],
+ 'ADMINISTRAÇÃO':[['Configurações','⚙']]
+};
+const DESP='Patrick Despachante';
+const car=id=>data.cars.find(c=>c.id===Number(id));
+const extra=c=>sum(c.expenses,e=>e.value),cost=c=>c.cost+extra(c);
+const saleOf=c=>data.sales.find(s=>s.car===c.id);
+const result=s=>{const c=car(s.car);return s.price-(c?cost(c):0)-s.commission};
+const stockCars=()=>data.cars.filter(c=>c.status!=='Vendido');
+const sellers=()=>[...new Set([...(NET.equipe||[]).filter(u=>u.perfil!=='auxiliar').map(u=>u.nome),...(data.settings.sellers||[])])];
+const loja=()=>data.settings.loja;
+const cityLabel=()=>{const L=loja();return L.city?L.city+(L.uf?' - '+L.uf:''):''};
+function daysIn(c){const s=saleOf(c),end=s?s.date:today();return Math.max(0,Math.round((new Date(end+'T12:00')-new Date((c.entry||today())+'T12:00'))/864e5))}
+function persist(){save();render()}
+function go(p,st={}){if(!podePagina(p))p='Dashboard';page=p;query='';Object.assign(ui,st);render();window.scrollTo(0,0)}
+function toggleTheme(){const d=document.body.classList.toggle('dark');try{localStorage.setItem(THEME_KEY,d?'dark':'light')}catch{}}
+try{if(localStorage.getItem(THEME_KEY)==='dark')document.body.classList.add('dark')}catch{}
+function tiles7(a){return tiles(a).replace('<div class="cards">','<div class="cards seven">')}
+function tiles(a){return '<div class="cards">'+a.map(([k,v,n,on])=>`<div class="tile${on?' link':''}"${on?` onclick="${on}"`:''}><small>${k}</small><strong>${v}</strong><small>${n||''}</small></div>`).join('')+'</div>'}
+function table(head,rows,right=[]){return `<div class="scroll"><table><thead><tr>${head.map((h,i)=>`<th${right.includes(i)?' class="r"':''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>`<td${right.includes(i)?' class="r"':''}>${v}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${head.length}">Nenhum registro.</td></tr>`}</tbody></table></div>`}
+const TAGC={ok:['Concluída','Apto','Anexado','Ativo','Concluído','Aprovada','Aprovado','Convertida','Disponível','Entregue','✓ Disponível','Quitada'],warn:['Aguardando pagamento','Enviado','Enviada','Em cotação','Aguardando escritório','Pendente','Em andamento','Em análise','Rascunho','Com ressalvas','Em preparação','Solicitado','Reservado','Saldo a receber','Em análise pelo DETRAN','Novo'],bad:['Cancelada','Documento pendente','Cancelado','Recusada','Reprovado'],purple:['Aguardando baixa do gravame','Consignado'],cold:['Vendido','Compra']};
+function tag(s,cls){if(!cls)cls=Object.keys(TAGC).find(k=>TAGC[k].includes(s))||'';return `<span class="tag ${cls}">${esc(s)}</span>`}
+function bars(list){const max=Math.max(1,...list.map(x=>x[1]));return list.map(([l,v,d])=>`<div class="row"><small>${esc(l)}</small><b>${d??v}</b></div><div class="bar"><i style="width:${Math.max(0,v/max*100)}%"></i></div>`).join('')}
+
+/* ---------- formulários ---------- */
+function modal(title,body,fn,opts={}){
+ const d=$('dlg');d.className=opts.wide?'wide':'';
+ d.innerHTML=`<div class="row"><h2>${title}</h2><button type="button" class="secondary" onclick="dlg.close()">×</button></div>`+(fn?`<form>${body}<div class="row" style="margin-top:16px"><button>${opts.ok||'Salvar'}</button><button type="button" class="secondary" onclick="dlg.close()">Cancelar</button></div></form>`:body);
+ if(fn)d.querySelector('form').onsubmit=e=>{e.preventDefault();if(fn(formVals(e.target),e.target)!==false){d.close();persist();if(opts.after)setTimeout(opts.after,0)}};
+ ui.dlgDirty=false;d.removeAttribute('data-car');d.removeAttribute('data-proc');if(!d.open)d.showModal();return d;
+}
+function input(n,l,v='',type='text',attrs=''){const opt=attrs.includes('optional'),isM=type==='money',isN=type==='number'||isM;attrs=attrs.replace('optional','');if(isN)attrs=attrs.replace(/max="[^"]*"/,'');return `<label>${l}<input ${opt?'':'required'} name="${n}" ${isM?MONA:isN?NUMA:`type="${type}"`} value="${esc(isM?fmtMoneyIn(v):isN?fmtNum(v):v)}" ${attrs}></label>`}
+function select(n,l,opts,v,optional=false){return `<label>${l}<select name="${n}" ${optional?'':'required'}>${opts.map(o=>Array.isArray(o)?o:[o,o]).map(([k,t])=>`<option value="${esc(k)}" ${String(k)===String(v)?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`}
+
+/* ---------- render ---------- */
+// Atualizações em segundo plano não redesenham a tela enquanto há formulário sendo preenchido.
+function bgRender(){if($('dlg').open||ui.dirty){ui.pendingRender=true;return}render()}
+document.addEventListener('input',e=>{if($('content').contains(e.target))ui.dirty=true;if($('dlg').contains(e.target))ui.dlgDirty=true},true);
+function render(){if(!me)return;ui.dirty=false;ui.pendingRender=false;if(!podePagina(page))page='Dashboard';
+ $('heading').textContent=page;$('storeLine').textContent=data.settings.storeName+' • AutoX Essencial';
+ const views={'Dashboard':vDash,'Estoque de veículos':vStock,'Clientes':vClients,'Avaliações':vEval,'Vistorias':vVist,'Vendas':vSales,'Financeiro':vMoney,[DESP]:vDisp,'Configurações':vConf};
+ $('content').innerHTML=bannerLic()+(views[page]||vDash)();
+ const pd=pendingDocs().length;
+ $('nav').innerHTML=Object.entries(groups).map(([g,ps])=>[g,ps.filter(([p])=>podePagina(p))]).filter(([g,ps])=>ps.length).map(([g,ps])=>`<small>${g}</small>`+ps.map(([p,ic])=>`<button class="${p===page?'active':''}" onclick="go('${p}')">${ic} &nbsp; ${p}${p===DESP&&pd?`<span class="badge" title="Documentos pendentes">${pd}</span>`:''}</button>`).join('')).join('');
+ if(page==='Vistorias')vistScore();
+ if(page==='Configurações')dbInfo();
+ loadThumbs();renderUserbox();
+}
+
+/* ===== Dashboard ===== */
+function monthly(n){const out=[],d=new Date();for(let i=n-1;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1),k=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0');const S=data.sales.filter(s=>s.date.slice(0,7)===k);
+ out.push({k,label:x.toLocaleDateString('pt-BR',{month:'short'}).replace('.',''),full:x.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}),n:S.length,rev:sum(S,s=>s.price),res:sum(S,result),cost:sum(S,s=>car(s.car)?cost(car(s.car)):0),com:sum(S,s=>s.commission)})}return out}
+function niceStep(v){if(v<=0)return 1;const p=10**Math.floor(Math.log10(v)),m=v/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p}
+function chartMonthly(M){
+ const W=680,H=250,L=64,R=8,T=12,B=40,iw=W-L-R,ih=H-T-B;
+ const mx=Math.max(1,...M.map(m=>Math.max(m.rev,m.res))),mn=Math.min(0,...M.map(m=>m.res)),step=niceStep((mx-mn)/4),hi=Math.ceil(mx/step)*step,lo=Math.floor(mn/step)*step;
+ const y=v=>T+ih*(hi-v)/(hi-lo),ticks=[];for(let t=lo;t<=hi+step/2;t+=step)ticks.push(t);
+ const gw=iw/M.length,bw=Math.min(28,(gw-18)/2),r=v=>Math.min(4,Math.abs(y(0)-y(v))/2);
+ const barPath=(x,v)=>{const y0=y(0),y1=y(v),h=Math.abs(y0-y1);if(h<.5)return '';const rr=r(v);return v>=0?`M${x},${y0}V${y1+rr}Q${x},${y1} ${x+rr},${y1}H${x+bw-rr}Q${x+bw},${y1} ${x+bw},${y1+rr}V${y0}Z`:`M${x},${y0}V${y1-rr}Q${x},${y1} ${x+rr},${y1}H${x+bw-rr}Q${x+bw},${y1} ${x+bw},${y1-rr}V${y0}Z`};
+ return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Vendas e resultado direto por mês"><g class="grid">${ticks.map(t=>`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}"${t===0?' style="stroke:var(--muted);stroke-opacity:.6"':''}></line>`).join('')}</g>
+ <g class="axis">${ticks.map(t=>`<text x="${L-8}" y="${y(t)+4}" text-anchor="end">${kfmt(t)}</text>`).join('')}${M.map((m,i)=>`<text x="${L+gw*i+gw/2}" y="${H-B+18}" text-anchor="middle">${m.label}</text><text x="${L+gw*i+gw/2}" y="${H-B+33}" text-anchor="middle" style="font-size:10px">${m.n} venda${m.n===1?'':'s'}</text>`).join('')}</g>
+ ${M.map((m,i)=>{const x0=L+gw*i+(gw-(bw*2+2))/2;return `<g class="m" data-i="${i}"><rect class="hit" x="${L+gw*i+2}" y="${T}" width="${gw-4}" height="${ih}" rx="6"></rect><path class="s1" style="fill:var(--s1)" d="${barPath(x0,m.rev)}"></path><path style="fill:var(--s2)" d="${barPath(x0+bw+2,m.res)}"></path></g>`}).join('')}</svg></div>
+ <div class="legend"><span><i style="background:var(--s1)"></i>Vendas (valor vendido)</span><span><i style="background:var(--s2)"></i>Resultado direto</span></div>`;
+}
+function chartHover(M){const box=document.querySelector('.chart');if(!box)return;const tip=$('ctip');
+ box.querySelectorAll('g.m').forEach(g=>{const m=M[+g.dataset.i];
+  g.onmousemove=e=>{tip.innerHTML=`<b>${m.full}</b><br>${m.n} venda(s)<br>Vendas: ${money(m.rev)}<br>Custo + comissões: ${money(m.cost+m.com)}<br>Resultado direto: ${money(m.res)}${m.rev?` (${Math.round(m.res/m.rev*100)}%)`:''}`;tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'};
+  g.onmouseleave=()=>{tip.style.display='none'}})}
+function vDashAdmin(){
+ const st=stockCars(),S=data.sales,mk=today().slice(0,7),SM=S.filter(s=>s.date.slice(0,7)===mk);
+ const rev=sum(S,s=>s.price),rec=sum(S,s=>s.received),avg=st.length?Math.round(sum(st,daysIn)/st.length):0,soldAvg=S.length?Math.round(sum(S,s=>car(s.car)?daysIn(car(s.car)):0)/S.length):0;
+ const P=procs(),open=P.filter(p=>!['Concluído','Cancelado'].includes(p.status)),pend=pendingDocs(),M=monthly(6);
+ const monthName=new Date().toLocaleDateString('pt-BR',{month:'long'});
+ const alerts=[
+  [st.filter(c=>daysIn(c)>=60).length,'veículo(s) com 60+ dias em estoque',`go('Estoque de veículos')`],
+  [st.filter(c=>!lastInsp(c.id)).length,'veículo(s) em estoque sem vistoria',`go('Vistorias')`],
+  [data.evaluations.filter(e=>e.status==='Em análise').length,'avaliação(ões) aguardando decisão',`go('Avaliações')`],
+  [S.filter(s=>s.received<s.price).length,'venda(s) com saldo a receber',`go('Financeiro')`],
+  [st.filter(c=>c.origin==='Consignado'&&c.consign?.start&&c.consign.term&&(c.consign.term-Math.floor((Date.now()-new Date(c.consign.start))/864e5))<=10).length,'consignação(ões) vencendo em até 10 dias',`go('Estoque de veículos')`],
+  [S.filter(s=>!procs().some(p=>p.carId===s.car&&p.service==='Transferência'&&p.status!=='Cancelado')).length,'venda(s) sem processo de transferência',`go('Vendas')`]
+   ,[data.cars.length&&(!data.settings.lastBackup||Date.now()-data.settings.lastBackup>15*864e5)?1:0,data.settings.lastBackup?'backup com mais de 15 dias: faça um novo':'backup ainda não realizado',`go('Configurações')`]
+ ].filter(a=>a[0]>0);
+ setTimeout(()=>chartHover(M),0);
+ const start=!data.cars.length&&!data.sales.length?`<div class="panel" style="margin-bottom:16px;border-color:#2563eb"><h2>Bem-vindo ao AutoX 👋</h2><p style="margin-top:0">Para começar:</p><p class="row" style="justify-content:flex-start;margin:6px 0"><b>1.</b> Preencha os dados da loja e os vendedores <button class="secondary sm" onclick="go('Configurações')">Configurações</button></p><p class="row" style="justify-content:flex-start;margin:6px 0"><b>2.</b> Cadastre os veículos do estoque <button class="secondary sm" onclick="editCar()">+ Cadastrar veículo</button></p><p class="row" style="justify-content:flex-start;margin:6px 0"><b>3.</b> Cadastre seus clientes <button class="secondary sm" onclick="go('Clientes')">Clientes</button></p><p class="muted" style="margin-bottom:0">Tudo o que você cadastrar, incluindo fotos e documentos anexados, fica salvo no banco de dados deste computador.</p></div>`:'';
+ return start+`<div class="hero row"><div><h1>Visão geral da loja</h1><p>Estoque, custos, vendas e documentação num só lugar.</p></div><div class="shortcuts"><button class="ghost" onclick="editCar()">+ Cadastrar veículo</button><button class="ghost" onclick="newSale()">↗ Registrar venda</button><button class="yellow" onclick="go('${DESP}',{dtab:'processos'});newProcess()">▧ Solicitar documentação</button></div></div>`
+ +tiles7([
+  ['Veículos em estoque',st.length,`${st.filter(c=>c.status==='Disponível').length} disponíveis • ${st.filter(c=>c.origin==='Consignado').length} consignado(s)`,`go('Estoque de veículos')`],
+  ['Capital investido em estoque',money(sum(st.filter(c=>c.origin!=='Consignado'),cost)),'Aquisição + despesas (exceto consignados)'],
+  ['Despesas com veículos',money(sum(st,extra)),'Do estoque atual • '+money(sum(data.cars,extra))+' no histórico',`go('Financeiro')`],
+  [`Vendas em ${monthName}`,money(sum(SM,s=>s.price)),SM.length+' venda(s) no mês',`go('Vendas')`],
+  ['Resultado direto no mês',`<span class="${sum(SM,result)>=0?'green':'red'}">${money(sum(SM,result))}</span>`,'Total acumulado: '+money(sum(S,result))],
+  ['A receber',money(rev-rec),S.filter(s=>s.received<s.price).length+' venda(s) com saldo',`go('Financeiro')`],
+  ['Tempo médio de estoque',avg+' dias',`Vendidos: ${soldAvg} dias da entrada à venda`]])
+ +`<div class="two"><div class="panel"><div class="row"><h2 style="margin:0">Vendas e resultado por mês</h2><small>Últimos 6 meses</small></div><div style="margin-top:12px">${M.some(m=>m.n)?chartMonthly(M):'<p class="muted empty" style="padding:60px 0">Nenhuma venda registrada nos últimos 6 meses. O gráfico aparece aqui assim que você registrar vendas.</p>'}</div>
+ <details style="margin-top:10px"><summary class="muted">Ver em tabela</summary>${table(['Mês','Vendas','Valor vendido','Resultado direto'],M.map(m=>[m.full,m.n,money(m.rev),money(m.res)]),[1,2,3])}</details></div>
+ <div class="panel"><h2>Pendências</h2>${alerts.map(([n,t,on])=>`<p class="row" style="margin:8px 0"><span><b>${n}</b> ${t}</span><button class="secondary sm" onclick="${on}">Ver</button></p>`).join('')||'<p class="muted">Tudo em dia.</p>'}</div></div>`
+ +`<div class="two" style="grid-template-columns:1fr 1fr"><div class="panel"><div class="row"><h2 style="margin:0">Processos em andamento no despachante</h2><button class="secondary sm" onclick="go('${DESP}',{dtab:'processos',dst:'',dq:''})">Ver todos</button></div>
+ ${open.slice(0,6).map(p=>`<div class="proc" onclick="procDetail(${p.id})">${plateB(p.plate)}<span class="grow"><b>${esc(p.service)}</b><br><small>${num6(p.num)} • ${esc(p.client)}</small></span>${tag(p.status)}</div>`).join('')||'<p class="muted">Nenhum processo em andamento.</p>'}</div>
+ <div class="panel pendbox"><div class="row"><h2 style="margin:0">⚠ Documentos pendentes (${pend.length})</h2></div>${pend.slice(0,6).map(({p,d})=>`<div class="pendrow">${plateB(p.plate)}<span class="grow">${esc(d.name)}<br><small>${num6(p.num)} • ${esc(p.service)}</small></span>${attachInput(p.id,d.id)}</div>`).join('')||'<p class="muted">Nenhum documento pendente.</p>'}</div></div>`
+ +`<div class="panel"><div class="row"><h2 style="margin:0">Há mais tempo em estoque</h2><button class="secondary sm" onclick="go('Estoque de veículos')">Ver estoque</button></div>${table(['Veículo','Dias','Custo total','Preço de venda','Margem potencial','Status'],[...st].sort((a,b)=>daysIn(b)-daysIn(a)).slice(0,5).map(c=>[`<a href="#" class="carlink" onclick="carDetail(${c.id});return false">${esc(c.name)}</a><br><small>${esc(c.plate)}</small>`,daysIn(c),money(cost(c)),money(c.price),`<b class="${c.price>=cost(c)?'green':'red'}">${money(c.price-cost(c))}</b>`,tag(c.status)]),[1,2,3,4])}</div>`;
+}
+
+/* ===== Estoque ===== */
+function lastInsp(id){return data.inspections.filter(i=>i.carId===id).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id)[0]}
+function inspStats(i){const v=Object.values(i.items);return{ok:v.filter(x=>x==='ok').length,at:v.filter(x=>x==='atencao').length,rp:v.filter(x=>x==='reprovado').length,total:v.length}}
+function inspResult(i){const s=inspStats(i);return s.rp?'Reprovado':s.at?'Com ressalvas':'Aprovado'}
+const fipeModel=f=>`${f.marca} ${f.modelo} • ${f.ano>3000?'Zero KM':f.ano}${f.combustivel?' • '+f.combustivel:''}`;
+function fipeCell(c){
+ const m=mktStats(c),mk=m?`<br><small>Região (${m.R} km): <b>${money(m.avg)}</b> • ${m.n} anúncio${m.n>1?'s':''}</small>`:`<br><small class="muted">Região: <a href="#" onclick="carDetail(${c.id},'mercado');return false">sem pesquisa</a></small>`;
+ if(c.fipe){const f=c.fipe;return `${money(f.valor)} <small>${esc(f.mes)}</small>${c.fipeErr?' <small title="A última atualização falhou; valor da consulta anterior">⚠</small>':''}<br><small class="fmodel" title="Modelo consultado: ${esc(fipeModel(f))}">${esc(fipeModel(f))}</small>${f.aprox?' '+tag('ano aproximado','warn'):''}<br><small>preço a ${Math.round(c.price/f.valor*100)}% da FIPE</small>${mk}`}
+ if(c.fipeErr)return `${tag(c.fipeErr.net?'Sem conexão':'Não localizado','warn')} <button class="secondary sm" onclick="${c.fipeErr.net?`refreshFipe(${c.id})`:`editCar(${c.id})`}">${c.fipeErr.net?'Tentar':'Ajustar'}</button>${mk}`;
+ return (fipeState.net?`${tag('Aguardando conexão','warn')}`:'<small>Consultando FIPE…</small>')+mk;
+}
+const originTag=c=>c.origin==='Consignado'?tag('Consignado'):tag('Compra');
+function stockTable(){
+ const q=query.toLowerCase(),L=stockCars().filter(c=>(c.name+' '+c.plate+' '+c.color).toLowerCase().includes(q)&&(!ui.stf||c.status===ui.stf||(ui.stf==='Consignado'&&c.origin==='Consignado')));
+ return tableHide(['Custo total','Margem potencial'],!can('custos'),['Veículo','Entrada','Custo total','Preço de venda','FIPE / média regional','Margem potencial','Dias','Vistoria','Tipo','Status','Ações'],
+  L.map(c=>{const ins=lastInsp(c.id),mg=c.price-cost(c);return [
+   `<a href="#" class="carlink" onclick="carDetail(${c.id});return false">${esc(c.name)}</a><br><small>${esc(c.plate)}${c.km?' • '+km(c.km):''}${c.color?' • '+esc(c.color):''}${c.files.length?' • 📎 '+c.files.length:''}</small>`,fdate(c.entry),
+   `<b>${money(cost(c))}</b><br><small>${money(c.cost)} + ${money(extra(c))} desp.</small>`,money(c.price),fipeCell(c),
+   `<b class="${mg>=0?'green':'red'}">${money(mg)}</b><br><small>${c.price?Math.round(mg/c.price*100)+'% do preço':''}</small>`,`<b class="${daysIn(c)>=60?'red':''}">${daysIn(c)}</b>`,ins?tag(inspResult(ins)):'<small>—</small>',originTag(c),tag(c.status),
+   `<button class="sm" onclick="carDetail(${c.id})">Ficha</button> ${can('custos')?`<button class="secondary sm" onclick="carDetail(${c.id},'despesas')">+ Despesa</button> `:''}${can('editarVeiculo')?`<button class="secondary sm" onclick="editCar(${c.id})">Editar</button>`:''}${c.status!=='Vendido'&&can('vendas')&&!can('custos')?`<button class="secondary sm" onclick="newSale(${c.id})">Vender</button>`:''}`]}),[6])
+}
+function vStock(){
+ const st=stockCars();
+ return `<div class="row"><div class="row" style="justify-content:flex-start;flex:1"><input placeholder="🔍 Buscar modelo, placa ou cor" value="${esc(query)}" oninput="query=this.value;$('rows').innerHTML=stockTable()" style="width:340px;max-width:100%">
+ <select onchange="ui.stf=this.value;$('rows').innerHTML=stockTable()"><option value="">Todos os status</option>${[...STATUS_STOCK,'Consignado'].map(s=>`<option ${s===ui.stf?'selected':''}>${s}</option>`).join('')}</select></div>${can('editarVeiculo')?'<button onclick="editCar()">+ Cadastrar veículo</button>':''}</div>`
+ +(can('custos')?tiles([['Em estoque',st.length],['Custo total do estoque',money(sum(st,cost)),'Inclui repasse de consignados'],['Despesas lançadas',money(sum(st,extra))],['Margem potencial',money(sum(st,c=>c.price-cost(c))),'Se vender pelo preço atual'],['Tempo médio',(st.length?Math.round(sum(st,daysIn)/st.length):0)+' dias']]):tiles([['Em estoque',st.length],['Disponíveis',st.filter(c=>c.status==='Disponível').length],['Reservados',st.filter(c=>c.status==='Reservado').length],['Tempo médio',(st.length?Math.round(sum(st,daysIn)/st.length):0)+' dias']]))
+ +fipeBanner()+`<div class="panel" id="rows">${stockTable()}</div><p class="muted">Clique no veículo para abrir a ficha completa: despesas, FIPE e mercado, vistoria, partes, documentos, fotos e contrato. A Tabela FIPE é consultada no cadastro e atualizada automaticamente toda semana. A média regional é estimada automaticamente pela FIPE e pela quilometragem; se você registrar anúncios reais na aba "FIPE e mercado", a média deles passa a valer. Veículos vendidos ficam em Vendas.</p>`}
+
+/* ----- Tabela FIPE: consulta automática (API pública parallelum; servidor v1 com o v2 de reserva) ----- */
+const FIPE_V1='https://parallelum.com.br/fipe/api/v1/carros',FIPE_V2='https://fipe.parallelum.com.br/api/v2/cars',FC_KEY='autox-fipecache';
+const fipeState={running:false,net:false,last:null};
+// Listas de marcas, modelos e anos ficam guardadas no navegador durante o mês (economiza o limite diário da API). Preços não são guardados.
+let fipeCache={};try{const x=JSON.parse(localStorage.getItem(FC_KEY)||'{}');if(x.m===today().slice(0,7))fipeCache=x.d||{}}catch{}
+function saveFipeCache(){try{localStorage.setItem(FC_KEY,JSON.stringify({m:today().slice(0,7),d:fipeCache}))}catch{try{localStorage.removeItem(FC_KEY)}catch{}}}
+class FipeNetErr extends Error{}
+const toV2=p=>p.replace('/marcas','/brands').replace('/modelos','/models').replace('/anos','/years');
+function normV2(path,r){const L=x=>(x||[]).map(i=>({codigo:i.code,nome:i.name}));
+ if(/\/anos\/[^/]+$/.test(path))return{Valor:r.price,Marca:r.brand,Modelo:r.model,AnoModelo:r.modelYear,Combustivel:r.fuel,CodigoFipe:r.codeFipe,MesReferencia:r.referenceMonth};
+ if(/\/modelos$/.test(path))return{modelos:L(r)};return L(r)}
+async function fetchJSON(url,headers){
+ if(window.api){const r=await window.api.httpGet(url,headers);if(r.status===404)return{nf:true};if(!r.ok)throw new FipeNetErr(r.status===429?'limite diário de consultas atingido':r.status?'erro '+r.status:(r.error||'sem conexão'));try{return JSON.parse(r.text)}catch{throw new FipeNetErr('resposta inválida')}}
+ const ac=new AbortController(),t=setTimeout(()=>ac.abort(),12000);
+ try{const r=await fetch(url,{signal:ac.signal,headers});if(r.status===404)return{nf:true};if(!r.ok)throw new FipeNetErr(r.status===429?'limite diário de consultas atingido':'erro '+r.status);return await r.json()}
+ catch(e){if(e instanceof FipeNetErr)throw e;throw new FipeNetErr(e.name==='AbortError'?'tempo de resposta esgotado':'sem conexão')}
+ finally{clearTimeout(t)}
+}
+async function fget(path){
+ if(fipeCache[path])return fipeCache[path];
+ let res=null;const errs=[];
+ try{res=await fetchJSON(FIPE_V1+path)}catch(e){errs.push('principal: '+e.message)}
+ if(!res||res.nf){try{const tk=data.settings.fipeToken,r=await fetchJSON(FIPE_V2+toV2(path),tk?{'X-Subscription-Token':tk}:undefined);if(r&&!r.nf)res=normV2(path,r);else if(!res)res=r}catch(e){errs.push('reserva: '+e.message)}}
+ if(!res)throw new FipeNetErr('Sem acesso à API da FIPE ('+errs.join('; ')+').');
+ if(res.nf)throw new Error('Não encontrado na FIPE.');
+ if(!/\/anos\/[^/]+$/.test(path)){fipeCache[path]=res;saveFipeCache()}
+ return res;
+}
+const parseBRL=s=>typeof s==='number'?s:+String(s).replace(/[^\d,]/g,'').replace(',','.');
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const toks=s=>norm(s).split(/[^a-z0-9]+/).filter(Boolean);
+const toFipe=(r,extra={})=>({valor:parseBRL(r.Valor),codigo:r.CodigoFipe,mes:String(r.MesReferencia).trim(),marca:r.Marca,modelo:r.Modelo,ano:+r.AnoModelo,combustivel:r.Combustivel,consulta:today(),...extra});
+// Identifica marca, modelo e ano a partir do nome cadastrado ("Honda Civic EXL 2022") e consulta a FIPE.
+async function fipeAuto(name){
+ const t=toks(name),yr=(String(name).match(/\b(19|20)\d{2}\b/g)||[]).pop(),zero=/\b0\s?km\b/i.test(name),diesel=t.includes('diesel');
+ const marcas=await fget('/marcas');
+ const brand=marcas.find(m=>{const mt=toks(m.nome);return t.slice(0,2).some(x=>mt.includes(x))});
+ if(!brand)throw new Error('Marca não identificada no nome do veículo.');
+ const bt=toks(brand.nome),rest=t.filter(x=>!bt.includes(x)&&!/^(19|20)\d{2}$/.test(x)&&x!=='0km');
+ if(!rest.length)throw new Error('Informe o modelo no nome do veículo.');
+ const {modelos}=await fget(`/marcas/${brand.codigo}/modelos`);
+ const cands=[];
+ for(const m of modelos){const mt=toks(m.nome);if(!mt.some(y=>y===rest[0]||y.startsWith(rest[0])))continue;
+  const hits=rest.filter(x=>mt.some(y=>y===x||y.startsWith(x))).length;cands.push({m,hits,s:hits*10-mt.length*0.1})}
+ if(!cands.length)throw new Error(`Modelo "${rest[0]}" não localizado na FIPE (${brand.nome}).`);
+ cands.sort((a,b)=>b.s-a.s);
+ const target=zero?'32000':yr,pickFuel=L=>L.find(a=>diesel?/diesel/i.test(a.nome):/flex|gasolina/i.test(a.nome))||L[0];
+ // Entre as versões mais parecidas, usa a primeira que tem o ano informado.
+ for(const c of cands.filter(x=>x.hits===cands[0].hits).slice(0,5)){
+  const anos=await fget(`/marcas/${brand.codigo}/modelos/${c.m.codigo}/anos`);
+  const exact=target?anos.filter(a=>String(a.codigo).startsWith(target+'-')):[];
+  if(exact.length)return toFipe(await fget(`/marcas/${brand.codigo}/modelos/${c.m.codigo}/anos/${pickFuel(exact).codigo}`),{auto:true,aprox:false});
+ }
+ const best=cands[0].m,anos=await fget(`/marcas/${brand.codigo}/modelos/${best.codigo}/anos`),used=anos.filter(a=>!String(a.codigo).startsWith('32000'));
+ const ano=(target?[...used].sort((a,b)=>Math.abs(+String(a.codigo).split('-')[0]-target)-Math.abs(+String(b.codigo).split('-')[0]-target)):used)[0]||anos[0];
+ if(!ano)throw new Error('Ano não localizado na FIPE.');
+ return toFipe(await fget(`/marcas/${brand.codigo}/modelos/${best.codigo}/anos/${ano.codigo}`),{auto:true,aprox:!!target});
+}
+async function refreshFipe(id,quiet){
+ const c=car(id);if(!c)return;
+ try{c.fipe=await fipeAuto(c.name);delete c.fipeErr;fipeState.net=false;if(!quiet)toast('FIPE atualizada: '+money(c.fipe.valor))}
+ catch(e){const net=e instanceof FipeNetErr;if(net)fipeState.net=true;c.fipeErr={date:today(),at:Date.now(),net,msg:e.message};if(!quiet)toast('FIPE: '+e.message)}
+ save();if(quiet)bgRender();else render();if($('dlg').open&&$('dlg').dataset.car==id&&!ui.dlgDirty)carDetail(id,$('dlg').dataset.tab);
+}
+// Atualização automática: ao abrir o sistema, a cada 15 minutos e quando a internet volta.
+// Consulta veículos sem FIPE, com consulta de mais de 7 dias, ou com erro (sem conexão: tenta de novo em 15 min).
+async function autoFipeStock(force,retryAll){
+ if(fipeState.running)return;
+ const week=d=>!d||(Date.now()-new Date(d+'T12:00'))>7*864e5;
+ const due=c=>c.status!=='Vendido'&&(force||(retryAll&&c.fipeErr)||(!c.fipe&&!c.fipeErr)||(c.fipe&&week(c.fipe.consulta))||(c.fipeErr&&(c.fipeErr.net?Date.now()-(c.fipeErr.at||0)>15*6e4:c.fipeErr.date!==today())));
+ const L=data.cars.filter(due);if(!L.length){if(force)toast('Tabela FIPE já atualizada.');return}
+ fipeState.running=true;bgRender();let ok=0;
+ for(const c of L){await refreshFipe(c.id,true);if(c.fipeErr?.net)break;if(!c.fipeErr)ok++;await new Promise(r=>setTimeout(r,350))}
+ fipeState.running=false;fipeState.last=Date.now();save();bgRender();
+ if(force)toast(fipeState.net?'Sem acesso à API da FIPE. Veja o aviso no estoque.':`FIPE atualizada para ${ok} veículo(s).`);
+}
+function fipeBanner(){
+ const st=stockCars(),nf=st.filter(c=>c.fipeErr&&!c.fipeErr.net).length,ref=st.find(c=>c.fipe)?.fipe.mes;
+ if(fipeState.running)return '<p class="warnbox" style="background:var(--soft);color:inherit;border-color:var(--line)">🔄 Atualizando a Tabela FIPE…</p>';
+ if(fipeState.net||st.some(c=>c.fipeErr?.net))return `<div class="warnbox row"><span class="grow">⚠ <b>A consulta à FIPE não conseguiu acessar a internet.</b> Confira a conexão com a internet deste computador; redes de empresa com bloqueio de sites também podem impedir a consulta. Nova tentativa automática a cada 15 minutos.</span><button class="secondary sm" onclick="autoFipeStock(true)">Tentar agora</button></div>`;
+ return `<div class="row" style="margin:0 0 10px"><small class="muted">Tabela FIPE atualizada automaticamente toda semana${ref?' • referência '+esc(ref):''}${nf?` • <span class="red">${nf} veículo(s) não localizado(s): confira marca, modelo, versão e ano no nome, ou escolha a versão em Editar</span>`:''}</small><button class="secondary sm" onclick="autoFipeStock(true)">↻ Atualizar FIPE de todos</button></div>`;
+}
+async function fipeTest(){
+ const o=$('fipeTestOut');o.innerHTML='<p class="muted">Testando a conexão…</p>';const r=[],tk=data.settings.fipeToken;
+ for(const [n,u,h] of [['Servidor principal',FIPE_V1+'/marcas'],['Servidor reserva',FIPE_V2+'/brands',tk?{'X-Subscription-Token':tk}:undefined]]){const t0=Date.now();
+  try{const j=await fetchJSON(u,h);r.push([n,Array.isArray(j)&&j.length?`✓ respondendo (${j.length} marcas, ${Date.now()-t0} ms)`:'⚠ resposta inesperada',Array.isArray(j)&&j.length>0])}catch(e){r.push([n,'✗ '+e.message,false])}}
+ o.innerHTML=r.map(([n,m,ok])=>`<p style="margin:6px 0" class="${ok?'green':'red'}"><b>${n}:</b> ${esc(m)}</p>`).join('')+(r.some(x=>x[2])?'':'<p class="warnbox">Nenhum servidor respondeu. Confira a internet e abra este arquivo direto no Chrome, Edge ou Firefox (não na pré-visualização de outro aplicativo). Redes de empresa com bloqueio de sites também podem impedir a consulta.</p>');
+ if(r.some(x=>x[2])){fipeState.net=false;autoFipeStock(false,true)}
+}
+
+/* ----- Média regional: calculada só com anúncios reais pesquisados e registrados pela loja ----- */
+const MKT_SRC=['Webmotors','OLX','iCarros','Mercado Livre','Facebook Marketplace','Loja da região','Outro'];
+const raio=()=>data.settings.raio||100;
+function mktStats(c){
+ const R=raio(),L=(c.market||[]).filter(a=>+a.preco>0&&(+a.dist||0)<=R);if(!L.length)return null;
+ const p=L.map(a=>+a.preco).sort((a,b)=>a-b),n=p.length,avg=Math.round(sum(p,x=>x)/n),med=n%2?p[(n-1)/2]:(p[n/2-1]+p[n/2])/2;
+ const K=L.filter(a=>+a.km>0),avgKm=K.length?sum(K,a=>+a.km)/K.length:0;
+ const adj=avgKm&&c.km?Math.round(avg*(1+Math.max(-0.12,Math.min(0.12,-(c.km-avgKm)/10000*0.015)))/100)*100:null;
+ return{n,avg,med,min:p[0],max:p[n-1],avgKm,adj,R,old:L.filter(a=>a.data&&Date.now()-new Date(a.data+'T12:00')>45*864e5).length};
+}
+function mktLinks(c){const city=loja().city||'';return [['Webmotors','webmotors.com.br'],['OLX','olx.com.br'],['iCarros','icarros.com.br'],['Mercado Livre','mercadolivre.com.br']].map(([n,d])=>`<a class="btnlike secondary sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent('site:'+d+' '+c.name+' '+city)}">🔎 ${n}</a>`).join(' ')}
+function addMarket(id,form){const v=formVals(form),c=car(id);if(!(+v.preco>0))return alert('Informe o preço anunciado.');const link=(v.link||'').trim();
+ (c.market=c.market||[]).push({id:uid(),fonte:v.fonte,cidade:(v.cidade||'').trim(),dist:Math.max(0,Math.round(+v.dist||0)),ano:(v.ano||'').trim(),km:+v.km||0,preco:+v.preco,link:/^https?:\/\//i.test(link)?link:'',data:today()});
+ save();render();carDetail(id,'mercado');toast('Anúncio registrado na pesquisa de mercado.')}
+function removeMarket(id,aid){const c=car(id);if(!confirm('Excluir este anúncio da pesquisa?'))return;c.market=c.market.filter(a=>a.id!==aid);save();render();carDetail(id,'mercado')}
+function marketTab(c){
+ const f=c.fipe,m=mktStats(c),R=raio(),A=[...(c.market||[])].sort((a,b)=>String(b.data).localeCompare(a.data)),yr=(c.name.match(/\b(19|20)\d{2}\b/)||[''])[0];
+ const tile=(a,b,n)=>`<div class="tile"><small>${a}</small><strong>${b}</strong><small>${n}</small></div>`;
+ return `<div class="two mkt" style="margin:0 0 16px;grid-template-columns:1fr 1.45fr"><div class="panel"><div class="row"><h3 style="margin:0">Tabela FIPE</h3><span><button class="secondary sm" onclick="refreshFipe(${c.id})">↻ Atualizar agora</button> <button class="secondary sm" onclick="editCar(${c.id})">Escolher versão</button></span></div>
+ ${f?`<p style="margin:12px 0 4px"><b style="font-size:24px">${money(f.valor)}</b> <small>referência ${esc(f.mes)}</small></p><p style="margin:0"><small>Modelo consultado:</small><br><b>${esc(f.marca)} ${esc(f.modelo)}</b><br><small>Ano ${f.ano>3000?'Zero KM':f.ano}${f.combustivel?' • '+esc(f.combustivel):''} • código ${esc(f.codigo)} • consultado em ${fdate(f.consulta)} • ${f.auto?'identificado automaticamente':'versão escolhida manualmente'}</small></p>${f.aprox?'<p class="warnbox">⚠ O ano do nome não existe na FIPE para este modelo: foi usado o ano mais próximo. Confira ou escolha a versão.</p>':''}<p style="margin:8px 0 0">Seu preço: <b>${Math.round(c.price/f.valor*100)}% da FIPE</b></p>`:`<p class="${c.fipeErr?'red':'muted'}">${c.fipeErr?esc(c.fipeErr.msg):'Consulta em andamento…'}</p>`}
+ ${c.fipeErr&&f?`<p class="warnbox">A última atualização (${ftime(c.fipeErr.at||Date.now())}) falhou: ${esc(c.fipeErr.msg)} Mantido o valor da consulta anterior.</p>`:''}
+ <p style="margin:10px 0 0"><small class="muted">Atualização automática toda semana enquanto o veículo estiver em estoque.</small></p></div>
+ <div class="panel"><h3 style="margin:0">Média regional (anúncios até ${R} km)</h3>
+ ${m?`<div class="cards c3" style="margin:12px 0 8px">${tile('Média dos anúncios',money(m.avg),`${m.n} anúncio${m.n>1?'s':''} • mediana ${money(m.med)}`)}${tile('Faixa de preços',(/ mil$/.test(kfmt(m.min))&&/ mil$/.test(kfmt(m.max))?kfmt(m.min).replace(' mil','')+' a '+kfmt(m.max).replace('R$ ',''):kfmt(m.min)+' a '+kfmt(m.max)),`${money(m.min)} a ${money(m.max)}`)}${tile('Seu preço',Math.round(c.price/m.avg*100)+'%',`${c.price>=m.avg?'acima':'abaixo'} da média em ${money(Math.abs(c.price-m.avg))}`)}</div>
+ ${m.adj?`<p style="margin:0"><small><b>Estimativa</b> ajustada à quilometragem do seu veículo: <b>${money(m.adj)}</b>. Os anúncios têm em média ${km(Math.round(m.avgKm))}; ajuste de 1,5% a cada 10 mil km de diferença, limitado a ±12%.</small></p>`:''}
+ ${m.old?`<p class="warnbox">${m.old} anúncio(s) registrado(s) há mais de 45 dias: atualize a pesquisa.</p>`:''}`
+ :`<p class="muted">Nenhum anúncio registrado ainda. A média regional é calculada somente com os anúncios reais que você pesquisar e registrar abaixo. O sistema não gera valores de mercado por conta própria.</p>`}
+ <p style="margin:12px 0 0"><small>Pesquisar anúncios deste modelo${loja().city?' em '+esc(loja().city):''}:</small><br>${mktLinks(c)}</p></div></div>
+ <h3>Anúncios pesquisados (${A.length})</h3>
+ <form class="upbox mk" onsubmit="event.preventDefault();addMarket(${c.id},this)">${select('fonte','Fonte',MKT_SRC,'Webmotors')}<label>Cidade<input name="cidade" placeholder="${esc(loja().city||'Cidade')}"></label><label>Distância (km)<input name="dist" ${NUMA} value="0" required></label><label>Ano<input name="ano" inputmode="numeric" maxlength="4" placeholder="${yr}"></label><label>Km<input name="km" ${NUMA} placeholder="0"></label><label>Preço anunciado<input name="preco" ${MONA} required></label><label>Link (opcional)<input name="link" type="url" placeholder="https://"></label><button>+ Registrar</button></form>
+ ${table(['Registrado em','Fonte','Cidade','Distância','Ano','Km','Preço anunciado','',''],A.map(a=>[fdate(a.data),esc(a.fonte),esc(a.cidade||'—'),(+a.dist||0)>R?`${a.dist} km ${tag('fora do raio','warn')}`:(+a.dist||0)+' km',esc(a.ano||'—'),a.km?km(a.km):'—',money(a.preco),a.link?`<a href="${esc(a.link)}" target="_blank" rel="noopener" class="filelink">abrir anúncio</a>`:'',`<button class="secondary sm danger" onclick="removeMarket(${c.id},${a.id})">Excluir</button>`]),[6])}
+ <p class="muted">Registre anúncios de veículos comparáveis (mesmo modelo, versão e ano próximo). Anúncios acima de ${R} km ficam fora da média; o raio pode ser alterado em Configurações.</p>`;
+}
+function fipeBox(){return `<div class="fipebox"><div class="row"><b>🔎 Tabela FIPE (consulta automática)</b><small id="fipeStatus">Digite marca, modelo, versão e ano no nome do veículo.</small></div>
+ <div id="fipeOut"></div>
+ <details id="fipeManual"><summary>Modelo errado? Escolher a versão manualmente</summary>
+ <div class="grid3"><label>Marca<select id="fMarca"><option value="">Carregando…</option></select></label><label>Modelo<input id="fBusca" placeholder="Filtrar modelo…"><select id="fModelo" disabled><option>Escolha a marca</option></select></label><label>Ano / combustível<select id="fAno" disabled><option>Escolha o modelo</option></select></label></div></details></div>`}
+function fipeInit(form,c){
+ const st=$('fipeStatus'),m=$('fMarca'),mo=$('fModelo'),an=$('fAno');let modelos=[],marca='',timer,seq=0;
+ const fail=e=>{st.textContent=e.message||'Sem conexão com a API FIPE.';st.className='red'};
+ const ok=t=>{st.textContent=t;st.className=''};
+ const runAuto=async()=>{const n=form.name.value.trim();if(n.length<5)return;const my=++seq;ok('Consultando a FIPE…');
+  try{const f=await fipeAuto(n);if(my!==seq)return;form.fipeJson.value=JSON.stringify(f);fipeShow(form);ok('Encontrado automaticamente • confira o modelo consultado')}
+  catch(e){if(my===seq){fail(e instanceof FipeNetErr?{message:e.message+' Confira a internet.'}:e);form.fipeJson.value='';fipeShow(form)}}};
+ form.name.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(runAuto,800)});
+ form.addEventListener('input',e=>{if(e.target.name==='price')fipeShow(form)});
+ $('fipeManual').addEventListener('toggle',async function(){if(!this.open||m.options.length>1)return;
+  try{const ms=await fget('/marcas');m.innerHTML='<option value="">Selecione a marca</option>'+ms.map(x=>`<option value="${x.codigo}">${esc(x.nome)}</option>`).join('')}catch(e){m.innerHTML='<option>Indisponível</option>';fail(e)}});
+ const showModelos=()=>{const q=$('fBusca').value.toLowerCase();const l=modelos.filter(x=>x.nome.toLowerCase().includes(q));mo.innerHTML='<option value="">'+l.length+' modelos</option>'+l.map(x=>`<option value="${x.codigo}">${esc(x.nome)}</option>`).join('');mo.disabled=false};
+ m.onchange=async()=>{marca=m.value;mo.disabled=an.disabled=true;if(!marca)return;try{modelos=(await fget(`/marcas/${marca}/modelos`)).modelos;showModelos()}catch(e){fail(e)}};
+ $('fBusca').oninput=()=>modelos.length&&showModelos();
+ mo.onchange=async()=>{an.disabled=true;if(!mo.value)return;try{const a=await fget(`/marcas/${marca}/modelos/${mo.value}/anos`);an.innerHTML='<option value="">Selecione</option>'+a.map(x=>`<option value="${x.codigo}">${esc(x.nome.replace(/^32000/,'Zero KM'))}</option>`).join('');an.disabled=false}catch(e){fail(e)}};
+ an.onchange=async()=>{if(!an.value)return;try{const f=toFipe(await fget(`/marcas/${marca}/modelos/${mo.value}/anos/${an.value}`),{auto:false});seq++;form.fipeJson.value=JSON.stringify(f);fipeShow(form);ok('Versão escolhida manualmente')}catch(e){fail(e)}};
+ if(c.fipe){fipeShow(form);ok(c.fipe.auto?'Identificado automaticamente • confira o modelo consultado':'Versão escolhida manualmente')}else if(c.name)runAuto();
+}
+function fipeShow(form){
+ const out=$('fipeOut');let f;try{f=JSON.parse(form.fipeJson.value)}catch{}if(!f){out.innerHTML='';return}
+ const price=num(form.price.value)||0,pf=price?Math.round(price/f.valor*100):0;
+ out.innerHTML=`<div class="cards" style="margin:10px 0 6px"><div class="tile"><small>Modelo consultado na FIPE</small><b style="display:block;margin:10px 0 4px">${esc(f.marca)} ${esc(f.modelo)}</b><small>Ano ${f.ano>3000?'Zero KM':f.ano}${f.combustivel?' • '+esc(f.combustivel):''} • código ${esc(f.codigo)}</small></div>
+ <div class="tile"><small>Tabela FIPE</small><strong>${money(f.valor)}</strong><small>Referência: ${esc(f.mes)}</small></div>
+ <div class="tile"><small>Seu preço de venda</small><strong class="${pf>105?'red':pf&&pf<95?'green':''}">${pf?pf+'% da FIPE':'—'}</strong><small>${price?(price>=f.valor?'Acima':'Abaixo')+' da FIPE em '+money(Math.abs(price-f.valor)):'Informe o preço de venda'}</small></div></div>
+ ${f.aprox?`<p class="warnbox">⚠ O ano informado não existe na FIPE para este modelo: foi usado o ano mais próximo (${f.ano>3000?'Zero KM':f.ano}). Confira ou escolha a versão manualmente.</p>`:''}
+ <div class="row" style="justify-content:flex-start"><button type="button" class="secondary sm" onclick="this.form.price.value='${fmtMoneyIn(f.valor)}';fipeShow(this.form)">Usar o valor FIPE como preço de venda</button></div>
+ <p class="muted" style="margin:8px 0 0">A média regional (anúncios até ${raio()} km) fica na ficha do veículo, aba "FIPE e mercado", calculada com os anúncios que você pesquisar.</p>`;
+}
+function editCar(id){
+ if(!can('editarVeiculo'))return alert('Seu perfil não pode cadastrar ou editar veículos.');
+ const c=car(id)||{name:'',plate:'',cost:0,price:0,market:[],entry:today(),km:0,color:'',origin:'Compra',status:'Disponível',docs:'Pendente',expenses:[],files:[]};
+ const sts=c.status==='Vendido'?['Vendido']:STATUS_STOCK;
+ const d=modal(id?'Editar veículo':'Cadastrar veículo',input('name','Marca / modelo / versão / ano',c.name,'text','placeholder="Ex.: Honda Civic EXL 2022" autocomplete="off"')+fipeBox()+`<input type="hidden" name="fipeJson" value="${esc(c.fipe?JSON.stringify(c.fipe):'')}"><div class="grid3">`
+  +input('plate','Placa',c.plate,'text','placeholder="ABC1D23" maxlength="8" style="text-transform:uppercase"')+input('color','Cor',c.color,'text','optional')+input('km','Quilometragem',c.km,'number')
+  +select('origin','Tipo de entrada',[['Compra','Compra (estoque próprio)'],['Consignado','Consignação']],c.origin)+input('cost',(c.origin==='Consignado'?'Valor de repasse ao proprietário':'Valor de aquisição'),c.cost,'money')+input('price','Preço de venda',c.price,'money')
+  +input('entry','Data de entrada no estoque',c.entry||today(),'date')+select('status','Status',sts,c.status)+`</div>`
+  +(id?'':'<p class="muted" style="margin:4px 0 0">Depois de salvar, a ficha do veículo abre para você lançar despesas e anexar documentos e fotos.</p>'),v=>{
+  v.plate=v.plate.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(!/^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(v.plate)&&!confirm(`A placa "${v.plate}" não segue o padrão antigo (ABC1234) nem o Mercosul (ABC1D23). Salvar mesmo assim?`))return false;
+  if(data.cars.some(x=>x.id!==id&&x.plate.replace(/[^A-Z0-9]/gi,'').toUpperCase()===v.plate)){alert('Já existe um veículo com essa placa.');return false}
+  let fipe=null;try{if(v.fipeJson)fipe=JSON.parse(v.fipeJson)}catch{}delete v.fipeJson;
+  const u={...c,...v,fipe,id:id||uid(),cost:+v.cost,price:+v.price,km:+v.km};
+  if(u.origin==='Consignado'&&!u.consign)u.consign={commission:0,start:u.entry||today(),term:60,auth:false};
+  if(fipe)delete u.fipeErr;
+  if(id)data.cars=data.cars.map(x=>x.id===id?u:x);else data.cars.push(u);
+  if(!fipe)setTimeout(()=>refreshFipe(u.id,true),50);
+  ui.newCar=id?null:u.id;toast(id?'Veículo atualizado.':'Veículo cadastrado.');
+ },{wide:true,after:()=>{if(ui.newCar){const n=ui.newCar;ui.newCar=null;carDetail(n,'despesas')}else if(id)carDetail(id)}});
+ const ef=d.querySelector('form');fipeInit(ef,c);
+ ef.origin.onchange=()=>{ef.cost.closest('label').firstChild.textContent=ef.origin.value==='Consignado'?'Valor de repasse ao proprietário':'Valor de aquisição'};
+}
+
+/* ----- Arquivos anexados (guardados no banco de dados SQLite) ----- */
+// Arquivos anexados: gravados no banco de dados (tabela "arquivos").
+const fileLink=f=>f?`<a href="#" class="filelink" title="Abrir" onclick="openFile('${f.fileId}');return false">📎 ${esc(f.name)}</a> <a href="#" class="filelink" title="Salvar uma cópia no computador" onclick="saveFileAs('${f.fileId}');return false">⬇</a>`:'';
+const thumbURL={};
+async function loadThumbs(){for(const img of document.querySelectorAll('img[data-fid]:not([src])')){const id=img.dataset.fid;try{if(!thumbURL[id]){const b=await FileDB.get(id);if(!b)continue;thumbURL[id]=URL.createObjectURL(b)}img.src=thumbURL[id]}catch{}}}
+async function addCarFiles(id,form){
+ const c=car(id),files=[...form.files.files],cat=form.cat.value,note=form.note.value.trim();if(!files.length)return alert('Escolha ao menos um arquivo.');
+ let n=0;for(const f of files){try{const ref=await storeFile(f);c.files.push({id:uid(),cat:cat==='Foto'&&!/^image\//.test(f.type)?'Outro documento':cat,note,...ref});n++}catch(e){alert(f.name+': '+e.message)}}
+ save();render();carDetail(id,'docs');toast(`${n} arquivo(s) anexado(s).`);
+}
+function removeCarFile(id,fid){if(!can('excluirAnexo'))return;const c=car(id),f=c.files.find(x=>x.id===fid);if(!f||!confirm(`Excluir o anexo "${f.name}"?`))return;c.files=c.files.filter(x=>x.id!==fid);FileDB.del(f.fileId);save();render();carDetail(id,'docs');toast('Anexo excluído.')}
+async function attachLaudo(inspId,file,reopen){
+ if(!file)return;const i=data.inspections.find(x=>x.id===inspId);
+ try{i.laudo=await storeFile(file)}catch(e){return alert(e.message)}
+ const c=car(i.carId),pend=procs().flatMap(p=>(p.carId===i.carId||(c&&p.plate===c.plate))&&p.status!=='Cancelado'?p.docs.filter(d=>!d.file&&/laudo/i.test(d.name)).map(d=>({p,d})):[]);
+ if(pend.length&&confirm(`Há ${pend.length} processo(s) no despachante aguardando o Laudo de Vistoria deste veículo. Anexar este arquivo também lá?`))pend.forEach(({p,d})=>DespAPI.attachDoc(p.id,d.id,file.name,i.laudo));
+ save();render();if(reopen)carDetail(i.carId,'vistoria');toast('Laudo anexado.');
+ if(!attachLaudo.semAnalise)analisarLaudoVistoria(inspId,file);
+}
+const laudoCell=(i,reopen=false)=>i.laudo?`${fileLink(i.laudo)} <label class="attach" title="Substituir">↻<input type="file" hidden accept=".pdf,image/*" onchange="attachLaudo(${i.id},this.files[0],${reopen})"></label>`:`<label class="attach">📎 Anexar laudo<input type="file" hidden accept=".pdf,image/*" onchange="attachLaudo(${i.id},this.files[0],${reopen})"></label>`;
+
+/* ===== Clientes ===== */
+const CLIENT_DOCS=['RG','CPF','CNH','Comprovante de endereço','Certidão de casamento'];
+const CIVIL=['Solteiro(a)','Casado(a)','União estável','Divorciado(a)','Viúvo(a)'];
+const clientByDoc=doc=>{const d=onlyDigits(doc);return d.length>=11?data.clients.find(c=>onlyDigits(c.doc)===d):null};
+function clientCars(cl){const d=onlyDigits(cl.doc);if(!d)return[];return data.cars.filter(c=>{const P=partiesOf(c);return[P.seller,P.buyer].some(x=>x&&onlyDigits(x.doc)===d)})}
+// Salva (ou completa) clientes a partir dos cadastros da ficha do veículo.
+function upsertClient(p){if(!p||!validDoc(p.doc)||!p.name)return 0;const ex=clientByDoc(p.doc);
+ if(ex){PARTY_F.forEach(([k])=>{if(!ex[k]&&p[k])ex[k]=p[k]});return 0}
+ data.clients.push({id:uid(),...Object.fromEntries(PARTY_F.map(([k])=>[k,p[k]||''])),doc:fmtDoc(p.doc),civil:'',docs:{},created:Date.now()});return 1}
+function vClients(){
+ return `<div class="row"><input placeholder="🔍 Buscar por nome, CPF/CNPJ, telefone ou cidade" value="${esc(ui.cq||'')}" oninput="ui.cq=this.value;$('clist').innerHTML=clientRows()" style="width:min(460px,100%)"><button onclick="clientModal()">+ Novo cliente</button></div>
+ ${tiles([['Clientes cadastrados',data.clients.length],['Com documentação completa',data.clients.filter(c=>CLIENT_DOCS.filter(d=>d!=='Certidão de casamento').every(d=>c.docs?.[d])).length,'RG, CPF, CNH e comprovante'],['Ligados a veículos',data.clients.filter(c=>clientCars(c).length).length]])}
+ <div class="panel" id="clist">${clientRows()}</div><p class="muted">Clientes cadastrados aqui aparecem na lupa 🔍 do CPF na ficha do veículo e no registro de venda. Quem for cadastrado na ficha também entra aqui automaticamente.</p>`;
+}
+function clientRows(){
+ const q=norm(ui.cq||''),L=data.clients.filter(c=>norm([c.name,c.doc,onlyDigits(c.doc),c.phone,c.email,c.city].join(' ')).includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
+ return table(['Cliente','CPF/CNPJ','Contato','Cidade','Documentos','Veículos',''],L.map(c=>{const n=CLIENT_DOCS.filter(d=>c.docs?.[d]).length,cars=clientCars(c);return [`<a href="#" class="carlink" onclick="clientModal(${c.id});return false">${esc(c.name)}</a>${c.civil?`<br><small>${esc(c.civil)}</small>`:''}`,esc(c.doc),`${esc(c.phone||'—')}<br><small>${esc(c.email||'')}</small>`,esc(c.city||'—'),`${tag(n+'/'+CLIENT_DOCS.length,n>=4?'ok':n?'warn':'')} <small>${CLIENT_DOCS.filter(d=>c.docs?.[d]).map(esc).join(', ')}</small>`,cars.map(x=>`<a href="#" class="carlink" onclick="carDetail(${x.id},'partes');return false">${esc(x.plate)}</a>`).join(' ')||'—',`<button class="secondary sm" onclick="clientModal(${c.id})">Editar</button> ${can('excluir')?`<button class="secondary sm danger" onclick="deleteClient(${c.id})">Excluir</button>`:''}`]}));
+}
+function clientModal(id){
+ const c=id?data.clients.find(x=>x.id===id):{docs:{}},F=(k,l,t='text',req=false,full=false,ex='')=>`<label${full?' style="grid-column:1/-1"':''}>${l}${req?' *':''}<input name="c_${k}" type="${t}" value="${esc(c[k]||'')}" ${req?'required':''} ${ex}>${k==='doc'?`<small class="docmsg">${c.doc?(validDoc(c.doc)?'✓ Documento válido':'⚠ CPF/CNPJ inválido'):''}</small>`:''}</label>`;
+ modal(id?'Cliente • '+esc(c.name):'Novo cliente',`<div class="grid3">${F('name','Nome completo / razão social','text',true,true)}${F('doc','CPF / CNPJ','text',true,false,'onblur="docCheck(this);clientDupCheck(this)"')}${F('rg','RG / Inscrição estadual')}${F('birth','Data de nascimento','date')}${select('c_civil','Estado civil',[['','Selecione'],...CIVIL],c.civil||'',true)}${F('phone','Telefone / WhatsApp','tel',true)}${F('email','E-mail','email',false,true)}
+ <label>CEP<input name="c_cep" value="${esc(c.cep||'')}" placeholder="00000-000" onblur="partyCep(this.form,'c',this.value)"></label>${F('address','Endereço')}${F('number','Número')}${F('complement','Complemento')}${F('district','Bairro')}${F('city','Município / UF')}</div><small class="muted" id="c_cepst"></small>
+ <h3>Documentos</h3><p class="muted" style="margin-top:0">PDF ou imagem, até 50 MB cada.</p>
+ ${CLIENT_DOCS.map((n,i)=>`<div class="pendrow"><span class="grow"><b>${n}</b><br><small>${c.docs?.[n]?fileLink(c.docs[n]):'Não anexado'}</small></span>${c.docs?.[n]?tag('Anexado','ok'):''}<label class="attach">${c.docs?.[n]?'Substituir':'📎 Anexar'}<input type="file" name="cdoc${i}" hidden accept=".pdf,image/*" onchange="this.closest('.pendrow').querySelector('small').textContent='Selecionado: '+(this.files[0]?.name||'')"></label></div>`).join('')}`,(v,form)=>{
+  if(!validDoc(v.c_doc)&&!confirm('CPF/CNPJ inválido. Salvar mesmo assim?'))return false;
+  const dup=clientByDoc(v.c_doc);if(dup&&dup.id!==c.id){alert(`Já existe um cliente com este CPF/CNPJ: ${dup.name}.`);return false}
+  const rec=id?c:{id:uid(),docs:{},created:Date.now()};
+  PARTY_F.forEach(([k])=>rec[k]=(v['c_'+k]||'').trim());rec.civil=v.c_civil||'';if(validDoc(rec.doc))rec.doc=fmtDoc(rec.doc);
+  if(!id)data.clients.push(rec);
+  const files=CLIENT_DOCS.map((n,i)=>[n,form['cdoc'+i].files[0]]).filter(x=>x[1]);
+  if(files.length)Promise.all(files.map(([n,f])=>storeFile(f).then(ref=>{rec.docs[n]=ref}))).then(()=>{save();bgRender();toast(`${files.length} documento(s) anexado(s).`)}).catch(e=>alert(e.message));
+  toast(id?'Cliente atualizado.':'Cliente cadastrado.');
+ },{wide:true});
+}
+function clientDupCheck(el){const dup=clientByDoc(el.value),m=el.closest('label').querySelector('.docmsg');if(!m)return;if(dup&&!el.closest('dialog').querySelector('h2').textContent.includes(dup.name))m.innerHTML+=` <span class="red">• já cadastrado: ${esc(dup.name)}</span>`}
+function deleteClient(id){if(!can('excluir'))return alert('Somente o administrador pode excluir clientes.');const c=data.clients.find(x=>x.id===id),cars=clientCars(c);if(!confirm(`Excluir o cliente ${c.name}?${cars.length?`\nEle aparece no cadastro de ${cars.length} veículo(s); esses cadastros não serão apagados.`:''}`))return;data.clients=data.clients.filter(x=>x.id!==id);persist();toast('Cliente excluído.')}
+// Lupa do CPF na ficha do veículo
+function clientLookup(pre){
+ const form=$('partyForm'),box=$(pre+'_lookup'),typed=form[pre+'_doc'].value,hit=clientByDoc(typed);
+ if(hit)return fillFromClient(pre,hit.id);
+ const q0=onlyDigits(typed).length?typed:form[pre+'_name'].value;
+ box.innerHTML=`<div class="lookup"><div class="row"><b>Buscar cliente cadastrado</b><button type="button" class="secondary sm" onclick="$('${pre}_lookup').innerHTML=''">×</button></div><input placeholder="Nome ou CPF/CNPJ" value="${esc(q0)}" oninput="lookupList('${pre}',this.value)" style="width:100%;margin:8px 0"><div id="${pre}_lres">${lookupItems(pre,q0)}</div></div>`;
+ box.querySelector('input').focus();
+}
+function lookupItems(pre,q){const n=norm(q),d=onlyDigits(q);const L=data.clients.filter(c=>(!n&&!d)||norm(c.name).includes(n)||(d&&onlyDigits(c.doc).includes(d))).slice(0,8);
+ return L.map(c=>`<div class="litem" onclick="fillFromClient('${pre}',${c.id})"><b>${esc(c.name)}</b> <small>${esc(c.doc)} • ${esc(c.city||'')}</small></div>`).join('')||`<p class="muted">Nenhum cliente encontrado. Preencha os dados: ao salvar, ele entra no cadastro de clientes.</p>`}
+function lookupList(pre,q){$(pre+'_lres').innerHTML=lookupItems(pre,q)}
+function fillFromClient(pre,id){const c=data.clients.find(x=>x.id===id),form=$('partyForm');PARTY_F.forEach(([k])=>{const el=form[pre+'_'+k];if(el)el.value=c[k]||''});docCheck(form[pre+'_doc']);$(pre+'_lookup').innerHTML='';ui.dlgDirty=true;toast(`Dados de ${c.name} preenchidos.`)}
+
+/* ----- Excluir veículo ----- */
+function deleteCar(id){
+ if(!can('excluir'))return alert('Somente o administrador pode excluir veículos.');
+ const c=car(id),links=[[data.sales.filter(s=>s.car===id).length,'venda registrada'],[procs().filter(p=>p.carId===id&&p.status!=='Cancelado').length,'processo(s) no despachante']].filter(x=>x[0]);
+ if(links.length)return alert(`Não é possível excluir ${c.name}: ele tem ${links.map(x=>x[0]+' '+x[1]).join(' e ')}.\nCancele esses registros antes ou mantenha o veículo no histórico.`);
+ if(!confirm(`Excluir ${c.name} (${c.plate})?\nDespesas, vistorias e anexos dele também serão apagados. Esta ação não pode ser desfeita.`))return;
+ c.files.forEach(f=>FileDB.del(f.fileId));
+ data.cars=data.cars.filter(x=>x.id!==id);data.inspections=data.inspections.filter(i=>i.carId!==id);
+ if($('dlg').open)dlg.close();persist();toast('Veículo excluído.');
+}
+
+/* ----- Cadastro de vendedor (proprietário anterior), loja e comprador ----- */
+const PARTY_F=[['name','Nome completo / razão social','text',true],['doc','CPF / CNPJ','text',true],['rg','RG / Inscrição estadual'],['birth','Data de nascimento','date'],['phone','Telefone / WhatsApp','tel',true],['email','E-mail','email'],['cep','CEP'],['address','Endereço'],['number','Número'],['complement','Complemento'],['district','Bairro'],['city','Município / UF']];
+const REQ_PARTY=PARTY_F.filter(f=>f[3]).map(f=>f[0]).concat(['cep','address','number','city']);
+const onlyDigits=s=>String(s||'').replace(/\D/g,'');
+function validDoc(v){const d=onlyDigits(v);
+ if(d.length===11){if(/^(\d)\1+$/.test(d))return false;const dv=n=>{let s=0;for(let i=0;i<n;i++)s+=+d[i]*(n+1-i);const r=s*10%11;return r===10?0:r};return dv(9)===+d[9]&&dv(10)===+d[10]}
+ if(d.length===14){if(/^(\d)\1+$/.test(d))return false;const dv=n=>{const w=n===12?[5,4,3,2,9,8,7,6,5,4,3,2]:[6,5,4,3,2,9,8,7,6,5,4,3,2];const s=w.reduce((a,x,i)=>a+x*d[i],0)%11;return s<2?0:11-s};return dv(12)===+d[12]&&dv(13)===+d[13]}
+ return false}
+function fmtDoc(v){const d=onlyDigits(v);if(d.length===11)return d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4');if(d.length===14)return d.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/,'$1.$2.$3/$4-$5');return v}
+const partiesOf=c=>c.parties||{seller:{},buyer:{},renavam:'',chassi:''};
+const STORE_HIDE=['rg','birth','phone'];
+function partyMissing(p,pre){return REQ_PARTY.filter(k=>!(pre==='l'&&STORE_HIDE.includes(k))&&!String(p?.[k]||'').trim()).length}
+function partiesBadge(c){const P=partiesOf(c),m=partyMissing(P.seller)+partyMissing((P.store||{}),'l')+(c.status==='Vendido'?partyMissing(P.buyer):0);return m?` <span class="dotw" title="${m} campos obrigatórios em branco">${m}</span>`:' ✓'}
+function partyPanel(pre,title,sub,p,extra=''){
+ return `<div class="panel"><div class="row"><div><b>${title}</b><br><small>${sub}</small></div>${partyMissing(p,pre)?tag(partyMissing(p,pre)+' pendentes','warn'):tag('Completo','ok')}</div>${extra}
+ <div class="grid2">${PARTY_F.filter(([k])=>!(pre==='l'&&STORE_HIDE.includes(k))).map(([k,l,t='text',req])=>{const full=['name','email','address'].includes(k);const v=p[k]||'';
+  const ex=k==='doc'?`onblur="docCheck(this)"`:k==='cep'?`onblur="partyCep(this.form,'${pre}',this.value)"`:'';
+  const lupa=k==='doc'&&['s','b'].includes(pre);
+  return `<label${full?' style="grid-column:1/-1"':''}>${l}${req||REQ_PARTY.includes(k)?' *':''}${lupa?'<span class="docrow">':''}<input name="${pre}_${k}" type="${t}" value="${esc(v)}" ${ex} ${k==='cep'?'placeholder="00000-000"':''}>${lupa?`<button type="button" class="secondary lupa" title="Buscar cliente cadastrado" onclick="clientLookup('${pre}')">🔍</button></span>`:''}${k==='doc'?`<small class="docmsg">${v?(validDoc(v)?'✓ Documento válido':'⚠ CPF/CNPJ inválido'):''}</small>`:''}</label>${lupa?`<div id="${pre}_lookup" style="grid-column:1/-1"></div>`:''}`}).join('')}</div><small class="muted" id="${pre}_cepst"></small></div>`;
+}
+function docCheck(el){const m=(el.closest('label')||el.parentElement).querySelector('.docmsg');if(!m)return;if(!el.value.trim()){m.textContent='';return}const ok=validDoc(el.value);if(ok)el.value=fmtDoc(el.value);m.textContent=ok?'✓ Documento válido':'⚠ CPF/CNPJ inválido';m.className='docmsg '+(ok?'green':'red')}
+async function partyCep(form,pre,cep){const c=onlyDigits(cep);if(c.length!==8)return;const st=$(pre+'_cepst');if(st)st.textContent='Buscando CEP…';
+ try{const r=await getJSON(`https://viacep.com.br/ws/${c}/json/`);if(r.erro)throw 0;form[pre+'_address'].value=r.logradouro||'';form[pre+'_district'].value=r.bairro||'';form[pre+'_city'].value=`${r.localidade} / ${r.uf}`;if(st)st.textContent='Endereço preenchido pelo CEP.';form[pre+'_number'].focus()}
+ catch{if(st)st.textContent='CEP não encontrado ou sem conexão: preencha manualmente.'}}
+function partiesTab(c){
+ const P=partiesOf(c),sale=saleOf(c);
+ const buyerExtra=sale?`<p style="margin:8px 0 0"><button type="button" class="secondary sm" onclick="buyerFromSale(this.form,${sale.id})">Usar dados da venda</button> <small>${esc(sale.customer)} • ${fdate(sale.date)}</small></p>`:'<p class="muted" style="margin:8px 0 0">Veículo ainda não vendido: preencha quando houver comprador.</p>';
+ return `<form id="partyForm" onsubmit="event.preventDefault();saveParties(${c.id},this)">
+ <div class="panel" style="margin-bottom:14px"><b>Documento do veículo</b><div class="grid4"><label>Placa<input value="${esc(c.plate)}" disabled></label>${input('renavam','RENAVAM',P.renavam||'','text','optional placeholder="00000000000"')}${input('chassi','Chassi',P.chassi||'','text','optional placeholder="9BWZZZ377VT004251"')}${select('crv','Tipo do CRV',[['','Selecione'],['Digital','Digital'],['Físico (Verde)','Físico (Verde)']],P.crv||'',true)}</div></div>
+ ${c.origin==='Consignado'?`<div class="panel consig" style="margin-bottom:14px"><div class="row"><b>Condições da consignação</b>${tag('Consignado')}</div><div class="grid4">${can('custos')?`<label>Valor de repasse ao proprietário<input value="${money(c.cost)}" disabled title="Altere em Editar"></label>`:''}${can('custos')?input('cg_commission','Comissão estimada da loja',c.consign?.commission||0,'money','optional'):''}${input('cg_start','Data de entrada',c.consign?.start||today(),'date','optional')}${input('cg_term','Prazo (dias)',c.consign?.term||60,'number','optional')}</div><label class="chk"><input type="checkbox" name="cg_auth" ${c.consign?.auth?'checked':''}> Autorização de venda / contrato de consignação assinado</label></div>`:''}
+ <div class="three">${c.origin==='Consignado'?partyPanel('s','Consignante (proprietário)','Dono do veículo deixado em consignação na loja',P.seller||{}):partyPanel('s','Vendedor','Proprietário anterior, de quem a loja comprou',P.seller||{})}${partyPanel('l','Loja',c.origin==='Consignado'?'Loja intermediária na consignação':'Loja que comprou o veículo',(P.store||{}),`<p style="margin:8px 0 0"><button type="button" class="secondary sm" onclick="storeFill(this.form)">Usar dados da loja (Configurações)</button></p>`)}${partyPanel('b','Comprador final','Cliente que está comprando da loja',P.buyer||{},buyerExtra)}</div>
+ <div class="row" style="margin-top:14px"><small class="muted">Esses dados preenchem o contrato, a ATPV-e, os formulários, a cotação de seguro e o processo no despachante.</small><button>Salvar cadastro</button></div></form>`;
+}
+function buyerFromSale(form,sid){const s=data.sales.find(x=>x.id===sid);form.b_name.value=s.customer;const cl=data.clients.find(c=>c.name===s.customer);if(cl)PARTY_F.forEach(([k])=>{if(form['b_'+k]&&!form['b_'+k].value)form['b_'+k].value=cl[k]||''});toast('Dados da venda aplicados ao comprador.')}
+function saveParties(id,form){
+ const v=formVals(form),pick=pre=>Object.fromEntries(PARTY_F.map(([k])=>[k,(v[pre+'_'+k]||'').trim()]));
+ const P={seller:pick('s'),store:pick('l'),buyer:pick('b'),renavam:(v.renavam||'').trim(),chassi:(v.chassi||'').trim().toUpperCase(),crv:v.crv||''};
+ if(car(id).origin==='Consignado')car(id).consign={commission:+v.cg_commission||0,start:v.cg_start||'',term:+v.cg_term||0,auth:!!v.cg_auth};
+ const bad=[[car(id).origin==='Consignado'?'Consignante':'Vendedor',P.seller.doc],['Loja',P.store.doc],['Comprador',P.buyer.doc]].filter(([,d])=>d&&!validDoc(d)).map(x=>x[0]);
+ if(bad.length&&!confirm(`CPF/CNPJ inválido em: ${bad.join(' e ')}. Salvar mesmo assim?`))return;
+ ['seller','store','buyer'].forEach(k=>{if(P[k].doc&&validDoc(P[k].doc))P[k].doc=fmtDoc(P[k].doc)});
+ const c=car(id);c.parties=P;
+ const s=saleOf(c);if(s&&P.buyer.name&&s.customer!==P.buyer.name&&confirm(`Atualizar o nome do cliente na venda para "${P.buyer.name}"?`))s.customer=P.buyer.name;
+ const nc=upsertClient(P.seller)+upsertClient(P.buyer);
+ save();render();carDetail(id,'partes');toast('Cadastro salvo.'+(nc?` ${nc} novo(s) cliente(s) no cadastro.`:''));
+}
+function storeFill(form){const L=storeParty();PARTY_F.forEach(([k])=>{if(form['l_'+k])form['l_'+k].value=L[k]||''});form.l_doc.dispatchEvent(new Event('blur'));toast('Dados da loja aplicados.')}
+function storeParty(){const F=loja();return{name:F.razao||data.settings.storeName,doc:F.cnpj,email:F.email,rg:F.ie,address:F.address,number:F.number,complement:F.complement,district:F.district,city:F.city?`${F.city} / ${F.uf}`:'',cep:F.cep}}
+
+/* ----- Contrato (modelo preenchido com o cadastro) ----- */
+const C_KINDS=[['venda','Venda: loja → cliente'],['semgar','Venda sem garantia'],['compra','Compra: proprietário → loja'],['consignacao','Consignação: proprietário → loja'],['consig','Venda de consignado: proprietário → cliente, com a loja como intermediária']];
+function extenso(v){
+ v=Math.round((+v||0)*100)/100;const U=['','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'],D=['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'],C=['','cento','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'];
+ const tri=n=>{if(!n)return '';if(n===100)return 'cem';const c=Math.floor(n/100),r=n%100,p=[];if(c)p.push(C[c]);if(r){p.push(r<20?U[r]:D[Math.floor(r/10)]+(r%10?' e '+U[r%10]:''))}return p.join(' e ')};
+ const int=Math.floor(v),cents=Math.round((v-int)*100),N=[['',''],['mil','mil'],['milhão','milhões'],['bilhão','bilhões']];
+ const parts=[];let n=int,i=0;while(n>0){const g=n%1000;if(g)parts.unshift({g,t:i===1&&g===1?'mil':tri(g)+(i?' '+(g===1?N[i][0]:N[i][1]):'')});n=Math.floor(n/1000);i++}
+ let s='';parts.forEach((p,k)=>{s+=k===0?p.t:((k===parts.length-1&&(p.g<100||p.g%100===0))?' e ':' ')+p.t});
+ let out=int?s+(int>=1e6&&int%1e6===0?' de ':' ')+(int===1?'real':'reais'):'';
+ if(cents)out+=(int?' e ':'')+tri(cents)+(cents===1?' centavo':' centavos');return out||'zero real';
+}
+function contractOpts(c){const o=c.contract||{};return{repasse:o.repasse||5,kind:o.kind||(c.origin==='Consignado'?(c.status==='Vendido'?'consig':'consignacao'):'venda'),delivery:o.delivery||saleOf(c)?.date||today(),pay:o.pay||'',warranty:o.warranty||'',extra:o.extra||'',place:o.place||cityLabel()}}
+function autoPay(c,kind){
+ if(kind==='compra')return 'à vista, mediante transferência bancária na data de assinatura deste contrato';
+ const s=saleOf(c);if(!s)return 'à vista, na data de assinatura deste contrato';
+ const bal=s.price-s.received;if(bal<=0)return 'à vista, pago integralmente nesta data';
+ const how=/Financ/.test(s.pay)?'por meio de financiamento contratado pelo COMPRADOR junto à instituição financeira de sua escolha':/Parcel/.test(s.pay)?'em parcelas diretamente com o VENDEDOR, conforme combinado entre as partes':'conforme combinado entre as partes';
+ return `${s.received?`${money(s.received)} (${extenso(s.received)}) pagos nesta data e saldo de `:''}${money(bal)} (${extenso(bal)}) ${how}`;
+}
+function contractHTML(c,o,preview){
+ const P=partiesOf(c),B=P.buyer||{},S=P.seller||{},L=(P.store&&P.store.name)?P.store:storeParty(),sale=saleOf(c),ins=lastInsp(c.id),missing=[];
+ const f=(v,label)=>{if(v!=null&&String(v).trim()!=='')return preview?`<b class="fill">${esc(v)}</b>`:`<b>${esc(v)}</b>`;missing.push(label);return preview?`<span class="ph">[${esc(label)}]</span>`:'<span>____________________</span>'};
+ const isPJ=p=>onlyDigits(p.doc).length===14;
+ const party=(p,role,who)=>{const pj=isPJ(p)||/loja/.test(who);return `<p><b>${role}:</b> ${f(p.name,`nome do ${who}`)}, inscrito(a) no ${pj?'CNPJ':'CPF/CNPJ'} sob o nº ${f(p.doc,`${pj?'CNPJ':'CPF/CNPJ'} do ${who}`)}${p.rg?`, RG/IE ${f(p.rg)}`:''}, ${pj?'com sede':'residente e domiciliado(a)'} em ${f([p.address,p.number].filter(Boolean).join(', ')||'',`endereço do ${who}`)}${p.complement?', '+esc(p.complement):''}, ${f(p.district,`bairro do ${who}`)}, ${f(p.city,`município do ${who}`)}, CEP ${f(p.cep,`CEP do ${who}`)}.</p>`};
+ if(o.kind==='consignacao')return consignHTML(c,o,f,party,missing,L,S,P,ins);
+ const sg=o.kind==='semgar',cons=c.origin==='Consignado',naoTransf=!cons&&c.transf==='nao',k0=sg?(cons||naoTransf?'consig':'venda'):o.kind,k=k0==='venda'&&(cons||naoTransf)?'consig':k0,seller=k==='venda'?L:S,buyer=k==='compra'?L:B,price=k==='compra'?c.cost:(sale?.price??c.price);
+ const docT=P.crv==='Digital'?'a Autorização para Transferência de Propriedade do Veículo eletrônica (ATPV-e)':P.crv==='Físico (Verde)'?'o Certificado de Registro de Veículo (CRV) físico, devidamente preenchido, assinado e com firma reconhecida':'o documento de transferência (CRV ou ATPV-e)';
+ const n=[];let i=0;const cl=(t,b)=>n.push(`<p><b>CLÁUSULA ${++i}ª – ${t}.</b> ${b}</p>`);
+ cl('DO OBJETO',`O VENDEDOR vende ao COMPRADOR o veículo ${f(c.name,'marca/modelo')}, cor ${f(c.color,'cor')}, placa ${f(c.plate,'placa')}, RENAVAM ${f(P.renavam,'RENAVAM')}, chassi ${f(P.chassi,'chassi')}, com ${f(c.km?km(c.km):'','quilometragem')} rodados, livre e desembaraçado de quaisquer ônus, alienação fiduciária, gravame ou restrição judicial e administrativa${k==='compra'?', o que o VENDEDOR declara sob as penas da lei':''}.`);
+ cl('DO PREÇO E DA FORMA DE PAGAMENTO',`O preço certo e ajustado é de ${f(price?money(price):'','valor')} (${price?esc(extenso(price)):'___'}), pago da seguinte forma: ${f(o.pay||autoPay(c,k),'forma de pagamento')}.`);
+ cl('DA ENTREGA E DA RESPONSABILIDADE',`O veículo será entregue ao COMPRADOR em ${f(fdate(o.delivery),'data de entrega')}. A partir da data e hora da entrega, o COMPRADOR assume a responsabilidade civil, criminal e administrativa pelo uso do veículo, inclusive por multas e infrações. Débitos de IPVA, licenciamento, multas e encargos com fato gerador anterior à entrega são de responsabilidade do VENDEDOR.`);
+ cl('DA DOCUMENTAÇÃO E DA TRANSFERÊNCIA',`O VENDEDOR entregará ao COMPRADOR ${docT}. O COMPRADOR providenciará a transferência de propriedade junto ao órgão de trânsito no prazo de 30 (trinta) dias, conforme o art. 123, §1º, do Código de Trânsito Brasileiro, arcando com as respectivas taxas. O VENDEDOR fará a comunicação de venda prevista no art. 134 do mesmo Código.`);
+ cl('DO ESTADO DO VEÍCULO',`O veículo é usado, e o COMPRADOR declara tê-lo examinado e recebê-lo no estado em que se encontra${ins?`, conforme laudo de vistoria realizado em ${f(fdate(ins.date))}`:''}.`);
+ if(sg)cl('DA AUSÊNCIA DE GARANTIA CONTRATUAL',`O veículo é vendido no estado em que se encontra, sem qualquer garantia contratual por parte do VENDEDOR${k==='consig'?' e da INTERVENIENTE':''}.${isPJ(buyer)?' O COMPRADOR declara adquirir o veículo no exercício de sua atividade empresarial, para revenda.':''} Ficam ressalvados apenas os direitos que a lei assegura e que não podem ser afastados por contrato.`);
+ else if(k!=='compra')cl('DA GARANTIA',`Aplica-se a garantia legal prevista no Código de Defesa do Consumidor, inclusive o prazo de 90 (noventa) dias do art. 26, II, para reclamação por vícios do produto.${o.warranty?` Além dela, é concedida garantia contratual de ${f(o.warranty)}.`:''}`);
+ if(k==='consig')cl('DA INTERMEDIAÇÃO',naoTransf?`O veículo foi adquirido pela INTERVENIENTE, porém permanece registrado em nome do VENDEDOR, que assina o documento de transferência diretamente em favor do COMPRADOR. A INTERVENIENTE atua na intermediação desta venda e responde, perante o COMPRADOR, pelas obrigações aqui assumidas.`:`A INTERVENIENTE atua na intermediação desta venda em razão de contrato de consignação firmado com o VENDEDOR, proprietário do veículo. A remuneração da INTERVENIENTE é ajustada em instrumento próprio com o VENDEDOR e não integra o preço deste contrato.`);
+ if(k==='compra')cl('DA EVICÇÃO',`O VENDEDOR responde pela evicção e por qualquer débito, restrição ou vício de documentação do veículo anterior a esta data, obrigando-se a ressarcir o COMPRADOR por eventuais prejuízos.`);
+ if(o.extra)cl('DISPOSIÇÕES ADICIONAIS',f(o.extra));
+ cl('DO FORO',`Fica eleito o foro da comarca de ${f(String(o.place||'').split(/\s[-\/]\s/)[0],'cidade do foro')} para dirimir quaisquer questões oriundas deste contrato.`);
+ const sig=(t,nm)=>`<div class="csig"><div>${nm?esc(nm):'&nbsp;'}</div><small>${t}</small></div>`;
+ const html=`<h1 class="ctitle">CONTRATO PARTICULAR DE COMPRA E VENDA DE VEÍCULO${k==='consig'&&!naoTransf?' EM CONSIGNAÇÃO':k==='consig'?' COM INTERVENIÊNCIA DA LOJA':''}${sg?' — SEM GARANTIA':''}</h1>
+ ${party(seller,'VENDEDOR',k==='venda'?'vendedor (loja)':k==='consig'?(naoTransf?'proprietário (vendedor no documento)':'proprietário consignante'):'vendedor')}
+ ${party(buyer,'COMPRADOR',k==='compra'?'comprador (loja)':'comprador')}
+ ${k==='consig'?party(L,'INTERVENIENTE','loja intermediária'):''}
+ <p>As partes acima qualificadas celebram o presente contrato, que se regerá pelas cláusulas a seguir.</p>${n.join('')}
+ <p>E, por estarem justas e contratadas, as partes assinam o presente em 2 (duas) vias de igual teor, na presença das testemunhas abaixo.</p>
+ <p style="margin-top:22px">${f(String(o.place||'').split(/\s[-\/]\s/)[0],'cidade')}, ${new Date((o.delivery||today())+'T12:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})}.</p>
+ <div class="csigs">${sig('VENDEDOR',seller.name)}${sig('COMPRADOR',buyer.name)}${k==='consig'?sig('INTERVENIENTE',L.name):''}${sig('TESTEMUNHA 1 — nome e CPF','')}${sig('TESTEMUNHA 2 — nome e CPF','')}</div>`;
+ return{html,missing:[...new Set(missing)]};
+}
+function consignHTML(c,o,f,party,missing,L,S,P,ins){
+ const g=c.consign||{},end=g.start&&g.term?new Date(new Date(g.start+'T12:00').getTime()+g.term*864e5).toISOString().slice(0,10):'';
+ const n=[];let i=0;const cl=(t,b)=>n.push(`<p><b>CLÁUSULA ${++i}ª – ${t}.</b> ${b}</p>`);
+ cl('DO OBJETO',`O CONSIGNANTE entrega à CONSIGNATÁRIA, em consignação e exclusivamente para fins de venda a terceiros, o veículo ${f(c.name,'marca/modelo')}, cor ${f(c.color,'cor')}, placa ${f(c.plate,'placa')}, RENAVAM ${f(P.renavam,'RENAVAM')}, chassi ${f(P.chassi,'chassi')}, com ${f(c.km?km(c.km):'','quilometragem')} rodados, permanecendo a propriedade com o CONSIGNANTE até a venda.`);
+ cl('DA PROPRIEDADE E DOS DÉBITOS',`O CONSIGNANTE declara ser o legítimo proprietário do veículo, livre de ônus, alienação fiduciária, gravame ou restrição, e responde por IPVA, licenciamento, multas e quaisquer débitos com fato gerador anterior à entrega do veículo à CONSIGNATÁRIA.`);
+ cl('DO VALOR DE REPASSE E DA REMUNERAÇÃO',`O valor líquido a ser repassado ao CONSIGNANTE pela venda é de ${f(c.cost?money(c.cost):'','valor de repasse')} (${c.cost?esc(extenso(c.cost)):'___'}). A CONSIGNATÁRIA poderá anunciar e vender o veículo pelo preço que ajustar com o comprador, ficando com a diferença como remuneração${g.commission?`, estimada em ${f(money(g.commission))}`:''}.`);
+ cl('DO PRAZO',`A consignação vigora de ${f(g.start?fdate(g.start):'','data de entrada')} até ${f(end?fdate(end):'','data final')} (${f(g.term?g.term+' dias':'','prazo')}), podendo ser prorrogada por acordo entre as partes.`);
+ cl('DO REPASSE',`Concluída a venda, a CONSIGNATÁRIA repassará ao CONSIGNANTE o valor da Cláusula 3ª em até ${f(o.repasse?o.repasse+' dias úteis':'','prazo de repasse')} após o recebimento integral do preço.`);
+ cl('DA GUARDA E CONSERVAÇÃO',`A CONSIGNATÁRIA responde pela guarda e conservação do veículo enquanto estiver sob sua posse, podendo exibi-lo, anunciá-lo e permitir test drive acompanhado. Despesas de preparação somente serão realizadas com autorização prévia do CONSIGNANTE e reembolsadas na forma ajustada${c.expenses.length?`; até esta data, foram autorizadas despesas de ${f(money(extra(c)))}`:''}.`);
+ cl('DA DOCUMENTAÇÃO',`O CONSIGNANTE entrega à CONSIGNATÁRIA ${P.crv==='Digital'?'o acesso à ATPV-e':P.crv==='Físico (Verde)'?'o CRV físico (verde)':'o documento do veículo (CRV ou ATPV-e)'}, chaves e manual, e assinará o documento de transferência em favor do comprador quando da venda${ins?`. O veículo foi vistoriado em ${f(fdate(ins.date))}`:''}.`);
+ cl('DA RETIRADA ANTECIPADA',`O CONSIGNANTE poderá retirar o veículo antes do prazo mediante aviso prévio e o reembolso das despesas autorizadas e já realizadas pela CONSIGNATÁRIA.`);
+ if(o.extra)cl('DISPOSIÇÕES ADICIONAIS',f(o.extra));
+ cl('DO FORO',`Fica eleito o foro da comarca de ${f(String(o.place||'').split(/\s[-\/]\s/)[0],'cidade do foro')} para dirimir quaisquer questões oriundas deste contrato.`);
+ const sig=(t,nm)=>`<div class="csig"><div>${nm?esc(nm):'&nbsp;'}</div><small>${t}</small></div>`;
+ return{html:`<h1 class="ctitle">CONTRATO DE CONSIGNAÇÃO DE VEÍCULO PARA VENDA</h1>${party(S,'CONSIGNANTE','consignante (proprietário)')}${party(L,'CONSIGNATÁRIA','consignatária (loja)')}<p>As partes acima qualificadas celebram o presente contrato de consignação, que se regerá pelas cláusulas a seguir.</p>${n.join('')}
+ <p>E, por estarem justas e contratadas, as partes assinam o presente em 2 (duas) vias de igual teor, na presença das testemunhas abaixo.</p><p style="margin-top:22px">${f(String(o.place||'').split(/\s[-\/]\s/)[0],'cidade')}, ${new Date((g.start||today())+'T12:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})}.</p>
+ <div class="csigs">${sig('CONSIGNANTE',S.name)}${sig('CONSIGNATÁRIA',L.name)}${sig('TESTEMUNHA 1 — nome e CPF','')}${sig('TESTEMUNHA 2 — nome e CPF','')}</div>`,missing:[...new Set(missing)]};
+}
+function ctWarn(c,kind){
+ if(kind==='semgar'&&onlyDigits(partiesOf(c).buyer?.doc).length!==14)return '<p class="warnbox">⚠ Comprador pessoa física (consumidor): pelo Código de Defesa do Consumidor, a garantia legal não pode ser afastada por contrato (arts. 24 e 51, I). Use a venda sem garantia para lojistas e empresas revendedoras.</p>';
+ return '';
+}
+function contractTab(c){
+ const o=contractOpts(c),r=contractHTML(c,o,true);
+ return `<form id="ctForm" oninput="ctUpdate(${c.id})" onsubmit="event.preventDefault();ctSave(${c.id})"><div class="grid3">${select('kind','Tipo de contrato',C_KINDS.filter(([k])=>c.origin==='Consignado'||!['consig','consignacao'].includes(k)),o.kind)}${input('delivery','Data de entrega',o.delivery,'date')}${input('place','Cidade (foro e assinatura)',o.place,'text','optional')}</div><div id="ctWarn">${ctWarn(c,o.kind)}</div>
+ <div id="ctConsig" style="display:${o.kind==='consignacao'?'block':'none'}"><div class="grid3">${input('repasse','Prazo de repasse após a venda (dias úteis)',o.repasse,'number','optional')}<label>Valor de repasse<input value="${money(c.cost)}" disabled></label><label>Prazo da consignação<input value="${c.consign?.term?c.consign.term+' dias a partir de '+fdate(c.consign.start):'—'}" disabled></label></div><small class="muted">Comissão, prazo e data de entrada vêm de Cadastro e partes › Condições da consignação.</small></div>
+ <div id="ctSale" style="display:${o.kind==='consignacao'?'none':'block'}"><label>Forma de pagamento <small class="muted">(em branco = preenchida pelos dados da venda)</small><textarea name="pay" rows="2" placeholder="${esc(autoPay(c,o.kind))}">${esc(o.pay)}</textarea></label>
+ <div class="grid2">${input('warranty','Garantia contratual adicional (opcional)',o.warranty,'text','optional placeholder="Ex.: 3 meses para motor e câmbio"')}</div></div>${input('extra','Cláusula adicional (opcional)',o.extra,'text','optional')}
+ <div class="row"><span id="ctMissing">${ctMissingHTML(c,r.missing)}</span><span><button type="button" class="secondary" onclick="carDetail(${c.id},'docs')">📎 Anexar via assinada</button> <button type="button" class="secondary" onclick="ctSave(${c.id},true)">🖨 Imprimir / PDF</button> <button>Salvar</button></span></div></form>
+ <div class="contract" id="ctPreview">${r.html}</div><p class="muted">Modelo de referência gerado a partir do cadastro. Revise com seu advogado antes de usar. Depois de assinado, anexe a via digitalizada em Documentos e fotos.</p>`;
+}
+function ctMissingHTML(c,m){return m.length?`<span class="red">⚠ ${m.length} dado(s) em branco:</span> <small>${m.slice(0,6).map(esc).join(', ')}${m.length>6?'…':''}</small> <button type="button" class="secondary sm" onclick="carDetail(${c.id},'partes')">Completar cadastro</button>${m.some(x=>/loja/.test(x))?` <button type="button" class="secondary sm" onclick="dlg.close();go('Configurações')">Dados da loja</button>`:''}`:'<span class="green">✓ Todos os dados preenchidos</span>'}
+const ctRead=()=>formVals($('ctForm'));
+function ctUpdate(id){const c=car(id),o={...contractOpts(c),...ctRead()},r=contractHTML(c,o,true);$('ctWarn').innerHTML=ctWarn(c,o.kind);$('ctConsig').style.display=o.kind==='consignacao'?'block':'none';$('ctSale').style.display=o.kind==='consignacao'?'none':'block';$('ctPreview').innerHTML=r.html;$('ctMissing').innerHTML=ctMissingHTML(c,r.missing)}
+function ctSave(id,print){const c=car(id);c.contract={...contractOpts(c),...ctRead()};save();ui.dlgDirty=false;
+ if(print){const r=contractHTML(c,c.contract,false);if(r.missing.length&&!confirm(`O contrato tem ${r.missing.length} dado(s) em branco, que sairão com linha para preenchimento à mão. Imprimir assim?`))return;printDoc('Contrato — '+c.plate,`<style>.ctitle{font-size:17px}.csigs{display:grid;grid-template-columns:1fr 1fr;gap:50px 40px;margin-top:60px}.csig div{border-top:1px solid #111;padding-top:4px;text-align:center}.csig small{display:block;text-align:center;font:11px system-ui}</style>`+r.html)}
+ else toast('Contrato salvo.')}
+
+/* ----- Ficha completa do veículo ----- */
+const CAR_TABS=[['resumo','Resumo'],['mercado','FIPE e mercado'],['despesas','Despesas'],['partes','Cadastro e partes'],['vistoria','Vistoria'],['docs','Documentos e fotos'],['contrato','Contrato']];
+function originTile(c){
+ if(c.origin==='Consignado'){const g=c.consign||{},left=g.start&&g.term?g.term-Math.floor((Date.now()-new Date(g.start))/864e5):null,P=partiesOf(c);
+  return ['Tipo de entrada','<span class="purple-t">Consignado</span>',`${esc(P.seller?.name||'Consignante não cadastrado')}${g.commission?' • comissão '+money(g.commission):''}${left!=null&&c.status!=='Vendido'?` • ${left>=0?left+' dias restantes':'prazo vencido há '+(-left)+' dias'}`:''}`]}
+ return ['Tipo de entrada','<span style="color:var(--axlink)">Compra</span>','Estoque próprio da loja'];
+}
+function resultCalc(c,s){
+ const rows=[['Preço de venda',s?s.price:c.price,''],[c.origin==='Consignado'?'(−) Repasse ao proprietário':'(−) Valor de aquisição',-c.cost,''],['(−) Despesas com o veículo',-extra(c),c.expenses.length+' lançamento(s)']];
+ if(s)rows.push(['(−) Comissão de venda',-s.commission,esc(s.seller)]);
+ const tot=sum(rows,r=>r[1]),base=s?s.price:c.price;
+ return `<table class="calc">${rows.map(([l,v,n])=>`<tr><td>${l}${n?` <small>${n}</small>`:''}</td><td class="r">${money(v)}</td></tr>`).join('')}<tr class="total"><td>${s?'Resultado efetivo da venda':'Margem potencial'}</td><td class="r ${tot>=0?'green':'red'}">${money(tot)}${base?` <small>(${Math.round(tot/base*100)}%)</small>`:''}</td></tr></table>`;
+}
+function carDetail(id,tab='resumo'){
+ const c=car(id);if(!c)return;const d=$('dlg');if(tab==='despesas'&&!can('custos'))tab='resumo';
+ const sale=saleOf(c),ins=lastInsp(c.id),f=c.fipe,mg=c.price-cost(c);
+ const info=(l,v)=>`<div><small>${l}</small><b>${v}</b></div>`;
+ let body='';
+ if(tab==='resumo'){const res=sale?result(sale):mg;
+  body=`<div class="cards c3" style="margin:4px 0 16px">${[['Custo total',money(cost(c)),`${money(c.cost)} ${c.origin==='Consignado'?'repasse':'aquisição'} + ${money(extra(c))} desp.`],[sale?'Vendido por':'Preço de venda',money(sale?sale.price:c.price),f?Math.round((sale?sale.price:c.price)/f.valor*100)+'% da FIPE':''],[sale?'Resultado efetivo':'Margem potencial',`<span class="${res>=0?'green':'red'}">${money(res)}</span>`,sale?'Após custo, despesas e comissão':'Se vender pelo preço atual'],['Tabela FIPE',f?money(f.valor):'—',(f?`<span title="${esc(fipeModel(f))}">${esc(f.mes)} • ${esc(f.codigo)}</span>`:c.fipeErr?esc(c.fipeErr.msg):c.status==='Vendido'?'Não consultada':'consultando…')+(mktStats(c)?`<br>Região (${raio()} km): ${money(mktStats(c).avg)} • ${mktStats(c).n} anúncio(s)`:'')],[sale?'Dias até a venda':'Dias em estoque',daysIn(c),'Entrada em '+fdate(c.entry)],originTile(c)].filter(t=>can('custos')||!['Custo total','Margem potencial','Resultado efetivo'].includes(t[0])).map(([a,b,n])=>`<div class="tile"><small>${a}</small><strong>${b}</strong><small>${n}</small></div>`).join('')}</div>
+  <div class="two" style="margin:0 0 16px"><div>${can('custos')?`<h3 style="margin-top:0">${sale?'Resultado da venda':'Composição da margem'}</h3>${resultCalc(c,sale)}`:`<h3 style="margin-top:0">Preço</h3><p style="margin:0"><b style="font-size:22px">${money(sale?sale.price:c.price)}</b><br><small class="muted">Custos e margem são visíveis apenas para o administrador.</small></p>`}</div>
+  <div><h3 style="margin-top:0">Modelo consultado na FIPE</h3>${f?`<p style="margin:0"><b>${esc(f.marca)} ${esc(f.modelo)}</b><br><small>Ano ${f.ano>3000?'Zero KM':f.ano}${f.combustivel?' • '+esc(f.combustivel):''} • código ${esc(f.codigo)} • referência ${esc(f.mes)} • consultado em ${fdate(f.consulta)}</small></p>${f.aprox?'<p class="warnbox">⚠ Ano aproximado: confira a versão em Editar.</p>':''}`:`<p class="muted">${c.fipeErr?esc(c.fipeErr.msg):c.status==='Vendido'?'Não consultada. Use "Atualizar FIPE" se quiser a referência atual.':'Consulta em andamento.'}</p>`}
+  ${sale?`<h3>Venda</h3><p style="margin:0">${esc(sale.customer)} • ${esc(sale.seller)} • ${fdate(sale.date)}<br><small>${esc(sale.pay||'')} • recebido ${money(sale.received)}${sale.received<sale.price?` • <b class="red">a receber ${money(sale.price-sale.received)}</b>`:''}</small></p>`:''}</div></div>
+  <div class="infogrid">${info('Placa',esc(c.plate))}${info('Quilometragem',km(c.km)||'—')}${info('Cor',esc(c.color||'—'))}${info('Status',tag(c.status))}${info('Documentação',tag(c.docs))}${info(c.origin==='Consignado'?'Consignante':'Vendedor',esc(partiesOf(c).seller?.name||'—')+(partiesOf(c).seller?.name?'':` <a href="#" onclick="carDetail(${c.id},'partes');return false">cadastrar</a>`))}${info('Comprador',esc(partiesOf(c).buyer?.name||'—'))}${info('Tipo do CRV',esc(partiesOf(c).crv||'—'))}${info('Última vistoria',ins?tag(inspResult(ins))+' '+fdate(ins.date):'—')}${info('Anexos',`${c.files.length} arquivo(s) <a href="#" onclick="carDetail(${c.id},'docs');return false">abrir</a>`)}</div>`}
+ if(tab==='despesas'){const byCat=EXP_CATS.map(k=>[k,sum(c.expenses.filter(e=>e.cat===k),e=>e.value)]).filter(x=>x[1]>0);
+  body=`<form class="upbox exp" onsubmit="event.preventDefault();addExpense(${c.id},this)"><label>Data<input type="date" name="date" value="${today()}" required></label>${select('cat','Categoria',EXP_CATS,'Mecânica')}<label>Descrição<input name="desc" required placeholder="Ex.: troca de pastilhas"></label><label>Fornecedor / oficina<input name="sup" placeholder="Opcional"></label><label>Valor<input name="value" ${MONA} required></label><button>+ Lançar</button></form>
+  <div class="two" style="margin:0"><div>${table(['Data','Categoria','Descrição','Fornecedor','Valor',''],[...c.expenses].sort((a,b)=>String(b.date).localeCompare(a.date)).map(e=>[fdate(e.date),tag(e.cat,'cold'),esc(e.desc),esc(e.sup||'—'),money(e.value),`<button class="secondary sm danger" onclick="removeExpense(${c.id},${e.id},true)">Excluir</button>`]),[4])}</div>
+  <div><h3 style="margin-top:0">Por categoria</h3>${byCat.length?bars(byCat.map(([k,v])=>[k,v,money(v)])):'<p class="muted">Nenhuma despesa lançada.</p>'}<div class="panel" style="padding:14px">${resultCalc(c,sale)}</div></div></div>`}
+ if(tab==='vistoria'){const hist=data.inspections.filter(i=>i.carId===c.id).sort((a,b)=>b.date.localeCompare(a.date));
+  body=ins?`<p>Última vistoria em <b>${fdate(ins.date)}</b> por ${esc(ins.inspector)} • ${tag(inspResult(ins))} • ${Math.round(inspStats(ins).ok/inspStats(ins).total*100)}% dos itens OK</p>
+  <div class="checklist">${Object.entries(CHECK).map(([g,items])=>`<div><h3>${g}</h3>${items.map(it=>{const s=ins.items[it];return `<div class="citem"><span>${it}</span>${s?tag(s==='ok'?'OK':s==='atencao'?'Atenção':'Reprovado',s==='ok'?'ok':s==='atencao'?'warn':'bad'):'<small>—</small>'}</div>`}).join('')}</div>`).join('')}</div>${ins.notes?`<p><b>Observações:</b> ${esc(ins.notes)}</p>`:''}
+  <div class="pendrow"><span class="grow"><b>Laudo de vistoria</b><br><small>PDF ou imagem do laudo emitido (ECV ou vistoria cautelar), até 50 MB</small></span>${laudoCell(ins,true)}</div>
+  ${hist.length>1?`<h3>Histórico</h3>${table(['Data','Vistoriador','Resultado','Laudo'],hist.map(i=>[fdate(i.date),esc(i.inspector),tag(inspResult(i)),laudoCell(i,true)]))}`:''}`:'<p class="muted">Nenhuma vistoria registrada para este veículo.</p>';
+  body+=`<p><button onclick="dlg.close();go('Vistorias',{vistCar:${c.id}})">+ Nova vistoria</button></p>`}
+ if(tab==='mercado')body=marketTab(c);
+ if(tab==='partes')body=partiesTab(c);
+ if(tab==='contrato')body=contractTab(c);
+ if(tab==='docs'){const photos=c.files.filter(x=>x.cat==='Foto'),docs=c.files.filter(x=>x.cat!=='Foto');
+  body=`<div class="infogrid" style="margin-bottom:12px">${info('Situação da documentação',`<select onchange="car(${c.id}).docs=this.value;save();render();carDetail(${c.id},'docs')">${['Pendente','Em andamento','Concluído'].map(x=>`<option ${x===c.docs?'selected':''}>${x}</option>`).join('')}</select>`)}${info('Fotos',photos.length)}${info('Documentos anexados',docs.length)}${info('Processos no despachante',procs().filter(x=>x.carId===c.id||x.plate===c.plate).length)}</div>
+  <form class="upbox" onsubmit="event.preventDefault();addCarFiles(${c.id},this)">${select('cat','Tipo de arquivo',FILE_CATS,photos.length?'Nota fiscal de entrada':'Foto')}<label>Descrição / nº da nota (opcional)<input name="note" placeholder="Ex.: NF-e nº 1234 da compra"></label><label>Arquivos (PDF ou imagem, até 50 MB cada)<input type="file" name="files" multiple accept=".pdf,image/*,.doc,.docx,.xml" required></label><button>📎 Anexar</button></form>
+  <h3>Fotos (${photos.length})</h3>${photos.length?`<div class="gallery">${photos.map(p=>`<figure><img data-fid="${p.fileId}" alt="${esc(p.name)}" onclick="openFile('${p.fileId}')">${can('excluirAnexo')?`<button type="button" class="x" title="Excluir" onclick="removeCarFile(${c.id},${p.id})">×</button>`:''}<figcaption title="${esc(p.note||p.name)}">${esc(p.note||p.name)}</figcaption></figure>`).join('')}</div>`:'<p class="muted">Nenhuma foto anexada.</p>'}
+  <h3>Documentos, contratos e notas fiscais (${docs.length})</h3>${table(['Tipo','Arquivo','Descrição','Anexado em','Tamanho',''],[...docs].sort((a,b)=>b.at-a.at).map(x=>[tag(x.cat,/Nota/.test(x.cat)?'purple':/Contrato/.test(x.cat)?'ok':'cold'),fileLink(x),esc(x.note||'—'),ftime(x.at),fsize(x.size),can('excluirAnexo')?`<button class="secondary sm danger" onclick="removeCarFile(${c.id},${x.id})">Excluir</button>`:'']))}
+  <div class="row"><h3>Processos no despachante</h3><button class="secondary sm" onclick="dlg.close();go('${DESP}',{dtab:'processos'});newProcess({carId:${c.id}})">+ Solicitar documentação</button></div>${table(['Nº','Data','Serviço','Docs pendentes','Status','CRLV-e',''],procs().filter(x=>x.carId===c.id||x.plate===c.plate).map(x=>[num6(x.num),fdate(x.date),esc(x.service),x.docs.filter(d=>!d.file&&!d.optional).length,tag(x.status),x.crlv?fileLink(x.crlv):x.status==='Concluído'?`<button class="yellow sm" onclick="crlvModal(${x.id})">Anexar</button>`:'—',`<button class="secondary sm" onclick="procDetail(${x.id})">Ver</button>`]))}
+  <p class="muted">Os arquivos ficam guardados no banco de dados do sistema e entram no backup do banco (Configurações).</p>`}
+ ui.dlgDirty=false;d.className=tab==='partes'?'wide xwide':'wide';d.dataset.car=id;d.dataset.tab=tab;
+ d.innerHTML=`<div class="row"><div><h2 style="margin:0">${esc(c.name)}</h2><small>${esc(c.plate)} • ${tag(c.status)} ${originTag(c)}</small></div><div>${can('editarVeiculo')?`<button class="secondary sm" onclick="editCar(${c.id})">Editar</button> <button class="secondary sm" onclick="refreshFipe(${c.id})">Atualizar FIPE</button> `:''}${c.status!=='Vendido'&&can('vendas')?`<button class="sm" onclick="newSale(${c.id})">↗ Registrar venda</button> `:''}${can('excluir')?`<button class="secondary sm danger" onclick="deleteCar(${c.id})">Excluir</button>`:''} <button type="button" class="secondary" onclick="dlg.close()">×</button></div></div>
+ <div class="tabs">${CAR_TABS.filter(([k])=>k!=='despesas'||can('custos')).map(([k,t])=>`<button class="${k===tab?'on':''}" onclick="carDetail(${c.id},'${k}')">${t}${k==='despesas'?` (${c.expenses.length})`:''}${k==='docs'?` (${c.files.length})`:''}${k==='partes'?partiesBadge(c):''}</button>`).join('')}</div>${body}`;
+ if(!d.open)d.showModal();loadThumbs();
+}
+function addExpense(id,form){const v=formVals(form);if(!(+v.value>0))return alert('Informe o valor da despesa.');car(id).expenses.push({id:uid(),date:v.date||today(),cat:v.cat,desc:v.desc.trim(),sup:(v.sup||'').trim(),value:+v.value});save();render();carDetail(id,'despesas');toast('Despesa lançada.')}
+function expense(id){modal('Lançar despesa',select('car','Veículo',data.cars.map(c=>[c.id,c.name+' • '+c.plate+(c.status==='Vendido'?' (vendido)':'')]),id||stockCars()[0]?.id)+`<div class="grid2">${input('date','Data',today(),'date')}${select('cat','Categoria',EXP_CATS,'Mecânica')}</div>`+input('desc','Descrição')+`<div class="grid2">${input('sup','Fornecedor / oficina','','text','optional')}${input('value','Valor',0,'money')}</div>`,v=>{if(!car(v.car)||!(+v.value>0)){alert('Informe o valor.');return false}car(v.car).expenses.push({id:uid(),date:v.date,cat:v.cat,desc:v.desc,sup:v.sup||'',value:+v.value});toast('Despesa lançada.')})}
+function removeExpense(id,eid,inDetail){if(confirm('Excluir esta despesa?')){car(id).expenses=car(id).expenses.filter(e=>e.id!==eid);save();render();if(inDetail)carDetail(id,'despesas')}}
+
+/* ===== Avaliações ===== */
+function evalOffer(v){const f=+v.fipe||0,m=+v.margin||0,d=DED.reduce((s,_,i)=>s+(+v['d'+i]||0),0);return{ded:d,offer:Math.max(0,Math.round(f*(1-m/100)-d))}}
+function vEval(){
+ const E=data.evaluations;
+ return `<div class="row"><p class="muted">Avalie veículos de troca ou compra direta: referência de mercado, custos de reparo e margem desejada geram a oferta sugerida. Aprovada, a avaliação vira um veículo no estoque com um clique.</p><button onclick="newEval()">+ Nova avaliação</button></div>`
+ +tiles([['Em análise',E.filter(e=>e.status==='Em análise').length],['Aprovadas',E.filter(e=>e.status==='Aprovada').length],['Convertidas em estoque',E.filter(e=>e.status==='Convertida').length],['Valor ofertado (aprovadas)',money(sum(E.filter(e=>['Aprovada','Convertida'].includes(e.status)),e=>e.offer))]])
+ +`<div class="panel">${table(['Data','Cliente','Veículo','Km','Referência','Reparos','Margem','Oferta sugerida','Status','Ações'],[...E].reverse().map(e=>[fdate(e.date),esc(e.customer),`<b>${esc(e.vehicle)}</b> ${e.year}`,km(e.km),money(e.fipe),money(sum(Object.values(e.ded),x=>x)),e.margin+'%',`<b class="green">${money(e.offer)}</b>`,tag(e.status),
+  e.status==='Em análise'?(can('aprovar')?`<button class="sm" onclick="setEval(${e.id},'Aprovada')">Aprovar</button> <button class="secondary sm" onclick="setEval(${e.id},'Recusada')">Recusar</button>`:'<small>Aguardando o administrador</small>'):e.status==='Aprovada'?(can('aprovar')?`<button class="sm" onclick="convertEval(${e.id})">Levar ao estoque</button>`:'<small>Aprovada</small>'):e.carId&&car(e.carId)?`<a href="#" class="carlink" onclick="carDetail(${e.carId});return false">${esc(car(e.carId).plate)}</a>`:'—']))}</div>`;
+}
+function newEval(){
+ const d=modal('Nova avaliação',`<div class="grid2">${input('customer','Cliente')}${input('vehicle','Veículo (marca/modelo/versão)')}${input('year','Ano',new Date().getFullYear()-3,'text','inputmode="numeric" maxlength="4"')}${input('km','Quilometragem',0,'number')}${input('fipe','Referência de mercado (Tabela FIPE, informada por você)',0,'money')}${input('margin','Margem desejada (%)',12,'number','max="60"')}</div><h3>Custos estimados de reparo</h3><div class="grid2">${DED.map((x,i)=>input('d'+i,x,0,'money')).join('')}</div><div class="panel" id="evalOut"></div>`,v=>{
+  const r=evalOffer(v);if(!(+v.fipe>0)){alert('Informe a referência de mercado.');return false}
+  data.evaluations.push({id:uid(),customer:v.customer,vehicle:v.vehicle,year:+v.year,km:+v.km,fipe:+v.fipe,margin:+v.margin,ded:Object.fromEntries(DED.map((x,i)=>[x,+v['d'+i]||0]).filter(x=>x[1]>0)),offer:r.offer,status:'Em análise',date:today()});
+ },{wide:true});
+ const f=d.querySelector('form'),calc=()=>{const v=formVals(f),r=evalOffer(v);$('evalOut').innerHTML=`<div class="row"><span><small>Reparos</small><br><b>${money(r.ded)}</b></span><span><small>Margem</small><br><b>${money((+v.fipe||0)*(+v.margin||0)/100)}</b></span><span><small>Oferta sugerida</small><h2 class="green" style="margin:0">${money(r.offer)}</h2></span></div>`};
+ f.oninput=calc;calc();
+}
+function setEval(id,s){data.evaluations.find(e=>e.id===id).status=s;persist()}
+function convertEval(id){
+ const e=data.evaluations.find(x=>x.id===id);if(e.status!=='Aprovada')return;
+ if(!confirm(`Incluir ${e.vehicle} ${e.year} no estoque por ${money(e.offer)}?\nOs reparos estimados entram como despesas previstas; ajuste os valores reais na ficha.`))return;
+ const c={id:uid(),name:`${e.vehicle} ${e.year}`,plate:'AVAL-'+String(id).slice(-4),cost:e.offer,price:e.fipe,market:[],entry:today(),km:e.km,color:'',origin:'Compra',status:'Em preparação',docs:'Pendente',files:[],
+  expenses:Object.entries(e.ded).map(([d,v],i)=>({id:uid()+i,date:today(),cat:DED_CAT[d]||'Outros',desc:'Previsto na avaliação: '+d,sup:'',value:v}))};
+ data.cars.push(c);e.status='Convertida';e.carId=c.id;persist();toast('Veículo incluído no estoque como "Em preparação". Atualize a placa na ficha.');setTimeout(()=>refreshFipe(c.id,true),50);carDetail(c.id);
+}
+
+/* ===== Vistorias ===== */
+function vVist(){
+ const cars=stockCars(),sel=ui.vistCar&&car(ui.vistCar)?ui.vistCar:cars[0]?.id;
+ const hist=[...data.inspections].sort((a,b)=>b.date.localeCompare(a.date));
+ return `<form id="vist" class="panel" onsubmit="saveVist(event)" oninput="vistScore()"><h2>Nova vistoria</h2><div class="grid3">${select('_car','Veículo',data.cars.map(c=>[c.id,c.name+' • '+c.plate]),sel)}${input('_insp','Vistoriador','')}${input('_date','Data',today(),'date')}</div>
+ <div class="checklist">${Object.entries(CHECK).map(([g,items])=>`<div><h3>${g}</h3>${items.map(it=>`<div class="citem"><span>${it}</span><div class="pills">${[['ok','OK'],['atencao','Atenção'],['reprovado','Reprovado']].map(([k,t])=>`<label><input type="radio" name="${esc(it)}" value="${k}" ${k==='ok'?'checked':''}><span class="${k}">${t}</span></label>`).join('')}</div></div>`).join('')}</div>`).join('')}</div>
+ <div class="grid2">${input('_notes','Observações','','text','optional')}<label>Laudo de vistoria (PDF ou imagem, opcional) <small class="muted">— o sistema lê o laudo e marca os itens</small><input type="file" name="_laudo" accept=".pdf,image/*" onchange="analisarLaudoForm(this)"></label></div><div id="laudoOut"></div><div class="row"><div id="vscore"></div><button>Salvar vistoria</button></div></form>
+ <div class="panel" style="margin-top:16px"><h2>Histórico de vistorias</h2>${table(['Data','Veículo','Vistoriador','OK','Atenção','Reprovados','Resultado','Laudo',''],hist.map(i=>{const s=inspStats(i);return [fdate(i.date),esc(car(i.carId)?.name||'Veículo removido')+(car(i.carId)?.plate?`<br><small class="muted">${esc(car(i.carId).plate)}</small>`:''),esc(i.inspector),s.ok,s.at,s.rp,tag(inspResult(i)),laudoCell(i),`<button class="secondary sm" onclick="viewVist(${i.id})">Ver</button>`]}))}</div>`;
+}
+function vistScore(){const f=$('vist');if(!f)return;const v=CHECK_ITEMS.map(x=>f.elements[x]?.value);const ok=v.filter(x=>x==='ok').length,at=v.filter(x=>x==='atencao').length,rp=v.filter(x=>x==='reprovado').length;$('vscore').innerHTML=`<b>${Math.round(ok/v.length*100)}% aprovado</b> <small>• ${at} atenção • ${rp} reprovados</small>`}
+async function saveVist(e){e.preventDefault();const f=new FormData(e.target);const carId=+f.get('_car'),file=f.get('_laudo');const ins={id:uid(),carId,date:f.get('_date'),inspector:f.get('_insp'),notes:f.get('_notes'),items:Object.fromEntries(CHECK_ITEMS.map(x=>[x,f.get(x)]))};data.inspections.push(ins);ui.vistCar=carId;persist();
+ if(file&&file.name){attachLaudo.semAnalise=true;try{await attachLaudo(ins.id,file)}finally{attachLaudo.semAnalise=false}}else toast('Vistoria salva. O laudo pode ser anexado depois.')}
+function viewVist(id){const i=data.inspections.find(x=>x.id===id),bad=Object.entries(i.items).filter(x=>x[1]!=='ok');modal('Vistoria • '+esc(car(i.carId)?.name||''),`<p>${fdate(i.date)} • ${esc(i.inspector)} • ${tag(inspResult(i))}</p>${bad.length?table(['Item','Situação'],bad.map(([k,v])=>[esc(k),tag(v==='atencao'?'Com ressalvas':'Reprovado')])):'<p>Todos os itens aprovados.</p>'}${i.notes?`<p><b>Observações:</b> ${esc(i.notes)}</p>`:''}<p><b>Laudo:</b> ${i.laudo?fileLink(i.laudo):'não anexado'}</p>`)}
+
+/* ===== Vendas ===== */
+function salesTable(list=data.sales){
+ return tableHide(['Comissão','Resultado efetivo'],!can('custos'),['Data','Veículo / cliente','Vendedor','Pagamento','Venda','Recebido','A receber','Comissão','Resultado efetivo','Ações'],[...list].sort((a,b)=>b.date.localeCompare(a.date)).map(s=>{const c=car(s.car);return [fdate(s.date),`<a href="#" class="carlink" onclick="carDetail(${s.car});return false">${esc(c?.name||'—')}</a>${c?.plate?` <small class="muted">${esc(c.plate)}</small>`:''}<br><small>${esc(s.customer)}</small>`,esc(s.seller),`<small>${esc(s.pay||'—')}</small>`,money(s.price),money(s.received),s.price-s.received>0?`<b class="red">${money(s.price-s.received)}</b>`:tag('Quitada'),money(s.commission),`<b class="${result(s)>=0?'green':'red'}">${money(result(s))}</b><br><small>${s.price?Math.round(result(s)/s.price*100)+'%':''}</small>`,
+  `<button class="secondary sm" onclick="receive(${s.id})" ${s.received>=s.price?'disabled':''}>Receber</button> <button class="secondary sm" onclick="newProcessFromSale(${s.id})">Despachante</button> <button class="secondary sm" onclick="carDetail(${s.car},'contrato')">Contrato</button> ${can('excluir')?`<button class="secondary sm" onclick="editCommission(${s.id})">Comissão</button> <button class="secondary sm danger" onclick="cancelSale(${s.id})">Cancelar</button>`:''}`]}),[4,5,6,7,8])
+}
+function vSales(){const S=data.sales,rev=sum(S,s=>s.price),rec=sum(S,s=>s.received);return `<div class="row"><p class="muted">Registre a venda, acompanhe os recebimentos, gere o contrato e solicite a transferência ao despachante.</p><button onclick="newSale()">+ Registrar venda</button></div>`+tiles([['Total vendido',money(rev),S.length+' venda(s)'+(can('custos')?'':' (suas)')],['Recebido',money(rec)],['A receber',money(rev-rec)],...(can('custos')?[['Resultado efetivo',money(sum(S,result)),rev?Math.round(sum(S,result)/rev*100)+'% sobre as vendas':'']]:[])])+`<div class="panel">${salesTable()}</div><p class="muted">Resultado efetivo = preço de venda − aquisição (ou repasse do consignado) − despesas com o veículo − comissão. Não inclui despesas gerais da loja nem impostos.</p>`}
+function newSale(carId){
+ const stock=stockCars();if(!stock.length){alert('Não há veículos em estoque.');return}
+ const c0=car(carId)&&car(carId).status!=='Vendido'?car(carId):stock[0];
+ const d=modal('Registrar venda',select('car','Veículo',stock.map(c=>[c.id,c.name+' • '+c.plate]),c0.id)+`<div class="grid2">`+select('client','Cliente cadastrado (opcional)',[['','— digitar o nome —'],...data.clients.map(c=>[c.id,c.name+' • '+c.doc])],'',true)+input('customer','Nome do cliente')+(me.perfil==='vendedor'?`<label>Vendedor<input name="seller" value="${esc(me.nome)}" readonly></label>`:sellers().length?select('seller','Vendedor',sellers(),sellers().includes(me.nome)?me.nome:sellers()[0]):input('seller','Vendedor','','text','optional placeholder="Cadastre usuários vendedores em Configurações"'))+select('pay','Forma de pagamento',PAY,'À vista')+input('price','Valor negociado',c0.price,'money')+input('received','Valor recebido na venda',0,'money')+(can('custos')?input('commission','Comissão do vendedor',0,'money','optional'):'<input type="hidden" name="commission" value="0">')+input('date','Data da venda',today(),'date')+`</div><div class="panel" id="saleOut" style="padding:14px"></div>`,v=>{
+  if(+v.received>+v.price||+v.price<=0){alert('Confira o valor de venda e o valor recebido.');return false}
+  const c=car(v.car);if(c.status==='Vendido')return false;
+  data.sales.push({id:uid(),car:c.id,customer:v.customer,seller:v.seller,sellerUserId:(NET.equipe||[]).find(u=>u.nome===v.seller)?.id||null,pay:v.pay,price:+v.price,received:+v.received,commission:+v.commission||0,date:v.date,previousStatus:c.status,payments:+v.received?[{date:v.date,value:+v.received}]:[]});
+  c.status='Vendido';
+  const cl=v.client&&data.clients.find(x=>x.id===+v.client);if(cl){const P=partiesOf(c);P.buyer=Object.fromEntries(PARTY_F.map(([k])=>[k,cl[k]||'']));c.parties=P}
+  toast('Venda registrada. Próximos passos: contrato e transferência no despachante.');
+ },{after:()=>{const s=data.sales[data.sales.length-1];if(s)carDetail(s.car)}});
+ const f=d.querySelector('form'),calc=()=>{if(!$('saleOut')||!f.isConnected)return;if(!can('custos')){$('saleOut').style.display='none';return}const c=car(f.car.value),s={price:num(f.price.value)||0,commission:num(f.commission.value)||0};$('saleOut').innerHTML=c?resultCalc(c,s.price?{...s,seller:f.seller.value}:null):''};
+ f.car.onchange=e=>{f.price.value=fmtMoneyIn(car(e.target.value).price);calc()};
+ f.client.onchange=()=>{const cl=data.clients.find(x=>x.id===+f.client.value);if(cl)f.customer.value=cl.name};
+ f.addEventListener('input',calc);f.addEventListener('focusout',()=>setTimeout(calc,0));calc();
+}
+function receive(id){const s=data.sales.find(x=>x.id===id),bal=s.price-s.received;if(bal<=0)return;modal('Registrar recebimento',`<p class="muted">${esc(car(s.car)?.name||'')} • ${esc(s.customer)} • saldo ${money(bal)}</p>`+input('amount','Valor recebido',bal,'money')+input('date','Data',today(),'date'),v=>{if(+v.amount<=0||+v.amount>bal+0.001){alert('Valor acima do saldo.');return false}s.received=Math.round((s.received+ +v.amount)*100)/100;s.payments.push({date:v.date,value:+v.amount});toast('Recebimento registrado.')})}
+function editCommission(id){const s=data.sales.find(x=>x.id===id);modal('Comissão da venda',`<p class="muted" style="margin-top:0">${esc(car(s.car)?.name||'')} • ${esc(s.customer)} • ${esc(s.seller)}</p>`+input('commission','Comissão do vendedor',s.commission,'money'),v=>{s.commission=+v.commission||0;toast('Comissão atualizada.')})}
+function cancelSale(id){if(!can('excluir'))return;const s=data.sales.find(x=>x.id===id);if(!confirm('Cancelar esta venda e devolver o veículo ao estoque? Os recebimentos registrados serão removidos.'))return;const c=car(s.car);if(c)c.status=s.previousStatus||'Disponível';data.sales=data.sales.filter(x=>x.id!==id);persist();toast('Venda cancelada.')}
+
+/* ===== Financeiro ===== */
+function vMoney(){
+ const S=data.sales,rev=sum(S,s=>s.price),rec=sum(S,s=>s.received),M=monthly(12).reverse(),st=stockCars();
+ const allExp=data.cars.flatMap(c=>c.expenses.map(e=>({...e,c})));
+ const fc=ui.fcat||'',fl=allExp.filter(e=>!fc||e.cat===fc).sort((a,b)=>String(b.date).localeCompare(a.date));
+ const byCat=EXP_CATS.map(k=>[k,sum(allExp.filter(e=>e.cat===k),e=>e.value)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+ const open=S.filter(s=>s.received<s.price);
+ return tiles([['Receita de vendas',money(rev),S.length+' venda(s)'],['Recebido',money(rec)],['A receber',money(rev-rec),open.length+' venda(s) com saldo'],['Custo dos vendidos',money(sum(S,s=>car(s.car)?cost(car(s.car)):0)),'Aquisição + despesas'],['Comissões',money(sum(S,s=>s.commission))],['Resultado efetivo',money(sum(S,result))],['Capital em estoque',money(sum(st.filter(c=>c.origin!=='Consignado'),cost)),'Exceto consignados'],['Taxas de despachante',money(sum(procs().filter(p=>p.status!=='Cancelado'),p=>p.fee)),'Não entram no resultado']])
+ +`<div class="two"><div class="panel"><h2>Resultado mensal</h2>${table(['Mês','Vendas','Valor vendido','Custo','Comissões','Resultado','%'],M.filter(m=>m.n).map(m=>[m.full,m.n,money(m.rev),money(m.cost),money(m.com),`<b class="${m.res>=0?'green':'red'}">${money(m.res)}</b>`,m.rev?Math.round(m.res/m.rev*100)+'%':'—']),[1,2,3,4,5,6])}<small class="muted">Últimos 12 meses com vendas.</small></div>
+ <div class="panel"><h2>Despesas com veículos por categoria</h2>${bars(byCat.map(([k,v])=>[k,v,money(v)]))||'<p class="muted">Sem despesas.</p>'}<p class="row" style="margin:0"><span>Total</span><b>${money(sum(allExp,e=>e.value))}</b></p></div></div>
+ <div class="panel" style="margin-bottom:16px"><h2>Contas a receber</h2>${table(['Data','Veículo / cliente','Pagamento','Venda','Recebido','Saldo',''],open.map(s=>[fdate(s.date),`<b>${esc(car(s.car)?.name||'—')}</b><br><small>${esc(s.customer)}</small>`,esc(s.pay||'—'),money(s.price),money(s.received),`<b class="red">${money(s.price-s.received)}</b>`,`<button class="sm" onclick="receive(${s.id})">Registrar recebimento</button>`]),[3,4,5])}</div>
+ <div class="panel"><div class="row"><h2 style="margin:0">Lançamentos de despesas</h2><div class="row"><select onchange="ui.fcat=this.value;render()"><option value="">Todas as categorias</option>${EXP_CATS.map(k=>`<option ${k===fc?'selected':''}>${k}</option>`).join('')}</select><button onclick="expense()">+ Lançar despesa</button></div></div>
+ ${table(['Data','Veículo','Categoria','Descrição','Fornecedor','Valor',''],fl.map(e=>[fdate(e.date),`<a href="#" class="carlink" onclick="carDetail(${e.c.id},'despesas');return false">${esc(e.c.name)}</a><br><small>${esc(e.c.plate)}${e.c.status==='Vendido'?' • vendido':''}</small>`,tag(e.cat,'cold'),esc(e.desc),esc(e.sup||'—'),money(e.value),`<button class="secondary sm danger" onclick="removeExpense(${e.c.id},${e.id})">Excluir</button>`]),[5])}
+ <p class="row" style="margin:10px 0 0"><span class="muted">${fl.length} lançamento(s)</span><b>${money(sum(fl,e=>e.value))}</b></p>
+ <p class="muted">Não representa saldo bancário nem lucro líquido: despesas gerais da loja, impostos e pagamentos de aquisição não são controlados nesta versão.</p></div>`;
+}
+
+/* ===== Patrick Despachante — Portal da Loja ===== */
+const OPT_DOCS=['Contrato Social Vendedor','Contrato Social Comprador','Procuração'];
+const P_ST=['Novo','Em análise pelo DETRAN','Documento pendente','Aguardando pagamento','Aguardando baixa do gravame','Concluído','Cancelado'];
+const REQ_DOCS={'Transferência':['ATPV-e assinada','RG / CPF / CNH do comprador','Comprovante de residência','Laudo de Vistoria'],'Licenciamento':['CRLV anterior'],'Comunicação de venda':['ATPV-e assinada'],'Baixa de gravame':['Termo de quitação do financiamento'],'2ª via de CRV':['RG / CPF / CNH do proprietário','Boletim de ocorrência'],'Vistoria ECV':[]};
+const DCARDS=[['Novos','Novo','#3b82f6'],['Em análise (DETRAN)','Em análise pelo DETRAN','#eab308'],['Doc. pendente','Documento pendente','#ef4444'],['Aguard. pagto.','Aguardando pagamento','#f97316'],['Aguard. baixa gravame','Aguardando baixa do gravame','#6366f1'],['Concluídos','Concluído','#10b981'],['Cancelados','Cancelado','#94a3b8']];
+const DTABS=[['painel','Meu Painel'],['processos','Meus Processos'],['atpv','Incluir ATPV-e'],['crlv','Solicitar CRLV-e'],['seguro','Cotação de Seguros'],['forms','Formulários']];
+const plateB=p=>`<span class="plate"><i>BRASIL</i><span>${esc(String(p||'—').toUpperCase())}</span></span>`;
+const num6=n=>'#'+String(n).padStart(6,'0');
+const D=()=>data.desp;
+const procs=()=>D().processes;
+const pendingDocs=()=>procs().filter(p=>!['Cancelado','Concluído'].includes(p.status)).flatMap(p=>p.docs.filter(d=>!d.file&&!d.optional).map(d=>({p,d})));
+function despSeed(){return{processes:[],atpv:[],crlv:[],quotes:[],notifs:[]}}
+/* Registro dos processos com o despachante. O andamento é atualizado pela loja conforme o retorno do escritório.
+   Para integrar ao sistema do escritório, troque estas funções por chamadas à API dele. */
+const DespAPI={
+ notify(text){D().notifs.unshift({at:Date.now(),text,read:false})},
+ createProcess(p){const n=Math.max(0,...procs().map(x=>x.num))+1;const proc={id:uid(),num:n,date:today(),fee:0,history:[{at:Date.now(),text:'Processo aberto pela loja'}],...p};proc.status=proc.docs.every(d=>d.file)?'Novo':'Documento pendente';procs().push(proc);return proc},
+ attachDoc(pid,did,file,ref){const p=procs().find(x=>x.id===pid),d=p.docs.find(x=>x.id===did);d.file=file;if(ref)d.ref=ref;d.at=Date.now();p.history.push({at:Date.now(),text:`Documento anexado: ${d.name}`});
+  if(p.status==='Documento pendente'&&p.docs.every(x=>x.file)){p.status='Em análise pelo DETRAN';p.history.push({at:Date.now(),text:'Documentação completa: enviado para análise do DETRAN'});this.notify(`Processo ${num6(p.num)}: documentação completa, em análise`)}},
+ sendATPV(rec){D().atpv.push(rec)},
+ requestCRLV(plate){const n=Math.max(0,...D().crlv.map(x=>x.num||0))+1;const r={id:uid(),num:n,plate,protocol:'SOL-'+String(n).padStart(6,'0'),date:Date.now(),status:'Solicitado'};D().crlv.unshift(r);return r},
+ sendQuote(q){D().quotes.unshift(q)}
+};
+function nextStatus(p){
+ if(p.status==='Documento pendente')return null;
+ if(p.status==='Novo')return 'Em análise pelo DETRAN';
+ if(p.status==='Em análise pelo DETRAN')return p.service==='Baixa de gravame'?'Aguardando baixa do gravame':'Aguardando pagamento';
+ if(['Aguardando pagamento','Aguardando baixa do gravame'].includes(p.status))return 'Concluído';
+ return null;
+}
+function vDisp(){
+ ui.dtab=ui.dtab||'painel';
+ const unread=D().notifs.filter(n=>!n.read).length;
+ const head=`<div class="desphead"><div class="row" style="justify-content:flex-start"><span class="dlogo">P</span><div><b>Patrick Despachante</b><small>Portal da Loja • ${esc(data.settings.storeName)}</small></div></div><button class="bell" onclick="despNotifs()">🔔${unread?`<span>${unread}</span>`:''}</button></div>
+ <div class="tabs dtabs">${DTABS.map(([k,t])=>`<button class="${k===ui.dtab?'on':''}" onclick="ui.dtab='${k}';render()">${t}</button>`).join('')}</div>`;
+ const v={painel:dPainel,processos:dProcs,atpv:dAtpv,crlv:dCrlv,seguro:dSeguro,forms:dForms}[ui.dtab]||dPainel;
+ return `<div class="desp">${head}${v()}</div>`;
+}
+function attachInput(pid,did){return `<label class="attach" onclick="event.stopPropagation()">Anexar →<input type="file" hidden onchange="attachProcFile(${pid},${did},this.files[0])"></label>`}
+async function attachProcFile(pid,did,file){if(!file)return;let ref=null;try{ref=await storeFile(file)}catch(e){return alert(e.message)}DespAPI.attachDoc(pid,did,file.name,ref);save();render();if($('dlg').open&&$('dlg').dataset.proc)procDetail(pid);toast('Documento anexado.')}
+const docFileCell=dc=>dc.ref?fileLink(dc.ref):'📎 '+esc(dc.file);
+async function addOptDoc(pid,name,file){if(!file)return;const p=procs().find(x=>x.id===pid);const d={id:uid(),name,file:'',optional:true};p.docs.push(d);await attachProcFile(pid,d.id,file)}
+function crlvModal(pid){const p=procs().find(x=>x.id===pid);modal(`Processo ${num6(p.num)} concluído`,`<div class="row" style="justify-content:flex-start">${plateB(p.plate)} ${tag('Concluído')}</div><p>O despachante concluiu <b>${esc(p.service)}</b> de ${esc(p.vehicle)}. Anexe o <b>CRLV-e</b> emitido para guardar junto do veículo.</p><label>CRLV-e (PDF)<input type="file" name="crlv" accept=".pdf,image/*" required></label>`,(v,form)=>{const file=form.crlv.files[0];if(!file)return false;
+ storeFile(file).then(ref=>{p.crlv=ref;p.history.push({at:Date.now(),text:'CRLV-e anexado: '+file.name});D().crlv.unshift({id:uid(),plate:p.plate,protocol:'PROC-'+num6(p.num).slice(1),date:Date.now(),status:'Disponível',ref});const c=car(p.carId);if(c)c.files.push({id:uid(),cat:'CRV / CRLV',note:'CRLV-e do processo '+num6(p.num),...ref});DespAPI.notify(`Processo ${num6(p.num)}: CRLV-e disponível`);save();render();toast('CRLV-e anexado ao processo e à ficha do veículo.')}).catch(e=>alert(e.message))},{ok:'Anexar CRLV-e'})}
+function dPainel(){
+ const pend=pendingDocs(),P=procs(),cnt=st=>P.filter(p=>p.status===st).length;
+ const cards=[...DCARDS.map(([l,st,c])=>[l,cnt(st),c,`ui.dtab='processos';ui.dst='${st}';render()`]),['ATPV-e',D().atpv.length,'#8b5cf6',`ui.dtab='atpv';render()`],['Licenciamento',P.filter(p=>p.service==='Licenciamento'&&!['Concluído','Cancelado'].includes(p.status)).length,'#14b8a6',`ui.dtab='processos';ui.dst='';ui.dq='Licenciamento';render()`]];
+ return `<p style="margin:14px 0 0">Olá,</p><h1>${esc(data.settings.storeName)} 👋</h1>${pend.length?`<p class="notice-y">Você possui ${pend.length} documento(s) pendente(s).</p>`:'<p class="muted">Nenhum documento pendente.</p>'}
+ <div class="dcards">${cards.map(([l,n,c,on])=>`<div class="dcard" style="--k:${c}" onclick="${on}"><small>${l}</small><strong>${n}</strong></div>`).join('')}</div>
+ <button class="yellow" onclick="newProcess()">⊕ Novo Processo</button>
+ <div class="panel pendbox" style="margin-top:18px"><h2>⚠ Documentos pendentes</h2>${pend.map(({p,d})=>`<div class="pendrow">${plateB(p.plate)}<span class="mono">${num6(p.num)}</span><span class="grow">${esc(d.name)}<br><small>${esc(p.service)} • ${esc(p.client)}</small></span>${attachInput(p.id,d.id)}</div>`).join('')||'<p class="muted">Tudo enviado.</p>'}</div>`;
+}
+function dProcs(){
+ ui.dq=ui.dq||'';ui.dst=ui.dst||'';
+ return `<div class="row"><div><h2 style="margin:12px 0 0">Meus Processos</h2><p class="muted" style="margin:4px 0 0">Acompanhe o andamento dos seus processos</p></div><button class="yellow" onclick="newProcess()">⊕ Novo Processo</button></div>
+ <input style="margin-top:14px;width:min(460px,100%)" placeholder="🔍 Buscar por cliente, placa, serviço ou nº…" value="${esc(ui.dq)}" oninput="ui.dq=this.value;$('plist').innerHTML=procList()">
+ <div class="chips">${[['','Todos'],...P_ST.map(s=>[s,s])].map(([k,t])=>`<button class="${ui.dst===k?'on':''}" onclick="ui.dst='${k}';render()">${t}</button>`).join('')}</div><div id="plist">${procList()}</div>`;
+}
+function procList(){
+ const q=norm(ui.dq||'');const L=[...procs()].sort((a,b)=>b.num-a.num).filter(p=>(!ui.dst||p.status===ui.dst)&&norm([p.client,p.plate,p.service,p.vehicle,num6(p.num)].join(' ')).includes(q));
+ return L.map(p=>`<div class="proc" onclick="procDetail(${p.id})">${plateB(p.plate)}<span class="mono">${num6(p.num)}</span><span class="grow"><b>${esc(p.client)}</b><br><small>${esc(p.service)} · ${esc(p.vehicle)} · ${esc(p.plate)}</small></span>${tag(p.status)}</div>`).join('')||'<p class="muted">Nenhum processo encontrado.</p>';
+}
+function procDetail(id){
+ const p=procs().find(x=>x.id===id),nx=nextStatus(p),d=modal(`${num6(p.num)} • ${esc(p.service)}`,`<div class="row" style="justify-content:flex-start">${plateB(p.plate)} ${tag(p.status)}${p.carId&&car(p.carId)?` <button class="secondary sm" onclick="carDetail(${p.carId},'docs')">Ficha do veículo</button>`:''}</div>
+ <div class="infogrid" style="margin-top:14px"><div><small>Cliente</small><b>${esc(p.client)}</b></div><div><small>Veículo</small><b>${esc(p.vehicle)}</b></div><div><small>Aberto em</small><b>${fdate(p.date)}</b></div><div><small>Taxa do despachante</small><b>${p.fee?money(p.fee):'A definir'}</b></div></div>
+ ${p.status==='Concluído'?`<div class="pendrow crlvrow"><span class="grow"><b>CRLV-e</b><br><small>${p.crlv?fileLink(p.crlv):'Ainda não anexado'}</small></span>${p.crlv?tag('Anexado','ok'):`<button class="yellow sm" onclick="crlvModal(${p.id})">Anexar CRLV-e</button>`}</div>`:''}
+ <h3>Documentos</h3>${p.docs.map(dc=>`<div class="pendrow"><span class="grow">${esc(dc.name)}${dc.optional?' <small class="muted">(adicional)</small>':''}<br><small>${dc.file?docFileCell(dc):'Pendente'}</small></span>${dc.file?tag('Anexado','ok'):attachInput(p.id,dc.id)}</div>`).join('')||'<p class="muted">Sem documentos exigidos.</p>'}
+ ${p.status!=='Cancelado'?`<div class="pendrow"><span class="grow"><small>Anexar documento adicional</small></span><select id="optDocSel" style="width:auto">${[...OPT_DOCS,'Outro documento'].map(x=>`<option>${x}</option>`).join('')}</select><label class="attach">Escolher arquivo →<input type="file" hidden onchange="addOptDoc(${p.id},$('optDocSel').value,this.files[0])"></label></div>`:''}
+ <h3>Histórico</h3><div class="timeline">${[...p.history].reverse().map(h=>`<div><small>${ftime(h.at)}</small> — ${esc(h.text)}</div>`).join('')}</div>
+ <div class="row" style="margin-top:16px;justify-content:flex-start">${nx?`<button class="secondary sm" onclick="advanceProc(${p.id})">Registrar retorno do despachante → ${nx}</button>`:''}${!['Concluído','Cancelado'].includes(p.status)?`<button class="secondary sm danger" onclick="cancelProc(${p.id})">Cancelar processo</button>`:''}</div>`,null,{wide:true});
+ d.dataset.proc=id;
+}
+function advanceProc(id){const p=procs().find(x=>x.id===id),nx=nextStatus(p);if(!nx)return;p.status=nx;p.history.push({at:Date.now(),text:'Despachante atualizou: '+nx});if(nx==='Concluído'&&p.carId&&car(p.carId)&&p.service==='Transferência')car(p.carId).docs='Concluído';DespAPI.notify(`Processo ${num6(p.num)}: ${nx}`);save();render();if(nx==='Concluído')crlvModal(id);else procDetail(id)}
+function cancelProc(id){if(!confirm('Cancelar este processo?'))return;const p=procs().find(x=>x.id===id);p.status='Cancelado';p.history.push({at:Date.now(),text:'Cancelado pela loja'});save();render();procDetail(id)}
+function newProcess(pre={}){
+ const docsHtml=s=>(REQ_DOCS[s]||[]).map((n,i)=>`<div class="pendrow"><span class="grow">${esc(n)}</span><input type="file" name="doc${i}" style="width:auto;margin:0"></div>`).join('')||'<p class="muted">Nenhum documento exigido.</p>';
+ const sv=pre.service||'Transferência',c=car(pre.carId);
+ const d=modal('Novo Processo',`<div class="grid2">${select('service','Serviço',SERVICES,sv)}${select('carId','Veículo cadastrado (opcional)',[['','— informar manualmente —'],...data.cars.map(x=>[x.id,x.name+' • '+x.plate+(x.status==='Vendido'?' (vendido)':'')])],pre.carId||'',true)}${input('plate','Placa',c?c.plate:'')}${input('vehicle','Veículo',c?c.name:'')}</div>${input('client','Cliente',pre.client||(c&&(partiesOf(c).buyer?.name||saleOf(c)?.customer))||'')}<h3>Documentos exigidos</h3><p class="muted" style="margin-top:0">Anexe agora ou depois: os que faltarem ficam em "Documentos pendentes".</p><div id="reqdocs">${docsHtml(sv)}</div><h3>Documentos adicionais (opcional)</h3>${OPT_DOCS.map((n,i)=>`<div class="pendrow"><span class="grow">${n}</span><input type="file" name="opt${i}" style="width:auto;margin:0"></div>`).join('')}`,(v,form)=>{
+  const s=v.service,files={},docs=(REQ_DOCS[s]||[]).map((n,i)=>{const f=form.elements['doc'+i]?.files?.[0];const d={id:uid(),name:n,file:f?f.name:''};if(f)files[d.id]=f;return d});
+  OPT_DOCS.forEach((n,i)=>{const f=form.elements['opt'+i]?.files?.[0];if(f){const d={id:uid(),name:n,file:f.name,optional:true};files[d.id]=f;docs.push(d)}});
+  const p=DespAPI.createProcess({service:s,carId:v.carId?+v.carId:null,plate:v.plate.toUpperCase(),vehicle:v.vehicle,client:v.client,docs});
+  if(p.carId&&car(p.carId)&&car(p.carId).docs==='Pendente')car(p.carId).docs='Em andamento';
+  Object.entries(files).forEach(([did,f])=>storeFile(f).then(ref=>{const d=p.docs.find(x=>x.id==did);if(d){d.ref=ref;save()}}).catch(()=>{}));
+  if(page===DESP){ui.dtab='processos';ui.dst=''}toast(`Processo ${num6(p.num)} enviado ao despachante.`);
+ },{wide:true,ok:'Enviar ao despachante'});
+ const f=d.querySelector('form');
+ f.service.onchange=()=>{$('reqdocs').innerHTML=docsHtml(f.service.value)};
+ f.carId.onchange=()=>{const x=car(f.carId.value);if(x){f.plate.value=x.plate;f.vehicle.value=x.name;const bn=partiesOf(x).buyer?.name||saleOf(x)?.customer;if(bn&&!f.client.value)f.client.value=bn}};
+}
+function newProcessFromSale(id){const s=data.sales.find(x=>x.id===id);newProcess({service:'Transferência',carId:s.car,client:s.customer})}
+function despNotifs(){const N=D().notifs;modal('Notificações do despachante',N.map(n=>`<div class="pendrow"><span class="grow">${n.read?'':'<b>'}${esc(n.text)}${n.read?'':'</b>'}<br><small>${ftime(n.at)}</small></span></div>`).join('')||'<p class="muted">Sem notificações.</p>');N.forEach(n=>n.read=true);save();setTimeout(render,0)}
+
+/* --- Incluir ATPV-e --- */
+function dAtpv(){
+ const ed=ui.atpvEdit&&D().atpv.find(a=>a.id===ui.atpvEdit),x=ed?ed.data:{};const q=norm(ui.atpvQ||'');
+ const hist=[...D().atpv].sort((a,b)=>b.num-a.num).filter(a=>norm(a.plate).includes(q));
+ const I=(n,l,ph='',req=false,type='text')=>`<label>${l}${req?' *':''}<input name="${n}" ${type==='money'?MONA:type==='number'?NUMA:`type="${type}"`} value="${esc(type==='money'?fmtMoneyIn(x[n]):type==='number'?fmtNum(x[n]):(x[n]||''))}" placeholder="${ph}" ${req?'required':''}></label>`;
+ return `<div class="two" style="grid-template-columns:1fr 300px"><div><h2 style="margin:12px 0 2px">Incluir ATPV-e</h2><p class="muted" style="margin:0 0 12px">Dados da Autorização para Transferência de Propriedade de Veículo${ed?` • editando rascunho ${num6(ed.num)}`:''}</p>
+ <form id="atpvForm" onsubmit="event.preventDefault();saveATPV(true)">
+ <div class="panel"><div class="row"><b>Dados da ATPV-e</b><select style="width:auto" onchange="fillATPV(this.value)"><option value="">Preencher a partir de uma venda…</option>${data.sales.map(s=>`<option value="${s.id}">${esc(car(s.car)?.name)} • ${esc(s.customer)}</option>`).join('')}</select></div>
+ <div class="grid3">${I('plate','Placa','ABC1D23',true)}${I('renavam','RENAVAM','00000000000')}${I('chassi','Chassi','9BWZZZ377VT004251')}${I('owner_doc','CPF/CNPJ proprietário','000.000.000-00')}${I('owner_email','E-mail do proprietário','email@exemplo.com')}${I('value','Valor da venda (R$)','R$ 0,00',false,'money')}${I('km','Hodômetro','000000',false,'number')}</div></div>
+ <div class="panel" style="margin-top:14px"><b>Dados do comprador</b><div class="grid3">${I('buyer_doc','CPF/CNPJ','000.000.000-00')}<div style="grid-column:span 2">${I('buyer_name','Nome','Nome do comprador')}</div><div style="grid-column:1/-1">${I('buyer_email','E-mail','email@exemplo.com')}</div>
+ <label>CEP<input name="cep" value="${esc(x.cep||'')}" placeholder="00000-000" onblur="cepLookup(this.form,this.value)"></label><div style="grid-column:span 2">${I('address','Endereço','Rua, Av.')}</div>${I('number','Número','123')}${I('complement','Complemento','Apto, Casa')}${I('district','Bairro','Centro')}${I('city','Município','São Paulo / SP')}</div><small id="cepStatus" class="muted"></small></div>
+ <div class="panel drop" style="margin-top:14px"><b>📎 Anexar documentos</b><input type="file" name="files" multiple style="margin:10px auto 0;width:auto"><small class="muted">PDF, imagem ou documento — máx. 50 MB cada • ficam salvos no banco</small></div>
+ <div class="row" style="justify-content:flex-start;margin-top:14px"><button class="yellow">➤ Enviar</button><button type="button" class="secondary" onclick="saveATPV(false)">Salvar</button><button type="button" class="secondary" onclick="ui.atpvEdit=null;render()">↺ Limpar campos</button></div></form></div>
+ <div class="panel histlist" style="align-self:start;margin-top:12px"><b>📄 Histórico de preenchimento</b><input placeholder="🔍 Buscar por placa" value="${esc(ui.atpvQ||'')}" oninput="ui.atpvQ=this.value;render()" style="width:100%;margin-top:10px">
+ ${hist.map(a=>`<div class="item"><div class="row"><b>${num6(a.num)}</b>${tag(a.status)}</div><small>${ftime(a.date)} • Placa ${esc(a.plate)}</small><div><a href="#" class="filelink" onclick="atpvDoc(${a.id});return false">📄 Resumo do preenchimento</a></div>${a.files.map(f=>typeof f==='object'?`<div>${fileLink(f)}</div>`:`<div><small>📄 ${esc(f)}</small></div>`).join('')}${a.status==='Enviado'?`<button class="secondary sm" style="margin-top:6px" onclick="atpvDelivered(${a.id})">✓ Marcar como entregue</button>`:''}${a.status==='Rascunho'?`<button class="secondary sm" style="margin-top:6px" onclick="ui.atpvEdit=${a.id};render()">Continuar preenchimento</button>`:''}</div>`).join('')||'<p class="muted">Nenhum registro.</p>'}</div></div>`;
+}
+function fillATPV(id){const s=data.sales.find(x=>x.id==id),f=$('atpvForm');if(!s)return;const c=car(s.car),P=partiesOf(c),S=P.seller||{},B=P.buyer||{};f.plate.value=c.plate;f.value.value=fmtMoneyIn(s.price);f.km.value=c.km?fmtNum(c.km):'';
+ const set=(n,v)=>{if(v&&f[n])f[n].value=v};set('renavam',P.renavam);set('chassi',P.chassi);set('owner_doc',S.doc);set('owner_email',S.email);f.buyer_name.value=B.name||s.customer;set('buyer_doc',B.doc);set('buyer_email',B.email);set('cep',B.cep);set('address',B.address);set('number',B.number);set('complement',B.complement);set('district',B.district);set('city',B.city);
+ toast(partyMissing(B)||partyMissing(S)?'Preenchido. Complete o cadastro de vendedor/comprador na ficha do veículo para trazer tudo.':'Preenchido com o cadastro do veículo.')}
+async function cepLookup(form,cep){const c=String(cep).replace(/\D/g,'');if(c.length!==8)return;const st=$('cepStatus');st.textContent='Buscando CEP…';
+ try{const r=await getJSON(`https://viacep.com.br/ws/${c}/json/`);if(r.erro)throw 0;form.address.value=r.logradouro||'';form.district.value=r.bairro||'';form.city.value=`${r.localidade} / ${r.uf}`;st.textContent='Endereço preenchido pelo CEP.'}catch{st.textContent='CEP não encontrado ou sem conexão: preencha manualmente.'}}
+async function saveATPV(send){
+ const f=$('atpvForm');if(send&&!f.reportValidity())return;if(!f.plate.value.trim())return alert('Informe a placa.');
+ const v=formVals(f);delete v.files;v.plate=v.plate.toUpperCase();
+ const files=[];for(const x of new FormData(f).getAll('files').filter(x=>x&&x.name)){try{files.push(await storeFile(x))}catch(e){alert(x.name+': '+e.message)}}
+ let rec=ui.atpvEdit&&D().atpv.find(a=>a.id===ui.atpvEdit);
+ if(rec){rec.data=v;rec.plate=v.plate;rec.files=[...rec.files,...files];rec.status=send?'Enviado':'Rascunho';rec.date=Date.now()}
+ else{rec={id:uid(),num:Math.max(0,...D().atpv.map(a=>a.num))+1,date:Date.now(),plate:v.plate,status:send?'Enviado':'Rascunho',files,data:v};DespAPI.sendATPV(rec)}
+ const c=data.cars.find(x=>x.plate===rec.plate);if(c&&files.length)files.forEach(ref=>c.files.push({id:uid(),cat:'Outro documento',note:'ATPV-e '+num6(rec.num),...ref}));
+ ui.atpvEdit=null;save();render();toast(send?`ATPV-e ${num6(rec.num)} registrada como enviada ao despachante.`:'Rascunho salvo.');
+}
+function atpvDelivered(id){const a=D().atpv.find(x=>x.id===id);a.status='Entregue';DespAPI.notify(`ATPV-e ${num6(a.num)} entregue`);save();render()}
+function printDoc(title,body){
+ const w=window.open('','_blank');if(!w)return alert('Permita pop-ups para gerar o documento.');
+ w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font:14px/1.7 Georgia,serif;max-width:720px;margin:40px auto;color:#111;padding:0 20px}h1{font-size:20px;text-align:center;margin-bottom:28px}.sig{margin-top:70px;text-align:center}.sig div{border-top:1px solid #111;width:320px;margin:0 auto;padding-top:4px}.demo{font:12px system-ui;color:#b91c1c;text-align:center;border:1px dashed #b91c1c;padding:6px;margin-bottom:24px}table{border-collapse:collapse;width:100%}td{border:1px solid #999;padding:6px 8px}@media print{.noprint{display:none}}</style></head><body><p class="noprint" style="text-align:right"><button onclick="print()">Imprimir / salvar PDF</button></p>${body}</body></html>`);
+ w.document.close();
+}
+function atpvDoc(id){const a=D().atpv.find(x=>x.id===id),x=a.data||{};printDoc('Resumo ATPV-e '+num6(a.num),`<div class="demo">Resumo dos dados enviados ao despachante — não é o documento oficial</div><h1>Resumo de preenchimento ATPV-e ${num6(a.num)}</h1><table>${[['Placa',a.plate],['RENAVAM',x.renavam],['Chassi',x.chassi],['CPF/CNPJ proprietário',x.owner_doc],['Valor da venda',x.value?money(x.value):''],['Hodômetro',x.km],['Comprador',x.buyer_name],['CPF/CNPJ comprador',x.buyer_doc],['Endereço',[x.address,x.number,x.complement,x.district,x.city].filter(Boolean).join(', ')],['Status',a.status]].map(([k,v])=>`<tr><td><b>${k}</b></td><td>${esc(v||'—')}</td></tr>`).join('')}</table>`)}
+
+/* --- Solicitar CRLV-e --- */
+function dCrlv(){
+ const q=norm(ui.crlvQ||''),L=D().crlv.filter(r=>norm(r.plate+' '+r.protocol).includes(q));
+ return `<div style="max-width:640px"><h2 style="margin:12px 0 2px">Solicitar CRLV-e</h2><p class="muted" style="margin:0 0 12px">Informe a placa para registrar a solicitação ao escritório. Quando o CRLV-e chegar, anexe o PDF aqui: ele fica salvo no banco e na ficha do veículo.</p>
+ <form class="panel row" style="align-items:flex-end" onsubmit="event.preventDefault();const p=this.plate.value.trim().toUpperCase();if(!p)return;DespAPI.requestCRLV(p);save();render();toast('Solicitação enviada.')"><label style="flex:1;margin:0">Placa do veículo *<input name="plate" required placeholder="ABC1D23" list="plates" style="text-transform:uppercase"><datalist id="plates">${data.cars.map(c=>`<option value="${esc(c.plate)}">${esc(c.name)}</option>`).join('')}</datalist></label><button class="yellow">➤ Solicitar</button></form>
+ <h3>Minhas solicitações</h3><input placeholder="🔍 Buscar por placa ou protocolo…" value="${esc(ui.crlvQ||'')}" oninput="ui.crlvQ=this.value;render()" style="width:100%">
+ ${L.map(r=>`<div class="pendrow">${plateB(r.plate)}<span class="grow mono">${esc(r.protocol)}<br>${ftime(r.date)}</span>${r.status==='Disponível'?`${tag('✓ Disponível','ok')} <button class="yellow sm" onclick="crlvDoc(${r.id})">⬇ Baixar PDF</button>`:`${tag('Aguardando escritório','warn')} <button class="secondary sm" onclick="crlvAttach(${r.id})">📎 Anexar CRLV-e recebido</button>`}</div>`).join('')||'<p class="muted">Nenhuma solicitação.</p>'}</div>`;
+}
+function crlvAttach(id){const r=D().crlv.find(x=>x.id===id);modal('CRLV-e recebido • '+esc(r.plate),'<label>Arquivo do CRLV-e (PDF ou imagem)<input type="file" name="f" accept=".pdf,image/*" required></label>',(v,form)=>{const file=form.f.files[0];if(!file)return false;storeFile(file).then(ref=>{r.ref=ref;r.status='Disponível';const c=data.cars.find(x=>x.plate===r.plate);if(c)c.files.push({id:uid(),cat:'CRV / CRLV',note:'CRLV-e '+r.protocol,...ref});DespAPI.notify(`CRLV-e ${r.plate} anexado`);save();render();toast('CRLV-e anexado'+(c?' e copiado para a ficha do veículo.':'.'))}).catch(e=>alert(e.message))},{ok:'Anexar'})}
+function crlvDoc(id){const r=D().crlv.find(x=>x.id===id);if(r.ref)return openFile(r.ref.fileId);return alert('Nenhum arquivo anexado a esta solicitação.');printDoc('CRLV-e '+r.plate,`<div class="demo">Demonstração: no portal real, aqui abre o PDF do CRLV-e anexado pelo escritório.</div><h1>Solicitação de CRLV-e</h1><table><tr><td><b>Placa</b></td><td>${esc(r.plate)}</td></tr><tr><td><b>Protocolo</b></td><td>${esc(r.protocol)}</td></tr><tr><td><b>Solicitado em</b></td><td>${ftime(r.date)}</td></tr><tr><td><b>Status</b></td><td>${esc(r.status)}</td></tr></table>`)}
+
+/* --- Cotação de Seguros --- */
+function dSeguro(){
+ ui.stab=ui.stab||'nova';
+ const tabs=`<div class="tabs dtabs" style="margin-top:4px">${[['nova','⊕ Nova cotação'],['minhas','☰ Minhas cotações']].map(([k,t])=>`<button class="${k===ui.stab?'on':''}" onclick="ui.stab='${k}';render()">${t}</button>`).join('')}</div>`;
+ if(ui.stab==='minhas')return `<h2 style="margin:12px 0 2px">Cotação de Seguro</h2>${tabs}<div class="panel">${table(['Nº','Data','Segurado','Placa','Tipo','Status'],D().quotes.map(q=>[num6(q.num),ftime(q.date),esc(q.name),esc(q.plate),esc(q.tipo),`<select onchange="quoteStatus(${q.id},this.value)">${['Enviada','Em cotação','Concluída','Cancelada'].map(s=>`<option ${s===q.status?'selected':''}>${s}</option>`).join('')}</select>`]))}</div>`;
+ const SN=['Sim','Não'],S=(n,l,o,req=true)=>select(n,l+(req?' *':''),[['','Selecione'],...o],'',!req);
+ return `<h2 style="margin:12px 0 2px">Cotação de Seguro</h2><p class="muted" style="margin:0">Solicite em nome do cliente e acompanhe as cotações da loja.</p>${tabs}
+ <form id="segForm" style="max-width:760px;margin:0 auto" onsubmit="event.preventDefault();sendQuote(this)">
+ <div class="row" style="justify-content:flex-start"><select style="width:auto" onchange="fillQuote(this.value)"><option value="">Preencher a partir de uma venda…</option>${data.sales.map(s=>`<option value="${s.id}">${esc(car(s.car)?.name)} • ${esc(s.customer)}</option>`).join('')}</select></div>
+ <div class="panel" style="margin-top:12px"><b class="ytitle">SEGURADO</b><div class="grid2">${input('doc','CPF / CNPJ *')}${input('name','Nome completo *')}${input('birth','Data de nascimento *','','date')}${S('sex','Sexo',['Feminino','Masculino'])}${S('civil','Estado civil',['Solteiro(a)','Casado(a) / União estável','Divorciado(a)','Viúvo(a)'])}${input('cep','CEP residencial *','','text','placeholder="00000-000"')}${input('phone','Telefone','','text','optional placeholder="(00) 00000-0000"')}${input('email','E-mail','','email','optional')}</div></div>
+ <div class="panel" style="margin-top:12px"><b class="ytitle">AUTOMÓVEL</b><div class="grid2">${input('plate','Placa *','','text','placeholder="ABC1D23"')}${S('tipo','Seguro novo ou renovação?',['Seguro novo','Renovação'])}</div>
+ ${S('jovem','Tem filhos ou pessoas com até 26 anos que residem com o segurado e podem vir a utilizar o carro eventualmente?',SN)}${S('trabalho','Utiliza o veículo como meio de transporte até o trabalho?',SN)}${S('escola','Utiliza como meio de transporte para escola, faculdade ou cursos?',SN)}${S('comercial','Utiliza o veículo comercialmente, visitando clientes e fornecedores?',SN)}${S('moradia','Reside em casa, apartamento ou condomínio fechado?',['Casa','Apartamento','Condomínio fechado'],false)}${input('cep_pernoite','CEP da residência (pernoite) *','','text','placeholder="00000-000"')}</div>
+ <div class="panel" style="margin-top:12px"><b class="ytitle">CONDUTOR</b>${select('condutor','Condutor principal *',['Próprio (o segurado)','Outra pessoa'],'Próprio (o segurado)')}<small class="muted">Os dados do condutor principal serão os mesmos do segurado informado acima.</small></div>
+ <div class="panel" style="margin-top:12px"><b class="ytitle">OBSERVAÇÕES (OPCIONAL)</b><textarea name="obs" rows="3" placeholder="Alguma informação adicional relevante para a cotação…"></textarea></div>
+ <button class="yellow" style="width:100%;margin-top:14px">ENVIAR COTAÇÃO →</button></form>`;
+}
+function quoteStatus(id,s){const q=D().quotes.find(x=>x.id===id);q.status=s;DespAPI.notify(`Cotação ${num6(q.num)}: ${s}`);save();toast('Status da cotação atualizado.')}
+function fillQuote(id){const s=data.sales.find(x=>x.id==id),f=$('segForm');if(!s)return;const B=partiesOf(car(s.car)).buyer||{};f.name.value=B.name||s.customer;f.plate.value=car(s.car).plate;[['doc','doc'],['birth','birth'],['cep','cep'],['phone','phone'],['email','email'],['cep_pernoite','cep']].forEach(([n,k])=>{if(B[k])f[n].value=B[k]})}
+function sendQuote(f){const v=Object.fromEntries(new FormData(f));DespAPI.sendQuote({id:uid(),num:Math.max(0,...D().quotes.map(q=>q.num))+1,date:Date.now(),name:v.name,plate:v.plate.toUpperCase(),tipo:v.tipo,status:'Enviada',data:v});ui.stab='minhas';save();render();toast('Cotação enviada ao escritório.')}
+
+/* --- Formulários --- */
+const FORMS=[
+ {k:'cancel',t:'Requerimento para Cancelamento da Comunicação de Venda',d:'',f:[['nome','Nome do requerente'],['cpf','CPF'],['placa','Placa'],['modelo','Marca / modelo'],['renavam','RENAVAM'],['chassi','Chassi'],['motivo','Motivo do cancelamento'],['cidade','Cidade']],
+  body:v=>`<h1>REQUERIMENTO PARA CANCELAMENTO DA COMUNICAÇÃO DE VENDA</h1><p>Ao Departamento Estadual de Trânsito,</p><p>Eu, <b>${v.nome}</b>, inscrito(a) no CPF sob o nº <b>${v.cpf}</b>, venho, respeitosamente, requerer o cancelamento da comunicação de venda registrada para o veículo <b>${v.modelo}</b>, placa <b>${v.placa}</b>, RENAVAM <b>${v.renavam}</b>, chassi <b>${v.chassi}</b>, pelo seguinte motivo: ${v.motivo}.</p><p>Nestes termos, peço deferimento.</p>`},
+ {k:'resid',t:'Declaração de Residência',d:'Declaração de residência para fins junto ao Detran/SP',f:[['nome','Nome completo'],['cpf','CPF'],['rg','RG'],['endereco','Endereço (rua e número)'],['bairro','Bairro'],['cep','CEP'],['cidade','Cidade / UF']],
+  body:v=>`<h1>DECLARAÇÃO DE RESIDÊNCIA</h1><p>Eu, <b>${v.nome}</b>, portador(a) do RG nº <b>${v.rg}</b> e inscrito(a) no CPF sob o nº <b>${v.cpf}</b>, declaro, para fins de comprovação junto ao Detran/SP, que resido no endereço <b>${v.endereco}</b>, bairro <b>${v.bairro}</b>, CEP <b>${v.cep}</b>, <b>${v.cidade}</b>.</p><p>Declaro estar ciente de que a falsidade desta declaração sujeita o declarante às sanções civis, administrativas e criminais previstas na legislação aplicável, conforme a Lei nº 7.115/1983.</p>`},
+ {k:'proc',t:'Procuração',d:'Procuração para representação junto ao DETRAN',f:[['nome','Outorgante (nome)'],['cpf','CPF do outorgante'],['endereco','Endereço do outorgante'],['procurador','Outorgado (procurador)'],['doc_proc','CPF/CNPJ do outorgado'],['modelo','Marca / modelo'],['placa','Placa'],['renavam','RENAVAM'],['chassi','Chassi'],['cidade','Cidade']],
+  body:v=>`<h1>PROCURAÇÃO</h1><p><b>OUTORGANTE:</b> ${v.nome}, inscrito(a) no CPF sob o nº ${v.cpf}, residente em ${v.endereco}.</p><p><b>OUTORGADO:</b> ${v.procurador}, inscrito(a) no CPF/CNPJ sob o nº ${v.doc_proc}.</p><p><b>PODERES:</b> para representar o(a) outorgante perante o DETRAN, Ciretrans, Poupatempo e demais órgãos de trânsito, podendo requerer transferência de propriedade, licenciamento, segunda via de documentos, comunicação de venda e baixa de gravame, assinar requerimentos e declarações, pagar taxas e praticar todos os atos necessários ao fiel cumprimento deste mandato, referente ao veículo <b>${v.modelo}</b>, placa <b>${v.placa}</b>, RENAVAM <b>${v.renavam}</b>, chassi <b>${v.chassi}</b>.</p>`}
+];
+function dForms(){return `<h2 style="margin:12px 0 2px">Formulários</h2><p class="muted" style="margin:0 0 12px">Preencha e imprima os documentos disponíveis para seus clientes.</p>${FORMS.map((f,i)=>`<div class="proc" onclick="openForm(${i})"><span class="dlogo sm">▤</span><span class="grow"><b>${f.t}</b>${f.d?`<br><small>${f.d}</small>`:''}</span><span>→</span></div>`).join('')}`}
+function openForm(i){
+ const F=FORMS[i];
+ const d=modal(F.t,select('_car','Preencher com veículo (opcional)',[['','—'],...data.cars.map(c=>[c.id,c.name+' • '+c.plate])],'',true)+`<div class="grid2">${F.f.map(([n,l])=>input(n,l,n==='cidade'?cityLabel():'','text','optional')).join('')}</div><p class="muted">Campos em branco saem com linha para preenchimento à mão.</p>`,v=>{
+  const val=Object.fromEntries(F.f.map(([n])=>[n,esc(v[n]||'').trim()||'______________________']));
+  const dt=new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
+  printDoc(F.t,F.body(val)+`<p style="margin-top:30px">${val.cidade!==undefined?val.cidade:esc(cityLabel())}, ${dt}.</p><div class="sig"><div>${esc((v.nome||'').trim())}</div></div>`);
+ },{wide:true,ok:'Gerar e imprimir'});
+ const f=d.querySelector('form');f._car.onchange=()=>{const c=car(f._car.value);if(!c)return;const P=partiesOf(c),who=F.k==='resid'?(P.buyer||{}):(P.seller||{});const set=(n,v)=>{if(v&&f[n])f[n].value=v};
+ set('placa',c.plate);set('modelo',c.name);set('renavam',P.renavam);set('chassi',P.chassi);set('nome',who.name);set('cpf',who.doc);set('rg',who.rg);set('endereco',[who.address,who.number,who.complement].filter(Boolean).join(', ')+(F.k==='proc'&&who.city?` — ${who.district?who.district+', ':''}${who.city}`:''));set('bairro',who.district);set('cep',who.cep);if(F.k==='resid')set('cidade',who.city);
+ const s=saleOf(c);if(s&&f.nome&&!f.nome.value)f.nome.value=s.customer};
+}
+
+/* ===== Configurações ===== */
+function vConf(){return vConfRede()+vConfBase()}
+function vConfBase(){
+ const s=data.settings,L=loja();
+ return `<div class="two"><form class="panel" onsubmit="saveSettings(event)"><h2>Dados da loja</h2><p class="muted" style="margin-top:0">Usados nos contratos, formulários e no portal do despachante.</p>
+ <div class="grid2">${input('storeName','Nome fantasia',s.storeName)}${input('razao','Razão social',L.razao,'text','optional')}<label>CNPJ<input name="cnpj" value="${esc(L.cnpj||'')}" placeholder="00.000.000/0000-00" onblur="docCheck(this)"><small class="docmsg"></small></label>${input('ie','Inscrição estadual',L.ie,'text','optional')}${input('phone','Telefone / WhatsApp',L.phone,'tel','optional')}${input('email','E-mail',L.email,'email','optional')}
+ <label>CEP<input name="cep" value="${esc(L.cep||'')}" placeholder="00000-000" onblur="storeCep(this.form,this.value)"><small class="muted" id="storeCepSt"></small></label>${input('address','Endereço',L.address,'text','optional')}${input('number','Número',L.number,'text','optional')}${input('complement','Complemento',L.complement||'','text','optional')}${input('district','Bairro',L.district,'text','optional')}${input('city','Município',L.city,'text','optional')}${select('uf','UF',['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'],L.uf||'SP')}</div>
+ ${input('sellers','Outros vendedores sem usuário (opcional, separados por vírgula)',(data.settings.sellers||[]).join(', '),'text','optional')}<button>Salvar</button></form>
+ <div><div class="panel"><h2>⛁ Banco de dados</h2><p class="muted" style="margin-top:0">Todos os dados e arquivos anexados (fotos, notas fiscais, contratos, laudos, CRLV-e e documentos de clientes) ficam no banco de dados SQLite do computador servidor e são compartilhados com os demais computadores da loja.</p><div id="dbInfo" class="infogrid" style="margin-bottom:12px"><div><small>Carregando…</small></div></div>
+ <div class="row" style="justify-content:flex-start"><button onclick="dbBackup()">⬇ Fazer backup agora</button>${NET.modo==='servidor'?'<button class="secondary" onclick="dbRestore()">↺ Restaurar backup</button><button class="secondary" onclick="window.api.openDbFolder()">📂 Abrir pasta do banco</button>':''}</div>
+ <p class="muted">O backup gera um único arquivo .db com tudo, inclusive os anexos. Guarde uma cópia fora deste computador (pen drive ou nuvem). O backup pode ser feito de qualquer computador pelo administrador; a restauração é feita no computador servidor.</p>
+ <details><summary class="muted">Importar dados da versão de navegador (JSON)</summary><p class="muted">Traz cadastros, vendas e despesas exportados da versão HTML. Arquivos anexados no navegador não vêm junto: anexe-os novamente.</p><label class="btnlike secondary sm">Escolher arquivo JSON<input type="file" accept="application/json,.json" hidden onchange="importData(this.files[0])"></label></details></div>
+ <form class="panel" style="margin-top:16px" onsubmit="saveFipeCfg(event)"><h2>Tabela FIPE e média regional</h2>
+ <div class="grid2">${input('raio','Raio da média regional (km)',data.settings.raio||100,'number')}<label>Token da API FIPE (opcional)<input name="fipeToken" value="${esc(data.settings.fipeToken||'')}" autocomplete="off" placeholder="Deixe em branco se não tiver"></label></div>
+ <small class="muted">A consulta usa a API pública parallelum da Tabela FIPE: até 500 consultas por dia sem token; com o token gratuito do serviço, até 1.000. As listas de marcas e modelos ficam guardadas neste computador para economizar consultas.</small>
+ <div class="row" style="margin-top:12px"><button type="button" class="secondary" onclick="fipeTest()">Testar conexão com a FIPE</button><button>Salvar</button></div><div id="fipeTestOut"></div></form>
+ <div class="panel" style="margin-top:16px"><h2>Sobre o AutoX</h2><p class="muted" style="margin:0">Versão em rede local, para revendas: estoque, custos, avaliações, vistorias, vendas, financeiro e Integração com Despachante. Os dados ficam no banco de dados local.</p></div>
+ <div class="panel" style="margin-top:16px"><h2>Aparência</h2><button class="secondary" onclick="toggleTheme()">◐ Alternar tema claro / escuro</button></div></div></div>`;
+}
+async function storeCep(form,cep){const c=onlyDigits(cep),st=$('storeCepSt');if(c.length!==8)return;st.textContent='Buscando CEP…';try{const r=await getJSON(`https://viacep.com.br/ws/${c}/json/`);if(r.erro)throw 0;if(!form.address.value)form.address.value=r.logradouro||'';if(!form.district.value)form.district.value=r.bairro||'';form.city.value=r.localidade;form.uf.value=r.uf;st.textContent='Endereço preenchido pelo CEP.';form.number.focus()}catch{st.textContent='CEP não encontrado ou sem conexão.'}}
+function saveSettings(e){e.preventDefault();const v=formVals(e.target),cn=(v.cnpj||'').trim();
+ if(cn&&!validDoc(cn)&&!confirm('CNPJ inválido. Salvar mesmo assim?'))return;
+ Object.assign(loja(),{razao:v.razao.trim(),cnpj:cn&&validDoc(cn)?fmtDoc(cn):cn,ie:v.ie.trim(),phone:v.phone.trim(),email:v.email.trim(),cep:v.cep.trim(),address:v.address.trim(),number:v.number.trim(),complement:v.complement.trim(),district:v.district.trim(),city:v.city.trim(),uf:v.uf});
+ data.settings.storeName=v.storeName.trim()||'Minha Loja';data.settings.sellers=v.sellers.split(',').map(x=>x.trim()).filter(Boolean);persist();toast('Configurações salvas.')}
+function saveFipeCfg(e){e.preventDefault();const v=formVals(e.target);data.settings.raio=Math.max(1,Math.round(+v.raio)||100);data.settings.fipeToken=(v.fipeToken||'').trim();persist();toast('Configuração da FIPE salva.');autoFipeStock(false,true)}
+function exportData(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='autox-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function importData(file){if(!file)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.cars)throw 0;if(confirm('Substituir os dados atuais pelo arquivo importado?')){const cur=data.settings;data=migrate(d);['cars','sales','clients','evaluations','inspections'].forEach(k=>(data[k]||[]).forEach(x=>{if(x.files)x.files=[];if(x.laudo)delete x.laudo;if(x.docs&&typeof x.docs==='object'&&!Array.isArray(x.docs)&&k==='clients')x.docs={}}));if(!d.settings)data.settings=cur;persist();toast('Dados importados. Anexe novamente os arquivos.')}}catch{alert('Arquivo inválido.')}};r.readAsText(file)}
+
+
+</script>
+<script src="vendor/qrcode.js"></script>
+<script src="rede.js"></script>
+<script src="laudo.js"></script>
+<script src="avaliacao.js"></script>
+<script src="debitos.js"></script>
+<script src="estoque.js"></script>
+<script src="vendas.js"></script>
+<script src="modulos.js"></script>
+<script src="v37.js"></script>
+<script src="v38.js"></script>
+<script src="v39.js"></script>
+<script src="v40.js"></script>
+<script src="v41.js"></script>
+<script src="movel-ui.js"></script>
+<script src="v42.js"></script>
+<script src="v43.js"></script>
+<script src="v44.js"></script>
+<script src="v45.js"></script>
+<script src="v46.js"></script>
+<script src="v47.js"></script>
+<script src="v48.js"></script>
+<script src="v49.js"></script>
+<script src="v50.js"></script>
+<script>iniciar();</script>
+</body>
+</html>
