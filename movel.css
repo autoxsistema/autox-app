@@ -60,3 +60,16 @@ body.movel .hero{padding:18px!important}
 body.movel .hero .agbtn{width:72px;height:72px}
 body.movel #toast,body.movel .toast{left:12px!important;right:12px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;max-width:none!important}
 body.movel #gate{z-index:100!important}
+
+/* 5.0: atalhos dos módulos legíveis no celular e sem a setinha de recolher (o menu abre pelos 3 tracinhos) */
+html body.movel #menuBtn{display:none!important}
+body.movel .modsrow.modsgrid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;max-width:none!important;margin:12px 0 8px!important}
+body.movel .modsrow.modsgrid>.modbtn{width:auto!important;height:auto!important;min-height:84px;aspect-ratio:auto!important;padding:8px 3px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;overflow:visible!important}
+body.movel .modsrow.modsgrid>.modbtn img{width:40px!important;height:40px!important;border-radius:10px;object-fit:cover;flex:none}
+body.movel .modsrow.modsgrid>.modbtn span{display:block!important;font-size:10.5px!important;line-height:1.15!important;text-align:center;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;width:100%;word-break:break-word;hyphens:auto;max-height:none!important;-webkit-line-clamp:unset!important}
+/* versão web aberta num computador: mostra no tamanho de celular, centralizado */
+@media (min-width:720px){
+  body.movel.web{background:#0b1a3d}
+  body.movel.web>*:not(dialog):not(#axAtualiza){max-width:480px;margin-left:auto!important;margin-right:auto!important}
+  body.movel.web .modsrow.modsgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
