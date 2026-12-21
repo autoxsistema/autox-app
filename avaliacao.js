@@ -474,7 +474,7 @@ const pctAdj = a => (a > 0 ? '+' : '') + (a * 100).toFixed(1).replace('.', ',') 
 
 window.fipeCell = function (c) {
   const r = regionalDe(c);
-  const mk = r ? `<br><small>${r.tipo === 'anuncios' ? 'Região' : 'Estimativa regional'}: <b>${money(r.avg)}</b> • ${r.txt}</small>` : '';
+  const mk = r ? `<br><small>${r.tipo === 'anuncios' ? 'Região' : 'Estimativa regional'}: <b>${money(r.avg)}</b> • ${esc(r.txt)}</small>` : '';
   if (c.fipe) { const f = c.fipe; return `${money(f.valor)} <small>${esc(f.mes)}</small>${c.fipeErr ? ' <small title="A última atualização falhou; valor da consulta anterior">⚠</small>' : ''}<br><small class="fmodel" title="Modelo consultado: ${esc(fipeModel(f))}">${esc(fipeModel(f))}</small>${f.aprox ? ' ' + tag('ano aproximado', 'warn') : ''}<br><small>preço a ${Math.round(c.price / f.valor * 100)}% da FIPE</small>${mk}`; }
   if (c.fipeErr) return `${tag(c.fipeErr.net ? 'Sem conexão' : 'Não localizado', 'warn')} <button class="secondary sm" onclick="${c.fipeErr.net ? `refreshFipe(${c.id})` : `editCar(${c.id})`}">${c.fipeErr.net ? 'Tentar' : 'Ajustar'}</button>`;
   return fipeState.net ? `${tag('Aguardando conexão', 'warn')}` : '<small>Consultando FIPE…</small>';

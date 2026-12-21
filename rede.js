@@ -271,12 +271,28 @@ async function fazerLogin(f) {
   catch (e) { gateLogin(e.message, f.login.value); }
 }
 let ciclos = null;
+// 5.0: quem ainda usa a senha inicial (Admin123) troca antes de entrar no sistema
+function gateTrocarSenha(usuario, msg = '') {
+  gate(`<h2>Crie uma senha nova</h2><p class="muted" style="margin-top:0">Por segurança, a senha inicial <b>Admin123</b> precisa ser trocada antes de usar o AutoX. Ela é conhecida por qualquer pessoa e dá acesso a todos os dados da loja.</p>${msg ? gateErro(msg) : ''}
+   <form onsubmit="event.preventDefault();salvarSenhaNova(this)"><label>Nova senha<input name="nova" type="password" required minlength="6" autocomplete="new-password"></label>
+   <label>Repita a nova senha<input name="conf" type="password" required minlength="6" autocomplete="new-password"></label>
+   <p class="muted" style="font-size:12px;margin:4px 0 10px">Use ao menos 6 caracteres, de preferência misturando letras e números. Anote num lugar seguro.</p>
+   <button style="width:100%">Salvar e entrar</button></form>`);
+  window.__trocaUsuario = usuario;
+}
+async function salvarSenhaNova(f) {
+  const nova = f.nova.value, conf = f.conf.value;
+  if (nova !== conf) return gateTrocarSenha(window.__trocaUsuario, 'As duas senhas não são iguais.');
+  try { await apiJ('/api/me/senha', { method: 'POST', body: { atual: 'Admin123', nova } }); }
+  catch (e) { return gateTrocarSenha(window.__trocaUsuario, e.message); }
+  NET.senhaPadrao = false; entrar({ ...window.__trocaUsuario, trocarSenha: false });
+}
 async function entrar(usuario) {
+  if (usuario && usuario.trocarSenha) { NET.token && sessionStorage.setItem('ax-token', NET.token); return gateTrocarSenha(usuario); }
   me = usuario; sessionStorage.setItem('ax-token', NET.token);
   try { const r = await apiJ('/api/dados'); NET.rev = r.rev; NET.equipe = r.equipe || []; NET.lic = r.licenca; data = migrate(montar(r.data)); synced = snapshot(); }
   catch (e) { return gateSemServidor(e.message); }
   booted = true; fecharGate();
-  if (NET.senhaPadrao && usuario.login === 'admin') setTimeout(() => toast('Você está usando a senha inicial (Admin123). Troque em Configurações › Usuários.'), 1200);
   document.querySelectorAll('[data-admin]').forEach(el => el.style.display = can('config') ? '' : 'none');
   go('Dashboard');
   if (!ciclos) { ciclos = setInterval(puxar, 3000); setInterval(() => { if (NET.token && me) renderUserbox(); }, 60000); }

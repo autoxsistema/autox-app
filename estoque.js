@@ -78,7 +78,7 @@ function cardCarro(c) {
   return `<div class="mcard" onclick="carDetail(${c.id})">
    <div class="mhead"><div><b>${esc(n.marca)}</b> <span class="mmod">${esc(n.modelo)}</span><small>${esc(n.versao || '—')}</small></div><span class="mtag ${c.origin === 'Consignado' ? 'cons' : ''}">${c.origin === 'Consignado' ? 'CONSIGNADO' : 'ESTOQUE'}</span></div>
    <div class="mbody"><div class="mfoto">${foto ? `<img data-fid="${foto.fileId}" alt="">` : `${CARRO_SVG}<span>Veículo em Preparação</span>`}${c.status !== 'Disponível' ? `<span class="mst">${tag(c.status)}</span>` : ''}</div>
-    <dl class="mdl"><dt>Placa:</dt><dd>${esc(c.plate)}</dd><dt>Quilometragem:</dt><dd>${c.km ? fmtNum(c.km) : 'n/i'}</dd><dt>Cor:</dt><dd>${esc(c.color || '—')}</dd><dt>Câmbio:</dt><dd>${cambioCarro(c)}</dd><dt>Combustível:</dt><dd title="${esc(combCarro(c))}">${esc(combCarro(c))}</dd><dt>Ano:</dt><dd>${a.txt}</dd></dl></div>
+    <dl class="mdl"><dt>Placa:</dt><dd>${esc(c.plate)}</dd><dt>Quilometragem:</dt><dd>${c.km ? fmtNum(c.km) : 'n/i'}</dd><dt>Cor:</dt><dd>${esc(c.color || '—')}</dd><dt>Câmbio:</dt><dd>${cambioCarro(c)}</dd><dt>Combustível:</dt><dd title="${esc(combCarro(c))}">${esc(combCarro(c))}</dd><dt>Ano:</dt><dd>${esc(a.txt)}</dd></dl></div>
    <div class="mfoot"><span class="mprice">${money(c.price || 0)}</span><button class="mvenda" ${venda ? '' : `disabled title="${esc(motivo)}"`} onclick="event.stopPropagation();newSale(${c.id})">$ Iniciar Venda</button></div>
   </div>`;
 }
