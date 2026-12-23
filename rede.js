@@ -218,11 +218,12 @@ async function trocarModo() { if (!confirm('Trocar a forma como este computador 
 function gateAdmin(msg = '') {
   gate(`<h2>Primeiro acesso: crie o administrador</h2><p class="muted">O administrador tem acesso total e cadastra os demais usuários (vendedores e auxiliares).</p>${msg ? gateErro(msg) : ''}
   <form onsubmit="event.preventDefault();criarAdmin(this)"><label>Nome<input name="nome" required autocomplete="name"></label><label>Login (sem espaços)<input name="login" required autocomplete="username" pattern="[A-Za-z0-9._\\-]{3,30}"></label>
+  <label>E-mail (para recuperar a senha)<input name="email" type="email" required autocomplete="email"></label>
   <div class="grid2"><label>Senha (mín. 6)<input name="senha" type="password" required minlength="6" autocomplete="new-password"></label><label>Repita a senha<input name="senha2" type="password" required minlength="6" autocomplete="new-password"></label></div><button style="width:100%">Criar administrador e entrar</button></form>`);
 }
 async function criarAdmin(f) {
   if (f.senha.value !== f.senha2.value) return gateAdmin('As senhas não conferem.');
-  try { const r = await apiJ('/api/setup', { method: 'POST', body: { nome: f.nome.value, login: f.login.value, senha: f.senha.value } }); NET.token = r.token; entrar(r.usuario); }
+  try { const r = await apiJ('/api/setup', { method: 'POST', body: { nome: f.nome.value, login: f.login.value, email: f.email.value, senha: f.senha.value } }); NET.token = r.token; entrar(r.usuario); }
   catch (e) { gateAdmin(e.message); }
 }
 const GL_MODS = ['avaliacoes', 'estoque', 'clientes', 'vistorias', 'vendas', 'promissorias', 'financeiro', 'arquivo', 'nf', 'despachante', 'debitos', 'agenda'];
@@ -248,6 +249,7 @@ function gateLogin(msg = '', loginDigitado = '') {
       <div class="gl-row"><label class="gl-chk"><input type="checkbox" name="lembrar" ${lembrar ? 'checked' : ''}><span></span>Lembrar meu usuário</label><span class="gl-caps" id="glCaps">Caps Lock desligado</span></div>
       <button class="gl-btn">Entrar <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </form>
+    <div style="text-align:center;margin-top:12px"><a href="#" class="gl-esq" style="color:#b8f02f;font-size:13px;font-weight:600" onclick="gateEsqueci('',document.querySelector('#gate input[name=login]').value);return false">Esqueci minha senha</a></div>
     ${NET.senhaPadrao ? `<div class="primacesso"><i>🔑</i><div><b>Primeiro acesso</b><br>Usuário <code>Admin</code> &nbsp;•&nbsp; Senha <code>Admin123</code><br><small>Troque a senha depois em Configurações › Usuários.</small></div></div>` : ''}
     <div class="gl-srv"><span class="dot"></span>${NET.modo === 'servidor' ? 'Este computador é o servidor da loja' : NET.modo === 'remoto' ? '🌐 Acesso remoto pela internet' : 'Servidor: ' + esc(NET.url.replace('http://', ''))} • <a href="#" onclick="trocarModo();return false">trocar</a></div>
   </div><div class="gl-ver">AutoX • versão ${esc(NET.cfg?.versao || '')}${NET.cfg?.computador ? ' • ' + esc(NET.cfg.computador) : ''}</div></section></div>`;
@@ -287,8 +289,55 @@ async function salvarSenhaNova(f) {
   catch (e) { return gateTrocarSenha(window.__trocaUsuario, e.message); }
   NET.senhaPadrao = false; entrar({ ...window.__trocaUsuario, trocarSenha: false });
 }
+// 5.0: e-mail do usuário (usado para recuperar a senha)
+function gateEmail(usuario, msg = '') {
+  window.__emailUsuario = usuario;
+  gate(`<h2>Cadastre seu e-mail</h2><p class="muted" style="margin-top:0">Se você esquecer a senha, o AutoX manda para este e-mail um código para criar uma senha nova.</p>${msg ? gateErro(msg) : ''}
+   <form onsubmit="event.preventDefault();salvarEmail(this)"><label>Seu e-mail<input name="email" type="email" required autocomplete="email"></label>
+   <button style="width:100%">Salvar e entrar</button></form>
+   <p style="text-align:center;margin:10px 0 0"><a href="#" style="font-size:12px" onclick="entrar({...window.__emailUsuario,emailDepois:true});return false">Fazer isso depois</a></p>`);
+}
+async function salvarEmail(f) {
+  try { const r = await apiJ('/api/me/email', { method: 'POST', body: { email: f.email.value } }); entrar({ ...window.__emailUsuario, ...r.usuario, faltaEmail: false }); }
+  catch (e) { gateEmail(window.__emailUsuario, e.message); }
+}
+// 5.0: esqueci minha senha — código por e-mail ou código gerado pelo suporte do AutoX
+function gateEsqueci(msg = '', login = '') {
+  gate(`<h2>Esqueci minha senha</h2><p class="muted" style="margin-top:0">Informe seu usuário. Vamos mandar um código de 6 números para o e-mail cadastrado nele.</p>${msg ? gateErro(msg) : ''}
+   <form onsubmit="event.preventDefault();pedirCodigo(this)"><label>Usuário<input name="login" required autocomplete="username" spellcheck="false" value="${esc(login)}"></label>
+   <div class="row"><button type="button" class="secondary" onclick="gateLogin('',this.form.login.value)">Voltar</button><button>Enviar código</button></div></form>
+   <p class="muted" style="font-size:12px;margin-top:14px">Sem e-mail cadastrado? Peça ao administrador da loja para redefinir sua senha em Configurações › Usuários, ou peça um código ao suporte do AutoX e <a href="#" onclick="gateSuporte('',document.querySelector('#gate input[name=login]').value);return false">digite o código do suporte</a>.</p>`);
+}
+async function pedirCodigo(f) {
+  const b = f.querySelector('button:not(.secondary)'); b.disabled = true; b.textContent = 'Enviando…';
+  try { const r = await apiJ('/api/senha/esqueci', { method: 'POST', body: { login: f.login.value } }); gateCodigo(f.login.value, r.destino); }
+  catch (e) { gateEsqueci(e.message, f.login.value); }
+}
+function gateCodigo(login, destino, msg = '') {
+  gate(`<h2>Digite o código</h2><p class="muted" style="margin-top:0">Enviamos um código para <b>${esc(destino)}</b>. Ele vale por 15 minutos. Não chegou? Olhe a caixa de spam.</p>${msg ? gateErro(msg) : ''}
+   <form onsubmit="event.preventDefault();redefinirSenha(this,'codigo')"><input type="hidden" name="login" value="${esc(login)}"><input type="hidden" name="destino" value="${esc(destino)}">
+   <label>Código de 6 números<input name="codigo" required inputmode="numeric" maxlength="7" autocomplete="one-time-code" style="font-size:22px;letter-spacing:6px;text-align:center"></label>
+   <div class="grid2"><label>Nova senha<input name="nova" type="password" required minlength="6" autocomplete="new-password"></label><label>Repita a nova senha<input name="conf" type="password" required minlength="6" autocomplete="new-password"></label></div>
+   <div class="row"><button type="button" class="secondary" onclick="gateEsqueci('','${esc(login)}')">Pedir outro código</button><button>Salvar senha</button></div></form>`);
+}
+function gateSuporte(msg = '', login = '') {
+  gate(`<h2>Código do suporte</h2><p class="muted" style="margin-top:0">Use o código de 8 letras e números que o suporte do AutoX passou para a sua loja. Ele vale uma vez só.</p>${msg ? gateErro(msg) : ''}
+   <form onsubmit="event.preventDefault();redefinirSenha(this,'suporte')"><label>Usuário que vai ganhar a senha nova<input name="login" required spellcheck="false" value="${esc(login)}"></label>
+   <label>Código do suporte<input name="codigo" required placeholder="ABCD-1234" style="font-family:monospace;letter-spacing:2px;text-transform:uppercase" autocomplete="off"></label>
+   <div class="grid2"><label>Nova senha<input name="nova" type="password" required minlength="6" autocomplete="new-password"></label><label>Repita a nova senha<input name="conf" type="password" required minlength="6" autocomplete="new-password"></label></div>
+   <div class="row"><button type="button" class="secondary" onclick="gateLogin('',this.form.login.value)">Voltar</button><button>Salvar senha</button></div></form>`);
+}
+async function redefinirSenha(f, tipo) {
+  const volta = m => tipo === 'codigo' ? gateCodigo(f.login.value, f.destino.value, m) : gateSuporte(m, f.login.value);
+  if (f.nova.value !== f.conf.value) return volta('As duas senhas não são iguais.');
+  const b = f.querySelector('button:not(.secondary)'); b.disabled = true; b.textContent = 'Salvando…';
+  try { await apiJ('/api/senha/' + tipo, { method: 'POST', body: { login: f.login.value, codigo: f.codigo.value, nova: f.nova.value } }); }
+  catch (e) { return volta(e.message); }
+  gateLogin('', f.login.value); toast('Senha nova salva. Entre com ela.');
+}
 async function entrar(usuario) {
   if (usuario && usuario.trocarSenha) { NET.token && sessionStorage.setItem('ax-token', NET.token); return gateTrocarSenha(usuario); }
+  if (usuario && usuario.faltaEmail && !usuario.emailDepois) { NET.token && sessionStorage.setItem('ax-token', NET.token); return gateEmail(usuario); }
   me = usuario; sessionStorage.setItem('ax-token', NET.token);
   try { const r = await apiJ('/api/dados'); NET.rev = r.rev; NET.equipe = r.equipe || []; NET.lic = r.licenca; data = migrate(montar(r.data)); synced = snapshot(); }
   catch (e) { return gateSemServidor(e.message); }
@@ -375,16 +424,17 @@ async function carregarConfRede() {
   renderLic();
 }
 function usersTable(L) {
-  return table(['Usuário', 'Login', 'Perfil', 'Situação', 'Último acesso', ''], L.map(u => [`<b>${esc(u.nome)}</b>${u.id === me.id ? ' <small>(você)</small>' : ''}`, `<span class="mono">${esc(u.login)}</span>`, tag(PERFIL_NOME[u.perfil], u.perfil === 'admin' ? 'purple' : u.perfil === 'vendedor' ? 'cold' : ''), tag(u.ativo ? 'Ativo' : 'Desativado', u.ativo ? 'ok' : 'bad'), u.ultimo_acesso ? ftime(u.ultimo_acesso) : '—', `<button class="secondary sm" onclick='userModal(${JSON.stringify(u).replace(/'/g, '&#39;')})'>Editar</button>`]));
+  return table(['Usuário', 'Login', 'Perfil', 'Situação', 'Último acesso', ''], L.map(u => [`<b>${esc(u.nome)}</b>${u.id === me.id ? ' <small>(você)</small>' : ''}`, `<span class="mono">${esc(u.login)}</span>${u.email ? `<br><small>${esc(u.email)}</small>` : '<br><small class="red">sem e-mail</small>'}`, tag(PERFIL_NOME[u.perfil], u.perfil === 'admin' ? 'purple' : u.perfil === 'vendedor' ? 'cold' : ''), tag(u.ativo ? 'Ativo' : 'Desativado', u.ativo ? 'ok' : 'bad'), u.ultimo_acesso ? ftime(u.ultimo_acesso) : '—', `<button class="secondary sm" onclick='userModal(${JSON.stringify(u).replace(/'/g, '&#39;')})'>Editar</button>`]));
 }
 function userModal(u) {
   const ed = !!u;
   modal(ed ? 'Editar usuário' : 'Novo usuário', `<div class="grid2">${input('nome', 'Nome', u?.nome || '')}${ed ? `<label>Login<input value="${esc(u.login)}" disabled></label>` : input('login', 'Login (sem espaços)', '', 'text', 'pattern="[A-Za-z0-9._\\-]{3,30}" autocomplete="off"')}</div>
+  <label>E-mail (para recuperar a senha)<input name="email" type="email" required autocomplete="off" value="${esc(u?.email || '')}"></label>
   ${select('perfil', 'Perfil', Object.entries(PERFIL_NOME), u?.perfil || 'vendedor')}<p class="muted" id="perfDesc" style="margin-top:-4px">${PERFIL_DESC[u?.perfil || 'vendedor']}</p>
   <div class="grid2"><label>${ed ? 'Nova senha (deixe em branco para manter)' : 'Senha (mín. 6)'}<input name="senha" type="password" ${ed ? '' : 'required'} minlength="6" autocomplete="new-password"></label><label>Repita a senha<input name="senha2" type="password" ${ed ? '' : 'required'} minlength="6" autocomplete="new-password"></label></div>
   ${ed ? `<label class="chk"><input type="checkbox" name="ativo" ${u.ativo ? 'checked' : ''}> Usuário ativo (pode entrar no sistema)</label>` : ''}`, (v, f) => {
     if (v.senha !== v.senha2) { alert('As senhas não conferem.'); return false; }
-    const body = { nome: v.nome, perfil: v.perfil, ...(v.senha ? { senha: v.senha } : {}) };
+    const body = { nome: v.nome, email: v.email, perfil: v.perfil, ...(v.senha ? { senha: v.senha } : {}) };
     (ed ? apiJ('/api/usuarios/' + u.id, { method: 'PUT', body: { ...body, ativo: !!f.ativo?.checked } }) : apiJ('/api/usuarios', { method: 'POST', body: { ...body, login: v.login } }))
       .then(r => { toast(ed ? 'Usuário atualizado.' : 'Usuário criado.'); if (ed && u.id === me.id) { me = { ...me, ...r.usuario }; renderUserbox(); } apiJ('/api/dados').then(d => { NET.equipe = d.equipe; }); carregarConfRede(); })
       .catch(e => alert(e.message));
