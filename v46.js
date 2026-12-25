@@ -68,14 +68,18 @@ const provNome = chave => P_()[chave]?.url ? P_()[chave].nome : '';
 
 /* ---------- inteligência artificial com a chave da própria loja ---------- */
 const IA_PROVS = {
-  openai: { nome: 'OpenAI (ChatGPT)', modelo: 'gpt-4o-mini', url: 'https://api.openai.com/v1/chat/completions' },
-  anthropic: { nome: 'Anthropic (Claude)', modelo: 'claude-haiku-4-5', url: 'https://api.anthropic.com/v1/messages' },
-  google: { nome: 'Google (Gemini)', modelo: 'gemini-2.0-flash', url: 'https://generativelanguage.googleapis.com/v1beta/models/' },
+  openai: { nome: 'OpenAI (ChatGPT)', modelo: 'gpt-6-luna', url: 'https://api.openai.com/v1/chat/completions' },
+  anthropic: { nome: 'Anthropic (Claude)', modelo: 'claude-haiku-5-5', url: 'https://api.anthropic.com/v1/messages' },
+  google: { nome: 'Google (Gemini)', modelo: 'gemini-3.5-flash', url: 'https://generativelanguage.googleapis.com/v1beta/models/' },
   compativel: { nome: 'Outra compatível com OpenAI', modelo: '', url: '' }
 };
 const iaCfg = () => (P_().ia ||= { prov: 'openai', modelo: '', chave: '', url: '', nomeAssistente: 'Ana', tom: 'simpático e direto', modo: 'sugerir', horario: '', regras: '' });
+// 5.0.1: modelos desligados pelas empresas de IA voltam para o padrão atual do provedor
+const IA_MODELOS_VELHOS = /^(gpt-4o-mini|gpt-4o|gpt-4\.1(-mini|-nano)?|gpt-5(-mini|-nano)?(-\d{4}-\d\d-\d\d)?|gpt-3\.5.*|gemini-1\..*|gemini-2\.0.*|claude-(3|3-5|3-7)-.*)$/i;
+function iaMigrarModelo() { const c = iaCfg(); if (c.modelo && IA_MODELOS_VELHOS.test(c.modelo.trim())) { c.modelo = ''; try { save(); } catch { } } }
 const iaPronta = () => { const c = iaCfg(); return !!(c.chave && (c.prov !== 'compativel' || c.url)); };
 async function iaChamar(sistema, msgs, { json = false, max = 700 } = {}) {
+  iaMigrarModelo();
   const c = iaCfg(), P = IA_PROVS[c.prov] || IA_PROVS.openai, modelo = c.modelo || P.modelo;
   if (!iaPronta()) throw new Error('Configure a inteligência artificial em IA SDR › Configuração (provedor e chave).');
   let url, corpo, h, ler;
@@ -85,11 +89,13 @@ async function iaChamar(sistema, msgs, { json = false, max = 700 } = {}) {
     ler = j => (j.content || []).map(x => x.text || '').join('');
   } else if (c.prov === 'google') {
     url = P.url + encodeURIComponent(modelo) + ':generateContent'; h = { 'x-goog-api-key': c.chave };
-    corpo = { systemInstruction: { parts: [{ text: sistema }] }, contents: msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })), generationConfig: { maxOutputTokens: max, ...(json ? { responseMimeType: 'application/json' } : {}) } };
+    corpo = { systemInstruction: { parts: [{ text: sistema }] }, contents: msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })), generationConfig: { maxOutputTokens: Math.max(max * 3, 2048), ...(json ? { responseMimeType: 'application/json' } : {}) } };
     ler = j => (j.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('');
   } else {
     url = c.prov === 'compativel' ? c.url : P.url; h = { Authorization: 'Bearer ' + c.chave };
-    corpo = { model: modelo, max_tokens: max, messages: [{ role: 'system', content: sistema }, ...msgs], ...(json ? { response_format: { type: 'json_object' } } : {}) };
+    // modelos atuais da OpenAI usam max_completion_tokens (e gastam parte dele "pensando"); serviços compatíveis seguem com max_tokens
+    const lim = c.prov === 'openai' ? { max_completion_tokens: Math.max(max * 3, 2048) } : { max_tokens: max };
+    corpo = { model: modelo, ...lim, messages: [{ role: 'system', content: sistema }, ...msgs], ...(json ? { response_format: { type: 'json_object' } } : {}) };
     ler = j => j.choices?.[0]?.message?.content || '';
   }
   const r = await window.api.httpPost(url, corpo, h);
@@ -355,7 +361,7 @@ function vSdr() {
     <span class="dstatus ${pronta ? 'on' : ''}">${pronta ? '● ' + esc(IA_PROVS[c.prov]?.nome || 'IA') + ' conectada' : '● Pronto para integração'}</span></div></div>
   <div class="pm-kpis"><div class="kpi"><small>Leads qualificados pela IA</small><b>${atend}</b></div><div class="kpi"><small>Respostas automáticas enviadas</small><b>${auto}</b></div><div class="kpi"><small>Modo</small><b style="font-size:16px">${c.modo === 'automatico' ? '🤖 Responde sozinha' : '✋ Sugere, a equipe envia'}</b><i>${c.modo === 'automatico' && !wppPronto() ? 'precisa do provedor de WhatsApp' : ''}</i></div></div>
   <div class="duas-col"><form class="panel" id="sdrCfg" onsubmit="event.preventDefault();sdrSalvar(this)"><h3 style="margin-top:0">Configuração</h3>
-    <div class="g12"><label class="s6">Inteligência artificial<select name="prov" onchange="this.form.querySelector('.sdr-url').style.display=this.value==='compativel'?'':'none'">${Object.entries(IA_PROVS).map(([k, p]) => `<option value="${k}" ${k === c.prov ? 'selected' : ''}>${p.nome}</option>`).join('')}</select></label>
+    <div class="g12"><label class="s6">Inteligência artificial<select name="prov" onchange="this.form.querySelector('.sdr-url').style.display=this.value==='compativel'?'':'none';this.form.modelo.placeholder=(IA_PROVS[this.value]||{}).modelo||'nome do modelo'">${Object.entries(IA_PROVS).map(([k, p]) => `<option value="${k}" ${k === c.prov ? 'selected' : ''}>${p.nome}</option>`).join('')}</select></label>
     <label class="s6">Modelo<input name="modelo" value="${esc(c.modelo || '')}" placeholder="${esc(IA_PROVS[c.prov]?.modelo || 'nome do modelo')}"></label>
     <label class="s12 sdr-url" style="${c.prov === 'compativel' ? '' : 'display:none'}">Endereço (compatível com OpenAI)<input name="url" value="${esc(c.url || '')}" placeholder="https://…/v1/chat/completions"></label>
     <label class="s12">Chave da API (da conta da loja)<input name="chave" type="password" value="${esc(c.chave || '')}" autocomplete="off" placeholder="cole aqui a chave"></label>
