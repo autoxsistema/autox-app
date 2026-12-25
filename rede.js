@@ -250,6 +250,7 @@ function gateLogin(msg = '', loginDigitado = '') {
       <button class="gl-btn">Entrar <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </form>
     <div style="text-align:center;margin-top:12px"><a href="#" class="gl-esq" style="color:#b8f02f;font-size:13px;font-weight:600" onclick="gateEsqueci('',document.querySelector('#gate input[name=login]').value);return false">Esqueci minha senha</a></div>
+    <div style="text-align:center;margin-top:10px;font-size:11.5px;opacity:.7"><a href="https://www.autoxsistema.com.br/termos.html" target="_blank" style="color:inherit">Termos de uso</a> · <a href="https://www.autoxsistema.com.br/privacidade.html" target="_blank" style="color:inherit">Política de privacidade</a></div>
     ${NET.senhaPadrao ? `<div class="primacesso"><i>🔑</i><div><b>Primeiro acesso</b><br>Usuário <code>Admin</code> &nbsp;•&nbsp; Senha <code>Admin123</code><br><small>Troque a senha depois em Configurações › Usuários.</small></div></div>` : ''}
     <div class="gl-srv"><span class="dot"></span>${NET.modo === 'servidor' ? 'Este computador é o servidor da loja' : NET.modo === 'remoto' ? '🌐 Acesso remoto pela internet' : 'Servidor: ' + esc(NET.url.replace('http://', ''))} • <a href="#" onclick="trocarModo();return false">trocar</a></div>
   </div><div class="gl-ver">AutoX • versão ${esc(NET.cfg?.versao || '')}${NET.cfg?.computador ? ' • ' + esc(NET.cfg.computador) : ''}</div></section></div>`;
