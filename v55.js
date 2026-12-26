@@ -132,6 +132,13 @@
         let box = document.getElementById('axTkLoja');
         if (!box) { p.insertAdjacentHTML('beforeend', '<div id="axTkLoja" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#e5e7eb)"></div>'); box = document.getElementById('axTkLoja'); }
         box.innerHTML = '<h3 style="margin:0 0 8px">🎟 Meus tokens</h3>' + meusTokensHTML();
+      } else if (p && adm) {   // avaliação: mostra as cortesias e explica como comprar
+        let box = document.getElementById('axTkLoja');
+        if (!box) { p.insertAdjacentHTML('beforeend', '<div id="axTkLoja" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#e5e7eb)"></div>'); box = document.getElementById('axTkLoja'); }
+        const T = ui.tokens; if (!T && typeof tokensCarregar === 'function') tokensCarregar();
+        const cort = T && T.saldo ? [['crlv', 'ATPV-e ou CRLV-e'], ['pesquisa', 'Pesquisas e-CRV'], ['nf', 'Emissão de NF'], ['debito', 'Pesquisa de Débitos']].map(([k, n]) => `<div class="tkcard ${(T.saldo[k] || 0) <= 0 ? 'zero' : ''}"><small>${n}</small><b>${T.saldo[k] || 0}</b><span>cortesia da avaliação</span></div>`).join('') : '';
+        box.innerHTML = `<h3 style="margin:0 0 8px">🎟 Meus tokens</h3>${cort ? `<div class="tkcards">${cort}</div>` : ''}
+          <p class="muted" style="margin:10px 0 0"><b>Ative a chave da assinatura</b> (acima) para comprar tokens. Depois de ativar, aparecem aqui o saldo da loja, a validade de cada compra e o botão <b>Comprar tokens</b>.</p>`;
       }
       if (page === 'Dashboard' && adm && assin) { const c = document.getElementById('content'); if (c && !document.getElementById('axTkFaixa')) { const h = faixaDash(); if (h) c.insertAdjacentHTML('afterbegin', `<div id="axTkFaixa">${h}</div>`); } }
     } catch { }
