@@ -68,20 +68,28 @@ const provNome = chave => P_()[chave]?.url ? P_()[chave].nome : '';
 
 /* ---------- inteligência artificial com a chave da própria loja ---------- */
 const IA_PROVS = {
+  autox: { nome: 'IA do AutoX (usa os tokens de IA da loja)', modelo: '', url: '' },
   openai: { nome: 'OpenAI (ChatGPT)', modelo: 'gpt-6-luna', url: 'https://api.openai.com/v1/chat/completions' },
   anthropic: { nome: 'Anthropic (Claude)', modelo: 'claude-haiku-5-5', url: 'https://api.anthropic.com/v1/messages' },
   google: { nome: 'Google (Gemini)', modelo: 'gemini-3.5-flash', url: 'https://generativelanguage.googleapis.com/v1beta/models/' },
   compativel: { nome: 'Outra compatível com OpenAI', modelo: '', url: '' }
 };
-const iaCfg = () => (P_().ia ||= { prov: 'openai', modelo: '', chave: '', url: '', nomeAssistente: 'Ana', tom: 'simpático e direto', modo: 'sugerir', horario: '', regras: '' });
+const iaCfg = () => (P_().ia ||= { prov: 'autox', modelo: '', chave: '', url: '', nomeAssistente: 'Ana', tom: 'simpático e direto', modo: 'sugerir', horario: '', regras: '' });
 // 5.0.1: modelos desligados pelas empresas de IA voltam para o padrão atual do provedor
 const IA_MODELOS_VELHOS = /^(gpt-4o-mini|gpt-4o|gpt-4\.1(-mini|-nano)?|gpt-5(-mini|-nano)?(-\d{4}-\d\d-\d\d)?|gpt-3\.5.*|gemini-1\..*|gemini-2\.0.*|claude-(3|3-5|3-7)-.*)$/i;
 function iaMigrarModelo() { const c = iaCfg(); if (c.modelo && IA_MODELOS_VELHOS.test(c.modelo.trim())) { c.modelo = ''; try { save(); } catch { } } }
-const iaPronta = () => { const c = iaCfg(); return !!(c.chave && (c.prov !== 'compativel' || c.url)); };
+const iaPronta = () => { const c = iaCfg(); return c.prov === 'autox' || !!(c.chave && (c.prov !== 'compativel' || c.url)); };
 async function iaChamar(sistema, msgs, { json = false, max = 700 } = {}) {
   iaMigrarModelo();
   const c = iaCfg(), P = IA_PROVS[c.prov] || IA_PROVS.openai, modelo = c.modelo || P.modelo;
   if (!iaPronta()) throw new Error('Configure a inteligência artificial em IA SDR › Configuração (provedor e chave).');
+  if (c.prov === 'autox') {   // 5.0.5: IA do AutoX — a chave fica no servidor do AutoX; cada resposta gasta 1 token de IA da loja
+    const r = await apiJ('/api/ia', { method: 'POST', body: { sistema, msgs, json, max } });
+    if (ui.tokens && ui.tokens.saldo) ui.tokens.saldo.ia = r.saldo;
+    const t = String(r.texto || '').trim();
+    if (!json) return t;
+    try { return JSON.parse(t.replace(/^```(json)?|```$/g, '').trim()); } catch { throw new Error('A IA devolveu uma resposta fora do formato.'); }
+  }
   let url, corpo, h, ler;
   if (c.prov === 'anthropic') {
     url = P.url; h = { 'x-api-key': c.chave, 'anthropic-version': '2023-06-01' };
@@ -357,19 +365,20 @@ async function sdrQualificar(id) {
 function vSdr() {
   const c = iaCfg(), pronta = iaPronta(), T = ui.sdrTeste ||= [];
   const atend = data.leads.filter(l => l.sdr).length, auto = data.leads.reduce((a, l) => a + (l.msgs || []).filter(m => m.por === 'IA SDR').length, 0);
-  return `<div class="pm-pg"><div class="panel dhead"><div class="row" style="align-items:flex-start;gap:14px"><img class="ecrv-ico" src="img/mod/iasdr.jpg" alt=""><div style="flex:1"><h2 style="margin:0 0 4px">IA SDR</h2><p class="muted" style="margin:0">Atendente virtual que responde os leads, tira dúvidas sobre o estoque, qualifica (interesse, orçamento, troca, financiamento) e convida para a visita. Usa a chave de IA da própria loja.</p></div>
+  return `<div class="pm-pg"><div class="panel dhead"><div class="row" style="align-items:flex-start;gap:14px"><img class="ecrv-ico" src="img/mod/iasdr.jpg" alt=""><div style="flex:1"><h2 style="margin:0 0 4px">IA SDR</h2><p class="muted" style="margin:0">Atendente virtual que responde os leads, tira dúvidas sobre o estoque, qualifica (interesse, orçamento, troca, financiamento) e convida para a visita. Funciona com a IA do AutoX (tokens) ou com a chave de IA da própria loja.</p></div>
     <span class="dstatus ${pronta ? 'on' : ''}">${pronta ? '● ' + esc(IA_PROVS[c.prov]?.nome || 'IA') + ' conectada' : '● Pronto para integração'}</span></div></div>
   <div class="pm-kpis"><div class="kpi"><small>Leads qualificados pela IA</small><b>${atend}</b></div><div class="kpi"><small>Respostas automáticas enviadas</small><b>${auto}</b></div><div class="kpi"><small>Modo</small><b style="font-size:16px">${c.modo === 'automatico' ? '🤖 Responde sozinha' : '✋ Sugere, a equipe envia'}</b><i>${c.modo === 'automatico' && !wppPronto() ? 'precisa do provedor de WhatsApp' : ''}</i></div></div>
   <div class="duas-col"><form class="panel" id="sdrCfg" onsubmit="event.preventDefault();sdrSalvar(this)"><h3 style="margin-top:0">Configuração</h3>
-    <div class="g12"><label class="s6">Inteligência artificial<select name="prov" onchange="this.form.querySelector('.sdr-url').style.display=this.value==='compativel'?'':'none';this.form.modelo.placeholder=(IA_PROVS[this.value]||{}).modelo||'nome do modelo'">${Object.entries(IA_PROVS).map(([k, p]) => `<option value="${k}" ${k === c.prov ? 'selected' : ''}>${p.nome}</option>`).join('')}</select></label>
-    <label class="s6">Modelo<input name="modelo" value="${esc(c.modelo || '')}" placeholder="${esc(IA_PROVS[c.prov]?.modelo || 'nome do modelo')}"></label>
+    <div class="g12"><label class="s6">Inteligência artificial<select name="prov" onchange="const F=this.form,a=this.value==='autox';F.querySelector('.sdr-url').style.display=this.value==='compativel'?'':'none';F.modelo.placeholder=(IA_PROVS[this.value]||{}).modelo||'nome do modelo';F.querySelectorAll('.sdr-propria').forEach(x=>x.style.display=a?'none':'');F.querySelector('.sdr-autox').style.display=a?'':'none'">${Object.entries(IA_PROVS).map(([k, p]) => `<option value="${k}" ${k === c.prov ? 'selected' : ''}>${p.nome}</option>`).join('')}</select></label>
+    <label class="s6 sdr-propria" style="${c.prov === 'autox' ? 'display:none' : ''}">Modelo<input name="modelo" value="${esc(c.modelo || '')}" placeholder="${esc(IA_PROVS[c.prov]?.modelo || 'nome do modelo')}"></label>
+    <div class="s6 sdr-autox" style="${c.prov === 'autox' ? '' : 'display:none'};align-self:end"><small class="muted">Tokens de IA da loja</small><b style="display:block;font-size:20px">${(ui.tokens && ui.tokens.saldo) ? (ui.tokens.origem === 'avaliacao' ? 'disponível com a assinatura ativa' : (ui.tokens.saldo.ia || 0) + ' resposta(s)') : (typeof tokensCarregar === 'function' && tokensCarregar(), '…')}</b></div>
     <label class="s12 sdr-url" style="${c.prov === 'compativel' ? '' : 'display:none'}">Endereço (compatível com OpenAI)<input name="url" value="${esc(c.url || '')}" placeholder="https://…/v1/chat/completions"></label>
-    <label class="s12">Chave da API (da conta da loja)<input name="chave" type="password" value="${esc(c.chave || '')}" autocomplete="off" placeholder="cole aqui a chave"></label>
+    <label class="s12 sdr-propria" style="${c.prov === 'autox' ? 'display:none' : ''}">Chave da API (da conta da loja)<input name="chave" type="password" value="${esc(c.chave || '')}" autocomplete="off" placeholder="cole aqui a chave"></label>
     <label class="s6">Nome da assistente<input name="nomeAssistente" value="${esc(c.nomeAssistente || '')}"></label><label class="s6">Tom de voz<input name="tom" value="${esc(c.tom || '')}"></label>
     <label class="s12">Horário de atendimento da loja<input name="horario" value="${esc(c.horario || '')}" placeholder="Ex.: segunda a sexta 8h às 18h, sábado 8h às 13h"></label>
     <label class="s12">Regras e informações da loja<textarea name="regras" rows="3" placeholder="Ex.: aceitamos troca; garantia de 3 meses; não damos desconto pelo WhatsApp…">${esc(c.regras || '')}</textarea></label>
     <label class="s12">Modo de atendimento<select name="modo"><option value="sugerir" ${c.modo !== 'automatico' ? 'selected' : ''}>Sugerir respostas — a equipe revisa e envia</option><option value="automatico" ${c.modo === 'automatico' ? 'selected' : ''}>Responder sozinha pelo WhatsApp (precisa do provedor)</option></select></label></div>
-    <p class="muted" style="font-size:12.5px">${can('config') ? 'A chave fica gravada nos dados da loja, no AutoX. O custo de uso é cobrado pela empresa da IA, direto na conta da loja.' : 'Só o administrador altera a configuração.'}</p>
+    <p class="muted" style="font-size:12.5px">${can('config') ? '<b>IA do AutoX:</b> sem cadastro nem cartão; cada resposta gasta 1 token de IA da loja (compre pacotes em Configurações › Tokens). <b>Chave própria:</b> a loja usa a conta dela na empresa de IA e paga direto a ela. Dá para trocar a qualquer momento.' : 'Só o administrador altera a configuração.'}</p>
     ${can('config') ? '<button>Salvar configuração</button>' : ''}</form>
   <div class="panel sdr-teste"><h3 style="margin-top:0">Testar a conversa</h3><p class="muted" style="margin-top:-6px">Escreva como se fosse um cliente para ver como a IA responde com o seu estoque.</p>
     <div class="wpp-msgs" id="sdrMsgs">${T.map(m => `<div class="wpp-m ${m.de}"><div>${esc(m.txt).replace(/\n/g, '<br>')}</div></div>`).join('') || '<p class="muted" style="text-align:center;margin-top:30px">Ex.: “Oi, vocês têm SUV até 90 mil? Tenho um Gol 2015 pra dar na troca.”</p>'}</div>

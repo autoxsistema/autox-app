@@ -41,8 +41,8 @@ async function ecrvPdf(j) {
 function ecrvRegistrar(o) { const H = ecrvHist(); H.unshift({ id: uid(), em: Date.now(), por: me?.nome || '', ...o }); H.length = Math.min(H.length, 1000); save(); }
 
 /* ---------- tokens: 1 token = 1 ATPV-e, 1 impressão de CRLV-e, 1 pesquisa, 1 NF-e emitida ou 1 consulta de débitos ---------- */
-const TK_DE = { atpv: 'atpv', crlv: 'crlv', ecrv: 'pesquisa' }, TK_NOME = { atpv: 'ATPV-e', crlv: 'CRLV-e', pesquisa: 'pesquisas', nf: 'NF-e', debito: 'consulta de débitos' };
-function tokensCarregar() { if (ui.tkCarregando) return; ui.tkCarregando = true; apiJ('/api/tokens').then(r => { ui.tokens = r; }).catch(() => { ui.tokens = { erro: true }; }).finally(() => { ui.tkCarregando = false; if (/^#?\/(atpv|crlv|pesquisa|ecrv)/.test(location.hash) || document.querySelector('.ecrvpg') || ['Emissão de NF', 'Pesquisa de Débitos'].includes(page)) render(); }); }
+const TK_DE = { atpv: 'atpv', crlv: 'crlv', ecrv: 'pesquisa' }, TK_NOME = { atpv: 'ATPV-e', crlv: 'CRLV-e', pesquisa: 'pesquisas', nf: 'NF-e', debito: 'consulta de débitos', ia: 'IA SDR' };
+function tokensCarregar() { if (ui.tkCarregando) return; ui.tkCarregando = true; apiJ('/api/tokens').then(r => { ui.tokens = r; }).catch(() => { ui.tokens = { erro: true }; }).finally(() => { ui.tkCarregando = false; if (/^#?\/(atpv|crlv|pesquisa|ecrv)/.test(location.hash) || document.querySelector('.ecrvpg') || ['Emissão de NF', 'Pesquisa de Débitos', SDR].includes(page)) render(); }); }
 function tokensSelo(tipo) {
   const T = ui.tokens; if (!T) { tokensCarregar(); return '<span class="tkselo">🎟 …</span>'; }
   if (T.erro) return '';

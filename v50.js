@@ -79,6 +79,26 @@
     if (!ok) { tela = false; desenharTela(); alert('Não foi possível atualizar agora' + (E.erroAgora ? ': ' + E.erroAgora : '.') + '\nA atualização será instalada automaticamente mais tarde.'); }
   };
   window.api.onAtualizacao(e => { E = e || {}; desenhar(); if (tela) desenharTela(); });
+  // 5.0.4: botão "Procurar atualizações" em Configurações (no quadro da licença)
+  window.procurarAtualizacao = async function (bt) {
+    bt.disabled = true; bt.textContent = 'Procurando…';
+    try {
+      const e = await window.api.atualizacaoVerificar(); E = e || E; desenhar();
+      if (E.estado === 'atualizado') alert('Você já está na versão mais nova (' + (E.versaoAtual || '') + ').');
+      else if (E.estado === 'erro') alert(E.erro || 'Não foi possível procurar agora. Confira a internet e tente de novo.');
+      else if (E.estado === 'pronta' || E.estado === 'baixando') { ui.atualizaFechado = ''; desenhar(); }
+    } catch (x) { alert('Não foi possível procurar agora: ' + x.message); }
+    bt.disabled = false; bt.textContent = 'Procurar atualizações';
+  };
+  const _rAtu = window.render;
+  window.render = function () {
+    const x = _rAtu.apply(this, arguments);
+    try {
+      const p = document.getElementById('licPanel');
+      if (p && !document.getElementById('axVerAtu')) p.insertAdjacentHTML('beforeend', `<div id="axVerAtu" class="row" style="justify-content:flex-start;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line,#e5e7eb)"><span class="muted">AutoX versão <b>${esc(E.versaoAtual || '')}</b></span><button class="secondary sm" onclick="procurarAtualizacao(this)">Procurar atualizações</button></div>`);
+    } catch { }
+    return x;
+  };
   window.api.atualizacaoEstado().then(e => { E = e || {}; desenhar(); }).catch(() => { });
   const st = document.createElement('style');
   st.textContent = `#axAtualiza{position:fixed;right:18px;bottom:18px;z-index:9999;max-width:360px;background:var(--panel,#fff);border:1px solid var(--line,#ddd);border-left:4px solid var(--ax,#B9FA32);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:6px;font-size:13.5px}
