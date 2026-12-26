@@ -41,13 +41,13 @@ async function ecrvPdf(j) {
 function ecrvRegistrar(o) { const H = ecrvHist(); H.unshift({ id: uid(), em: Date.now(), por: me?.nome || '', ...o }); H.length = Math.min(H.length, 1000); save(); }
 
 /* ---------- tokens: 1 token = 1 ATPV-e, 1 impressão de CRLV-e, 1 pesquisa, 1 NF-e emitida ou 1 consulta de débitos ---------- */
-const TK_DE = { atpv: 'atpv', crlv: 'crlv', ecrv: 'pesquisa' }, TK_NOME = { atpv: 'ATPV-e', crlv: 'CRLV-e', pesquisa: 'pesquisas', nf: 'NF-e', debito: 'consulta de débitos', ia: 'IA SDR' };
+const TK_DE = { atpv: 'atpv', crlv: 'crlv', ecrv: 'pesquisa' }, TK_NOME = { atpv: 'ATPV-e ou CRLV-e', crlv: 'ATPV-e ou CRLV-e', doc: 'ATPV-e ou CRLV-e', pesquisa: 'pesquisas', nf: 'NF-e', debito: 'consulta de débitos', ia: 'IA SDR' };
 function tokensCarregar() { if (ui.tkCarregando) return; ui.tkCarregando = true; apiJ('/api/tokens').then(r => { ui.tokens = r; }).catch(() => { ui.tokens = { erro: true }; }).finally(() => { ui.tkCarregando = false; if (/^#?\/(atpv|crlv|pesquisa|ecrv)/.test(location.hash) || document.querySelector('.ecrvpg') || ['Emissão de NF', 'Pesquisa de Débitos', SDR].includes(page)) render(); }); }
 function tokensSelo(tipo) {
   const T = ui.tokens; if (!T) { tokensCarregar(); return '<span class="tkselo">🎟 …</span>'; }
   if (T.erro) return '';
   const n = T.saldo?.[tipo] ?? 0;
-  return `<span class="tkselo ${n <= 0 ? 'zero' : n <= 3 ? 'pouco' : ''}" title="${T.origem === 'avaliacao' ? 'Cortesia da avaliação. Depois de ativar a assinatura, o saldo vem do plano e dos pacotes de tokens.' : '1 token = 1 uso. Para comprar mais, fale com o suporte do AutoX.'}">🎟 ${n} ${n === 1 ? 'token' : 'tokens'} de ${TK_NOME[tipo]}${T.origem === 'avaliacao' ? ' (avaliação)' : ''}</span>`;
+  return `<span class="tkselo ${n <= 0 ? 'zero' : n <= 3 ? 'pouco' : ''}" title="${T.origem === 'avaliacao' ? 'Cortesia da avaliação. Depois de ativar a assinatura, o saldo vem do plano e dos pacotes de tokens.' : '1 token = 1 uso. Os tokens valem 60 dias a partir da compra.' + (T.venc?.[tipo] ? ` ${T.venc[tipo].qtd} vencem em ${T.venc[tipo].em.split('-').reverse().join('/')}.` : '') + ' Para comprar mais, fale com o suporte do AutoX.'}">🎟 ${n} ${n === 1 ? 'token' : 'tokens'} de ${TK_NOME[tipo]}${T.origem === 'avaliacao' ? ' (avaliação)' : ''}${T.venc?.[tipo] && n > 0 && (new Date(T.venc[tipo].em) - Date.now()) < 15 * 864e5 ? ` · ${T.venc[tipo].qtd} vencem em ${T.venc[tipo].em.split('-').reverse().slice(0, 2).join('/')}` : ''}</span>`;
 }
 async function tokenUsar(tipo, ref) {
   const r = await apiJ('/api/tokens', { method: 'POST', body: { acao: 'usar', tipo, ref } });
