@@ -154,7 +154,7 @@ async function recarregar() {
 /* ---------- telas de acesso ---------- */
 function gate(html) {
   let g = $('gate'); if (!g) { g = document.createElement('div'); g.id = 'gate'; document.body.appendChild(g); }
-  g.innerHTML = `<div class="gatecard"><div class="gatelogo"><img src="logo.png" alt=""><div><b>AutoX <span>${({ pro: 'Pro', premium: 'Premium' })[NET.plano] || 'Start'}</span></b><small>GESTÃO PARA REVENDAS</small></div></div>${html}</div><p class="gatever">Versão ${esc(NET.cfg?.versao || '')} • ${esc(NET.cfg?.computador || '')}</p>`;
+  g.innerHTML = `<div class="gatecard"><div class="gatelogo"><img src="logo.png" alt=""><div><b>AutoX <span>${({ pro: 'Pro', premium: 'Premium', black: 'Black' })[NET.plano] || 'Start'}</span></b><small>GESTÃO PARA REVENDAS</small></div></div>${html}</div><p class="gatever">Versão ${esc(NET.cfg?.versao || '')} • ${esc(NET.cfg?.computador || '')}</p>`;
   g.classList.remove('glogin'); g.style.display = 'grid'; const f = g.querySelector('input:not([type=hidden])'); if (f) f.focus();
 }
 function fecharGate() { const g = $('gate'); if (g) g.style.display = 'none'; }
@@ -239,7 +239,7 @@ function gateLogin(msg = '', loginDigitado = '') {
   </section>
   <section class="gl-side"><div class="gl-card">
     <div class="gl-logo axlogo" role="img" aria-label="AutoX"></div>
-    <div class="gl-hello">${NET.loja ? esc(NET.loja) : 'Bem-vindo de volta'} • AutoX ${({ pro: 'Pro', premium: 'Premium' })[NET.plano] || 'Start'}</div>
+    <div class="gl-hello">${NET.loja ? esc(NET.loja) : 'Bem-vindo de volta'} • AutoX ${({ pro: 'Pro', premium: 'Premium', black: 'Black' })[NET.plano] || 'Start'}</div>
     ${msg ? gateErro(msg) : ''}
     <form onsubmit="event.preventDefault();fazerLogin(this)">
       <label class="gl-lb">Usuário</label>

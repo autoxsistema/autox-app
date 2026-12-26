@@ -1,6 +1,6 @@
 /* ===== 4.4: planos AutoX Start, Pro e Premium (o id interno do Start continua 'essencial') =====
    O plano vem da licença (assinada pelo servidor de licenças). Módulos fora do plano aparecem com cadeado. */
-const PLANOS_AG = { essencial: { nome: 'Start', nivel: 1 }, pro: { nome: 'Pro', nivel: 2 }, premium: { nome: 'Premium', nivel: 3 } };
+const PLANOS_AG = { essencial: { nome: 'Start', nivel: 1 }, pro: { nome: 'Pro', nivel: 2 }, premium: { nome: 'Premium', nivel: 3 }, black: { nome: 'Black', nivel: 4 } };
 // módulos que exigem plano acima do Start (o que não está aqui faz parte do Start)
 const PLANO_MODULO = { [DESP]: 'pro', [ATPV]: 'pro', [CRLV]: 'pro', [ECRV]: 'pro', 'Pesquisa de Débitos': 'pro' };
 const MOD_INFO = {
